@@ -29,7 +29,7 @@ python -X utf8 -B skills/jlc-module-library/scripts/library.py list TP4056
 python -X utf8 -B skills/jlc-module-library/scripts/library.py pull TP4056 '400mA-双灯-紧凑版' tmp/reuse --at 690 445 --used U1 R1 C1
 ```
 
-`stage` 只生成候选。看过具体预览、BOM、网表与 DRC 并明确确认后，才执行 `approve`。数据库、候选文件和 EDA 工程不会随本仓库发布。
+候选和审核记录按芯片型号存放在 `local-library/review/<型号>/`，同一型号的不同版本共用一个目录。给 `stage` 传入候选文件名时，工具会自动建立型号目录，一起保存候选 JSON、原理图 PNG 和物料表 CSV，并输出候选路径。看过具体预览、BOM、网表与 DRC 并明确确认后，才用该路径执行 `approve`。数据库、候选文件和 EDA 工程不会随本仓库发布。
 
 ## 验收标准
 

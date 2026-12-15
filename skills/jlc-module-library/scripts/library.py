@@ -3,6 +3,7 @@ import argparse
 import base64
 import csv
 import hashlib
+import io
 import json
 import re
 import sqlite3
@@ -101,7 +102,13 @@ def connect(path):
        version INTEGER NOT NULL, sha256 TEXT NOT NULL UNIQUE,
        approved_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, payload BLOB NOT NULL,
        PRIMARY KEY(model,variant,version))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS drawing_preferences(
+       name TEXT PRIMARY KEY NOT NULL, preference TEXT NOT NULL)""")
     return db
+
+
+def drawing_preferences(db):
+    return dict(db.execute("SELECT name, preference FROM drawing_preferences ORDER BY name"))
 
 
 def accept(db, m, confirmed):
@@ -170,15 +177,52 @@ def plan(m, x, y, used):
     return mapping
 
 
+def candidate_path(db_path, model, candidate):
+    """Group review files by model, preserving explicit exports outside review."""
+    path = Path(candidate)
+    review = (db_path.parent / "review").resolve()
+    parent = path.parent.resolve()
+    if path.parent != Path(".") and parent != review and review not in parent.parents:
+        return path
+    require(model.strip() == model and model and not model.endswith(".")
+            and not re.search(r'[<>:"/\\|?*\x00-\x1f]', model), "型号不能用作审核目录名")
+    folder = review / model
+    require(folder.resolve() == folder, "审核目录不能指向其他位置")
+    require(path.parent == Path(".") or parent in (review, folder), "候选目录与芯片型号不符")
+    return folder / path.name
+
+
+def save_candidate(path, data, preview, bom):
+    """Keep the exact input bytes with this revision, writing the JSON last."""
+    attachments = {path.with_suffix(".png"): preview,
+                   path.with_name(path.stem + "-BOM.csv"): bom}
+    require(path not in attachments and not path.exists(), f"候选文件名冲突 {path}")
+    pending = {}
+    for target, content in attachments.items():
+        if target.exists():
+            require(target.read_bytes() == content, f"审核文件已存在且内容不同 {target}")
+        else:
+            pending[target] = content
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pending[path] = data
+    for target, content in pending.items():
+        with target.open("xb") as stream:
+            stream.write(content)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", type=Path, default=DEFAULT)
     sub = ap.add_subparsers(dest="command",required=True)
     ls = sub.add_parser("list")
     ls.add_argument("model", nargs="?")
+    prefs = sub.add_parser("preferences", help="查看本地绘图偏好")
+    prefs.add_argument("--set", dest="changes", nargs=2, action="append",
+                       metavar=("NAME", "PREFERENCE"), help="新增或更新本人指定的偏好，可重复")
     stage = sub.add_parser("stage")
-    for arg in ("model","variant","layout","bom","preview","candidate"):
+    for arg in ("model","variant","layout","bom","preview"):
         stage.add_argument(arg)
+    stage.add_argument("candidate", help="候选文件名，默认保存到数据库旁的 review/<型号>/")
     stage.add_argument("--notes",required=True)
     approve = sub.add_parser("approve")
     approve.add_argument("candidate")
@@ -192,16 +236,16 @@ def main():
     pull.add_argument("--used",nargs="*",default=[])
     args = ap.parse_args()
     if args.command == "stage":
-        with open(args.bom,encoding="utf-8-sig",newline="") as f:
-            bom = list(csv.DictReader(f))
+        bom_bytes = Path(args.bom).read_bytes()
+        preview = Path(args.preview).read_bytes()
+        bom = list(csv.DictReader(io.StringIO(bom_bytes.decode("utf-8-sig"), newline="")))
         m = dict(model=args.model,variant=args.variant,notes=args.notes,bom=bom,layout=read(args.layout),
-                 preview=base64.b64encode(Path(args.preview).read_bytes()).decode("ascii"))
+                 preview=base64.b64encode(preview).decode("ascii"))
         validate(m)
         data = encode(m)
-        path = Path(args.candidate)
-        path.parent.mkdir(parents=True,exist_ok=True)
-        with path.open("xb") as f:
-            f.write(data)
+        path = candidate_path(args.db, args.model, args.candidate)
+        save_candidate(path, data, preview, bom_bytes)
+        print("候选文件",path)
         print("待确认",digest(data))
         return
     db = connect(args.db)
@@ -210,6 +254,15 @@ def main():
             m = read(args.candidate)
             rev = accept(db,m,args.confirmed_sha256)
             print("已确认",m["model"],m["variant"],"v"+str(rev))
+        elif args.command == "preferences":
+            if args.changes:
+                with db:
+                    for name, preference in args.changes:
+                        require(name.strip() and preference.strip(), "偏好名称和内容不能为空")
+                        db.execute("""INSERT INTO drawing_preferences(name, preference) VALUES(?, ?)
+                                   ON CONFLICT(name) DO UPDATE SET preference=excluded.preference""",
+                                   (name.strip(), preference.strip()))
+            print(json.dumps(drawing_preferences(db), ensure_ascii=False, indent=2))
         elif args.command == "list":
             for row in db.execute("""SELECT model,variant,version,approved_utc,sha256 FROM modules
                                WHERE ? IS NULL OR model=? ORDER BY model,variant,version DESC""",
@@ -221,6 +274,9 @@ def main():
             args.folder.mkdir(parents=True,exist_ok=False)
             (args.folder/"approved-preview.png").write_bytes(base64.b64decode(m.pop("preview")))
             m.update(version=rev,refMap=refs)
+            preferences = drawing_preferences(db)
+            if preferences:
+                m["drawingPreferences"] = preferences
             (args.folder/"plan.json").write_text(json.dumps(m,indent=2,ensure_ascii=False),encoding="utf-8")
             print("已提取",m["model"],m["variant"],"v"+str(rev),args.folder,refs)
     finally:

@@ -40,6 +40,37 @@ def fixture():
 
 
 class LibraryTests(unittest.TestCase):
+    def test_review_keeps_source_files_and_preserves_history(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db = Path(temp) / "modules.sqlite3"
+            path = library.candidate_path(db, "TP4056", "v1.json")
+            library.save_candidate(path, b"json", b"png", b"csv")
+            self.assertEqual(path.read_bytes(), b"json")
+            self.assertEqual(path.with_suffix(".png").read_bytes(), b"png")
+            self.assertEqual((path.parent / "v1-BOM.csv").read_bytes(), b"csv")
+            with self.assertRaises(ValueError):
+                library.save_candidate(path, b"changed", b"png", b"csv")
+            self.assertEqual(path.read_bytes(), b"json")
+            (path.parent / "v2-BOM.csv").write_bytes(b"existing")
+            with self.assertRaises(ValueError):
+                library.save_candidate(path.parent / "v2.json", b"new", b"png", b"csv")
+            self.assertFalse((path.parent / "v2.png").exists())
+            self.assertEqual((path.parent / "v2-BOM.csv").read_bytes(), b"existing")
+
+    def test_review_paths_group_by_model(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db = Path(temp).resolve() / "modules.sqlite3"
+            review = db.parent / "review"
+            for model in ("TP4056", "TPS54560DDAR-JSM"):
+                expected = review / model / "v1.json"
+                for path in ("v1.json", review / "v1.json", expected):
+                    self.assertEqual(library.candidate_path(db, model, path), expected)
+            with self.assertRaises(ValueError):
+                library.candidate_path(db, "TP4056", review / "STM32F407VET6" / "v1.json")
+            for model in ("..", "../outside", r"..\outside"):
+                with self.assertRaises(ValueError):
+                    library.candidate_path(db, model, "v1.json")
+
     def test_named_wire_groups_preserve_networks(self):
         module = fixture()
         layout = module["layout"]

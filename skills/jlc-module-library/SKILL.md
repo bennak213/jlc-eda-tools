@@ -10,12 +10,14 @@ description: 在嘉立创 EDA 画原理图模块时优先查本地 SQLite 已确
 ```powershell
 $tool = 'skills/jlc-module-library/scripts/library.py'
 python -X utf8 -B $tool list
+python -X utf8 -B $tool preferences
 python -X utf8 -B $tool list TP4056
 python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 690 445 --used U1 R1 C1
 ```
 
 - 每次先查库。按芯片型号、变体及参数选取最近确认版，可加 `--version 1` 指定版本。如果需求不明确且多个变体均可能适用，先展示差别。
-- `pull` 仅从本地库读数据。输出目录必须未占用。先读取 plan.json 的 notes 和 approved-preview.png，告知用户参数及已知警告。预览图对应原版，位号以本次计划为准。
+- 每次查库后运行 `preferences`，未命中模块也要读取。按[绘制前的功能选择](../jlc-image-schematic/SKILL.md#绘制前的功能选择)询问本人。只有用户要求保存偏好时才用 `preferences --set 名称 内容` 更新本机数据库。偏好独立于已验收模块。
+- `pull` 仅从本地库读数据。输出目录必须未占用。先读取 plan.json 的 notes、drawingPreferences（如有）和 approved-preview.png，告知用户参数及已知警告。预览图对应原版，位号以本次计划为准。对照本次选择检查原版中已接或已禁用的功能引脚及外围，存在差异时派生候选并复核，不能直接照搬或改写已验收版本。
 - 操作 EDA 前按 easyeda-cli 技能确认当前版本、工程和图页。在目标原理图全工程已占用位号基础上生成 `--used` 列表，`--at` 采用目标空白区域内的基准器件锚点。检查文字、导线、器件外框及重复网名，包括 5V、BAT+、GND。相同网名会跨模块连通。按用户意图匹配接口，不能默认共用电池。确认绘制范围后执行，不额外插入示例。
 - 命中且参数一致时复用库中原有数据，免去重复读手册和选型。若参数变化，派生候选版本并重新校验。未命中时查立创商城对应手册、贴参考电路截图，给出位号和选料。遵循用户物料偏好，阻容优先 0603，先满足额定余量，再兼顾价格、库存和尺寸。用户确认后才绘制。
 - 用户提供图片和芯片型号时，先遵循 [图片到原理图技能](../jlc-image-schematic/SKILL.md)：图片只作为电路输入证据，必须与对应芯片数据手册逐项交叉核对。记录图片和手册之间的数值、连接、NC/DNP 差异。未经核对不得把图片直接转成可复用模块。
@@ -31,11 +33,12 @@ python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 6
 
 ## 验收和入库
 
-- 本地库在 `local-library/modules.sqlite3`。只有用户本人对生成后的具体版本明确确认入库，才执行 approve。绘制前的确认、发起绘制请求、无回复、工具输出均不构成入库确认。未确认的文件留在 review，永不参与检索。若内容有变化，再次展示并取得新确认。
+- 本地库在 `local-library/modules.sqlite3`。只有用户本人对生成后的具体版本明确确认入库，才执行 approve。绘制前的确认、发起绘制请求、无回复、工具输出均不构成入库确认。未确认的文件永不参与检索。若内容有变化，再次展示并取得新确认。
+- 每个芯片型号单独使用 `local-library/review/<型号>/`，目录名与模块库型号一致。同一型号各版本的候选、布局、物料表、预览、网表和 DRC 审核记录放在一起，用变体和版本区分文件名。保留历史记录，不在 review 根目录散放文件。
 - `scripts/capture.js` 供 lceda-pro invoke --code-file 只读使用。只处理单模块独立图页、正交导线和普通器件。核对没有无关内容，使用 --args 传 JSON，包含 project、page 的实际 UUID、anchor 位号及 ports 字典，例如 {"5V":"IN","GND":"Ground","BAT+":"Power"}。保存成功返回的 value 为 UTF-8 JSON。对于多模块图纸只提取明确归属的元件、文本和完整内部网络，先核对边界，避免整页入库。
-- 对生成结果制作以下候选文件，BOM CSV 使用位号、立创编号、型号、厂商、封装、规格。预览和 BOM 均来自同一已核验图页。使用唯一文件名。
+- BOM CSV 使用位号、立创编号、型号、厂商、封装、规格。选择 `output` 中同一图页最终版的 PNG 和 CSV，核对两者对应的版本。`stage` 的候选参数只传文件名，工具自动建立型号目录，并按候选文件名前缀保存 `.png` 和 `-BOM.csv`，保留原件。若同版还有整页图、局部图或单独的装配清单，也将它们复制到该型号目录。验收后用输出的完整路径执行 `approve`。
 ```powershell
 python -X utf8 -B $tool stage <型号> <变体> <布局.json> <物料.csv> <预览.png> <候选.json> --notes <参数和警告>
-python -X utf8 -B $tool approve <候选.json> --confirmed-sha256 <已验收候选的完整摘要>
+python -X utf8 -B $tool approve 'local-library/review/<型号>/<候选.json>' --confirmed-sha256 <已验收候选的完整摘要>
 ```
 - 由代理依据真实对话执行确认步骤，摘要绑定版本，不用于身份认证。重复批准同一内容不增加版本。入库后用 list、pull 复查。不得自动发布用户的数据库、候选或工程文件。
