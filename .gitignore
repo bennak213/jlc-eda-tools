@@ -1,5 +1,11 @@
-/local-library/
+/local-library/*
+!/local-library/modules.sqlite3
+!/local-library/review/
 /tmp/
-/output/
+/output/*
+!/output/*.png
+!/output/*.csv
+!/output/*.json
+!/output/pdf/
 __pycache__/
 *.pyc

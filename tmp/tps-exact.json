@@ -1,0 +1,224 @@
+[
+  {
+    "term": "CL32B226KAJNNNE",
+    "items": [
+      {
+        "id": "C309062",
+        "name": "CL32B226KAJNNNE",
+        "description": "容值:22uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+        "footprint": "C1210"
+      }
+    ]
+  },
+  {
+    "term": "GRM32ER61E226KE15L",
+    "items": [
+      {
+        "id": "C65428",
+        "name": "GRM32ER61E226KE15L",
+        "description": "容值:22uF;精度:±10%;额定电压:25V;材质(温度系数):X5R;",
+        "footprint": "C1210"
+      }
+    ]
+  },
+  {
+    "term": "C1210X226K250T",
+    "items": []
+  },
+  {
+    "term": "C1210X226K25",
+    "items": [
+      {
+        "id": "C7419439",
+        "name": "FCC1210X226K250MT",
+        "description": "容值:22uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+        "footprint": "C1210"
+      }
+    ]
+  },
+  {
+    "term": "HMK316ABJ225ML-TE",
+    "items": [
+      {
+        "id": "C2175704",
+        "name": "HMK316ABJ225ML-TE",
+        "description": "容值:2.2uF;精度:±20%;额定电压:100V;材质(温度系数):X5R;",
+        "footprint": "C1206"
+      }
+    ]
+  },
+  {
+    "term": "GRM31CL8EL225KE07L",
+    "items": [
+      {
+        "id": "C5119320",
+        "name": "GRM31CL8EL225KE07L",
+        "description": "容值:2.2uF;精度:±10%;额定电压:100V;材质(温度系数):X8L;",
+        "footprint": "C1206"
+      }
+    ]
+  },
+  {
+    "term": "C1206X225K101T",
+    "items": [
+      {
+        "id": "C106051",
+        "name": "C1206X225K101T",
+        "description": "容值:2.2uF;精度:±10%;额定电压:100V;材质(温度系数):X7R;",
+        "footprint": "C1206"
+      },
+      {
+        "id": "C2922468",
+        "name": "C1206X225K101TE30",
+        "description": "容值:2.2uF;精度:±10%;额定电压:100V;温度系数:X7R;",
+        "footprint": "C1206"
+      },
+      {
+        "id": "C3842815",
+        "name": "C1206X225K101TX",
+        "description": "容值:2.2uF;精度:±10%;额定电压:100V;温度系数:X7R;",
+        "footprint": "C1206"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF2202T5E",
+    "items": [
+      {
+        "id": "C31850",
+        "name": "0603WAF2202T5E",
+        "description": "电阻类型:厚膜电阻;阻值:22kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF3303T5E",
+    "items": [
+      {
+        "id": "C23137",
+        "name": "0603WAF3303T5E",
+        "description": "电阻类型:厚膜电阻;阻值:330kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF2003T5E",
+    "items": [
+      {
+        "id": "C25811",
+        "name": "0603WAF2003T5E",
+        "description": "电阻类型:厚膜电阻;阻值:200kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAJ0000T5E",
+    "items": [
+      {
+        "id": "C15402",
+        "name": "0603WAJ0000T5E",
+        "description": "电阻类型:厚膜电阻;阻值:0Ω;精度:±5%;功率:100mW;工作电压:75V;温度系数:±800ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF5102T5E",
+    "items": [
+      {
+        "id": "C23196",
+        "name": "0603WAF5102T5E",
+        "description": "电阻类型:厚膜电阻;阻值:51kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF1501T5E",
+    "items": [
+      {
+        "id": "C22843",
+        "name": "0603WAF1501T5E",
+        "description": "电阻类型:厚膜电阻;阻值:1.5kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603B682K500CT",
+    "items": [
+      {
+        "id": "C123518",
+        "name": "0603B682K500CT",
+        "description": "容值:6.8nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C338128",
+        "name": "0603B682K500CT_C338128",
+        "description": "容值:6.8nF;额定电压:50V;材质(温度系数):X7R;",
+        "footprint": "C0603"
+      }
+    ]
+  },
+  {
+    "term": "C0805X104K101T",
+    "items": [
+      {
+        "id": "C485772",
+        "name": "C0805X104K101T",
+        "description": "容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+        "footprint": "C0805"
+      },
+      {
+        "id": "C701319",
+        "name": "C0805X104K101T_C701319",
+        "description": "容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+        "footprint": "C0805"
+      },
+      {
+        "id": "C105951",
+        "name": "C0805X104K101T_C105951",
+        "description": "",
+        "footprint": "C0805"
+      },
+      {
+        "id": "C495959",
+        "name": "C0805X104K101TB",
+        "description": "容值:100nF;精度:±10%;额定电压:100V;温度系数:-;",
+        "footprint": "C0805"
+      }
+    ]
+  },
+  {
+    "term": "0805B104K101CT",
+    "items": [
+      {
+        "id": "C77456",
+        "name": "0805B104K101CT",
+        "description": "容值:100nF;精度:±10%;额定电压:100V;材质(温度系数):X7R;",
+        "footprint": "C0805"
+      },
+      {
+        "id": "C338124",
+        "name": "0805B104K101CT_C338124",
+        "description": "",
+        "footprint": "C0805"
+      }
+    ]
+  },
+  {
+    "term": "CL21B104KBCNNNC",
+    "items": [
+      {
+        "id": "C1711",
+        "name": "CL21B104KBCNNNC",
+        "description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0805"
+      }
+    ]
+  }
+]

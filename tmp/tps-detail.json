@@ -1,0 +1,235 @@
+[
+  {
+    "id": "C54320988",
+    "name": "TPS54560DDAR-JSM",
+    "description": "功能类型:降压型;工作电压:4.5V~60V;输出电压:800mV~58V;输出电流:5A;输出类型:可调;",
+    "manufacturer": "JSMSEMI(杰盛微)",
+    "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP3.1"
+  },
+  {
+    "id": "C3018534",
+    "name": "PDS760",
+    "description": "二极管配置:独立式;正向压降(Vf):480mV@10A;直流反向耐压(Vr):60V;整流电流:10A;",
+    "manufacturer": "FUXINSEMI(富芯森美)",
+    "footprint": "TO-277B-3_L5.4-W4.1-P1.85-LS6.5-TR"
+  },
+  {
+    "id": "C48970891",
+    "name": "RYVP100V47UF8*10",
+    "description": "容值:47uF;精度:±20%;额定电压:100V;纹波电流:135mA@120Hz;",
+    "manufacturer": "HONOR(荣誉)",
+    "footprint": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.1-FD_RYVP100V47UF8X10"
+  },
+  {
+    "id": "C20040375",
+    "name": "875575853004",
+    "description": "容值:47uF;精度:±20%;额定电压:63V;",
+    "manufacturer": "Wurth(伍尔特)",
+    "footprint": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.0-FD"
+  },
+  {
+    "id": "C3909119",
+    "name": "SH32B225K101CT",
+    "description": "容值:2.2uF;精度:±10%;额定电压:100V;温度系数:X7R;",
+    "manufacturer": "Walsin(华新科)",
+    "footprint": "C1210"
+  },
+  {
+    "id": "C2175704",
+    "name": "HMK316ABJ225ML-TE",
+    "description": "容值:2.2uF;精度:±20%;额定电压:100V;材质(温度系数):X5R;",
+    "manufacturer": "TAIYO YUDEN(太诱)",
+    "footprint": "C1206"
+  },
+  {
+    "id": "C701319",
+    "name": "C0805X104K101T_C701319",
+    "description": "容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+    "manufacturer": "IHHEC(禾伸堂)",
+    "footprint": "C0805"
+  },
+  {
+    "id": "C17184816",
+    "name": "GMC32X7R226K25NT",
+    "description": "容值:22uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+    "manufacturer": "CAL-CHIP",
+    "footprint": "C1210"
+  },
+  {
+    "id": "C152937",
+    "name": "0603B682K101CT",
+    "description": "容值:6.8nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+    "manufacturer": "Walsin(华新科)",
+    "footprint": "C0603"
+  },
+  {
+    "id": "C338128",
+    "name": "0603B682K500CT_C338128",
+    "description": "容值:6.8nF;额定电压:50V;材质(温度系数):X7R;",
+    "manufacturer": "",
+    "footprint": "C0603"
+  },
+  {
+    "id": "C47116067",
+    "name": "PTFR0603B52K3P9",
+    "description": "电阻类型:薄膜电阻;阻值:52.3kΩ;精度:±0.1%;功率:100mW;工作电压:100V;温度系数:±25ppm/℃;",
+    "manufacturer": "RESI(开步睿思)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C403264",
+    "name": "ERJ3EKF5232V",
+    "description": "电阻类型:厚膜电阻;阻值:52.3kΩ;精度:±1%;功率:100mW;工作电压:150V;温度系数:±100ppm/℃;",
+    "manufacturer": "PANASONIC(松下)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C1880697",
+    "name": "CMP0603AFX-1002ELF",
+    "description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:250mW;最大工作电压:75V;温度系数:±100ppm/℃;",
+    "manufacturer": "BOURNS",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C126297",
+    "name": "TC0325F2202T5E",
+    "description": "电阻类型:薄膜电阻;阻值:22kΩ;精度:±1%;功率:166.667mW;最大工作电压:75V;温度系数:±25ppm/℃;",
+    "manufacturer": "UNI-ROYAL(厚声)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C162008",
+    "name": "MCR03EZPJ334",
+    "description": "电阻类型:厚膜电阻;阻值:330kΩ;精度:±5%;功率:100mW;工作电压:50V;温度系数:±200ppm/℃;",
+    "manufacturer": "ROHM(罗姆)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C162005",
+    "name": "MCR03EZPJ204",
+    "description": "电阻类型:厚膜电阻;阻值:200kΩ;精度:±5%;功率:100mW;工作电压:50V;温度系数:±200ppm/℃;",
+    "manufacturer": "ROHM(罗姆)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C385913",
+    "name": "SY0603FNORP",
+    "description": "阻值:0Ω;精度:±1%;功率:-;",
+    "manufacturer": "SANYEAR(叁叶源)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C4292607",
+    "name": "TRR03EZPJ000",
+    "description": "电阻类型:厚膜电阻;阻值:0Ω;精度:-;功率:100mW;工作电压:50V;温度系数:-;",
+    "manufacturer": "ROHM(罗姆)",
+    "footprint": "R0603"
+  },
+  {
+    "id": "C54431899",
+    "name": "CYA1770-10UH",
+    "description": "电感值:10uH;精度:±20%;额定电流:16.5A;饱和电流(Isat):29A;",
+    "manufacturer": "SHOU HAN(首韩)",
+    "footprint": "IND-SMD_L17.5-W17.5_CKST1707"
+  },
+  {
+    "id": "C7431080",
+    "name": "CYH125-10UH",
+    "description": "电感值:10uH;精度:±20%;额定电流:6.8A;直流电阻(DCR):15.8mΩ;",
+    "manufacturer": "SHOU HAN(首韩)",
+    "footprint": "IND-SMD_L12.5-W12.5"
+  },
+  {
+    "id": "C51905202",
+    "name": "YSPI1350S-100M",
+    "description": "电感值:10uH;精度:±20%;额定电流:9A;饱和电流(Isat):12A;类型:-;",
+    "manufacturer": "YJYCOIN(益嘉源)",
+    "footprint": "IND-SMD_L13.5-W12.6_FAUL1350"
+  },
+  {
+    "id": "C3349944",
+    "name": "CPD1415B-100M",
+    "description": "电感值:10uH;精度:±20%;额定电流:8A;饱和电流(Isat):12.3A;类型:-;品质因数:-;",
+    "manufacturer": "CODACA(科达嘉)",
+    "footprint": "IND-TH_4P-L15.5-W14.0_CPD1415B"
+  },
+  {
+    "query": "52.5k",
+    "matches": []
+  },
+  {
+    "query": "100kΩ",
+    "matches": [
+      {
+        "id": "C54345",
+        "name": "TC0325B1003T5E",
+        "description": "电阻类型:薄膜电阻;阻值:100kΩ;精度:±0.1%;功率:167mW;工作电压:75V;温度系数:±25ppm/℃;",
+        "footprint": "R0603"
+      },
+      {
+        "id": "C177186",
+        "name": "RM06FTN1003",
+        "description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "query": "100nF 50V",
+    "matches": [
+      {
+        "id": "C880612",
+        "name": "TCC0603X7R104M500CTS",
+        "description": "容值:100nF;精度:±20%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C2909627",
+        "name": "CS1608X7R104K500NRB",
+        "description": "容值:100nF;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C3031944",
+        "name": "C0603C104J5REC7411",
+        "description": "容值:100nF;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C342998",
+        "name": "CGA3E2X7R1H104KT0Y0S",
+        "description": "容值:100nF;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C435275",
+        "name": "0603B104K500NT_C435275",
+        "description": "容值:100nF;额定电压:50V;材质(温度系数):X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C108097",
+        "name": "0603B104M500",
+        "description": "容值:100nF;额定电压:50V;材质(温度系数):X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C125841",
+        "name": "0603F104Z250",
+        "description": "容值:100nF;额定电压:50V;材质(温度系数):Y5V;",
+        "footprint": "C0603"
+      }
+    ]
+  },
+  {
+    "query": "10uH 10A",
+    "matches": [
+      {
+        "id": "C7587744",
+        "name": "HX CYA1050-10UH",
+        "description": "电感值:10uH;精度:±20%;额定电流:7A;饱和电流(Isat):10A;",
+        "footprint": "IND-SMD_L11.6-W10.1"
+      }
+    ]
+  }
+]

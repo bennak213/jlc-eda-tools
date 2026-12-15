@@ -1,0 +1,450 @@
+[
+  {
+    "term": "52K5",
+    "items": [
+      {
+        "id": "C4184401",
+        "name": "PHT0805Y5252BGT",
+        "description": "电阻类型:薄膜电阻;阻值:52.5kΩ;精度:±0.1%;功率:60mW;工作电压:150V;温度系数:±15ppm/℃;",
+        "footprint": "R0805"
+      },
+      {
+        "id": "C4207123",
+        "name": "D55342H07B52B5RWS",
+        "description": "电阻类型:薄膜电阻;阻值:52.5kΩ;精度:±0.1%;功率:250mW;温度系数:±50ppm/℃;",
+        "footprint": "R1206"
+      },
+      {
+        "id": "C25509228",
+        "name": "FH52K-50S-0.5SH(99)",
+        "description": "锁定特性:翻盖式;触点类型:下接;触点数量:50P;间距:0.5mm;安装方式:卧贴;工作温度:-40℃~+105℃;",
+        "footprint": "CONN-SMD_50P-P0.50_FH52K-50S-0.5SH"
+      },
+      {
+        "id": "C3168605",
+        "name": "FH52K-50S-0.5SH",
+        "description": "锁定特性:翻盖式;触点类型:下接;触点数量:50P;间距:0.5mm;安装方式:卧贴;工作温度:-40℃~+125℃;",
+        "footprint": "CONN-SMD_50P-P0.50_FH52K-50S-0.5SH"
+      },
+      {
+        "id": "C4302116",
+        "name": "TNPW08052K58BETY",
+        "description": "电阻类型:薄膜电阻;阻值:2.58kΩ;精度:±0.1%;功率:125mW;温度系数:±25ppm/℃;",
+        "footprint": "R0805"
+      },
+      {
+        "id": "C2836873",
+        "name": "FN21X152K500PXG",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0805"
+      },
+      {
+        "id": "C5254631",
+        "name": "CGA0603X7R152K500JT",
+        "description": "容值:1.5nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C1851",
+        "name": "1206B152K500NT",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C1206"
+      },
+      {
+        "id": "C599680",
+        "name": "C0603C152K5RACAUTO",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;材质(温度系数):X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C285104",
+        "name": "0201B152K500NT",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0201"
+      },
+      {
+        "id": "C22435931",
+        "name": "CGA0201X7R152K500ET",
+        "description": "容值:1.5nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0201"
+      },
+      {
+        "id": "C1808043",
+        "name": "PTF652K5000AXR6",
+        "description": "电阻类型:金属膜电阻;阻值:2.5kΩ;精度:±0.05%;功率:250mW;温度系数:±15ppm/℃;",
+        "footprint": "RES-TH_BD3.7-L9.5-D0.7"
+      },
+      {
+        "id": "C5186833",
+        "name": "HGC1206R7152K500NTHJ",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C1206"
+      },
+      {
+        "id": "C282839",
+        "name": "TCC1206X7R152K501DT",
+        "description": "容值:1.5nF;精度:±10%;额定电压:500V;温度系数:X7R;",
+        "footprint": "C1206"
+      },
+      {
+        "id": "C3876816",
+        "name": "C0402C152K5GECAUTO",
+        "description": "容值:1.5nF;精度:±10%;额定电压:50V;温度系数:C0G;",
+        "footprint": "C0402"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF5232",
+    "items": [
+      {
+        "id": "C23198",
+        "name": "0603WAF5232T5E",
+        "description": "电阻类型:厚膜电阻;阻值:52.3kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF5252",
+    "items": []
+  },
+  {
+    "term": "RC0603FR-0752K5L",
+    "items": []
+  },
+  {
+    "term": "100kΩ",
+    "items": [
+      {
+        "id": "C714492",
+        "name": "MOF5WS-100KΩ±5%T",
+        "description": "电阻类型:金属氧化膜电阻;阻值:100kΩ;精度:±5%;功率:5W;温度系数:±700ppm/℃;",
+        "footprint": "RES-TH_BD6.0-L17.5-P21.50-D0.7"
+      },
+      {
+        "id": "C714116",
+        "name": "MF1W-100KΩ±1%T",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:1W;温度系数:±200ppm/℃;",
+        "footprint": "RES-TH_BD4.5-L11.5-P15.50-D0.7"
+      },
+      {
+        "id": "C714328",
+        "name": "CF1/4W-100KΩ±5%T52",
+        "description": "电阻类型:碳膜电阻;阻值:100kΩ;精度:±5%;功率:250mW;温度系数:-1500ppm/℃~+300ppm/℃;",
+        "footprint": "RES-TH_BD2.3-L6.5-P10.50-D0.5"
+      },
+      {
+        "id": "C714036",
+        "name": "MF1/4W-100KΩ±1%T52",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:250mW;温度系数:±200ppm/℃;",
+        "footprint": "RES-TH_BD2.3-L6.5-P10.50-D0.5"
+      },
+      {
+        "id": "C385439",
+        "name": "RN1/2WS100KΩFT/BA1",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:500mW;温度系数:±100ppm/℃;",
+        "footprint": "RES-TH_BD2.3-L6.5-P10.50-D0.5"
+      },
+      {
+        "id": "C119444",
+        "name": "MF1/2W-100KΩ±1% T",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;精度:±1%;功率:500mW;温度系数:±100ppm/℃;温度系数:±100ppm/℃;",
+        "footprint": "RES-TH_BD3.3-L9.0-P13.00-D0.6"
+      },
+      {
+        "id": "C136541",
+        "name": "RI40-1/4W-100KΩ ±1% T",
+        "description": "电阻类型:-;阻值:100kΩ;精度:±1%;功率:250mW;温度系数:±250ppm/℃;",
+        "footprint": "RES-TH_BD2.3-L6.5-P10.50-D0.5"
+      },
+      {
+        "id": "C121711",
+        "name": "MOF2WS-100KΩ±5% T",
+        "description": "电阻类型:金属氧化膜电阻;阻值:100kΩ;精度:±5%;功率:2W;温度系数:±350ppm/℃;",
+        "footprint": "RES-TH_BD4.5-L11.5-P15.50-D0.7"
+      },
+      {
+        "id": "C385267",
+        "name": "RN1WS100KΩFT/BA1",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:1W;温度系数:±100ppm/℃;",
+        "footprint": "RES-TH_BD3.3-L9.2-P13.20-D0.6"
+      },
+      {
+        "id": "C714194",
+        "name": "MF3WS-100KΩ±1%T",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:3W;温度系数:±200ppm/℃;",
+        "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7"
+      },
+      {
+        "id": "C714466",
+        "name": "MOF3WS-100KΩ±5%T",
+        "description": "电阻类型:金属氧化膜电阻;阻值:100kΩ;精度:±5%;功率:3W;温度系数:±700ppm/℃;",
+        "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7"
+      },
+      {
+        "id": "C714423",
+        "name": "MOF2WS-100KΩ±5%T",
+        "description": "电阻类型:金属氧化膜电阻;阻值:100kΩ;精度:±5%;功率:2W;温度系数:±700ppm/℃;",
+        "footprint": "RES-TH_BD4.5-L11.5-P15.00-D0.6"
+      },
+      {
+        "id": "C121880",
+        "name": "MOF3WS-100KΩ±5% T",
+        "description": "电阻类型:金属氧化膜电阻;阻值:100kΩ;精度:±5%;功率:3W;温度系数:±350ppm/℃;",
+        "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7"
+      },
+      {
+        "id": "C119754",
+        "name": "MF3WS-100KΩ±1% T",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:3W;温度系数:±100ppm/℃;",
+        "footprint": "RES-TH_BD5.0-L15.5-P19.50-D0.7"
+      },
+      {
+        "id": "C119512",
+        "name": "MF1W-100KΩ±1% T",
+        "description": "电阻类型:金属膜电阻;阻值:100kΩ;精度:±1%;功率:1W;温度系数:±100ppm/℃;",
+        "footprint": "RES-TH_BD4.5-L11.5-P15.50-D0.7"
+      }
+    ]
+  },
+  {
+    "term": "0603WAF1003",
+    "items": [
+      {
+        "id": "C25803",
+        "name": "0603WAF1003T5E",
+        "description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "footprint": "R0603"
+      }
+    ]
+  },
+  {
+    "term": "CL10B104KB8NNNC",
+    "items": [
+      {
+        "id": "C1591",
+        "name": "CL10B104KB8NNNC",
+        "description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C9900008356",
+        "name": "CL10B104KB8NNNC_C9900008356",
+        "description": "",
+        "footprint": "C0603"
+      },
+      {
+        "id": "C9900007620",
+        "name": "CL10B104KB8NNNC/0603",
+        "description": "",
+        "footprint": "C0603"
+      }
+    ]
+  },
+  {
+    "term": "GRM188R71E104KA01D",
+    "items": [
+      {
+        "id": "C77050",
+        "name": "GRM188R71E104KA01D",
+        "description": "容值:100nF;精度:±10%;额定电压:25V;材质(温度系数):X7R;",
+        "footprint": "C0603"
+      }
+    ]
+  },
+  {
+    "term": "47uF 63V",
+    "items": [
+      {
+        "id": "C20485565",
+        "name": "MT29F1G16ABBDAHC-IT:D",
+        "description": "存储容量:1Gbit;工作电压:1.7V~1.95V;",
+        "footprint": "VFBGA-63_L13.0-W10.5-P0.80-BL"
+      },
+      {
+        "id": "C20540978",
+        "name": "MT29F2G08ABAGAH4-AAT:G",
+        "description": "存储容量:2Gbit;时钟频率(fc):-;工作电压:2.7V~3.6V;",
+        "footprint": "VFBGA-63_L11.0-W9.0-P0.80-TL_WINBOND_W29N04GXBIBA"
+      },
+      {
+        "id": "C9900020726",
+        "name": "1.0uF/63V/4.2*7*8.9/e=5cm/EPCO",
+        "description": "",
+        "footprint": "CAP-TH_L7.0-W4.4-P5.20-D0.5"
+      },
+      {
+        "id": "C9900293586",
+        "name": "BM06B-BSSWS-A-TB",
+        "description": "",
+        "footprint": "CONN-SMD_BM06B-BSSWS-A-TB"
+      },
+      {
+        "id": "C9900017020",
+        "name": "EC7.5/18.0",
+        "description": "",
+        "footprint": "CAP-TH_BD18.0-P7.50-D1.2-FD"
+      },
+      {
+        "id": "C20540987",
+        "name": "MT29F4G08ABBFAH4-AAT:F TR",
+        "description": "存储容量:4Gbit;时钟频率(fc):-;工作电压:1.7V~1.95V;",
+        "footprint": "VFBGA-63_L11.0-W9.0-P0.80-BL_MT29F2G08ABAEAH4-IT-E"
+      },
+      {
+        "id": "C48970907",
+        "name": "RYGVT63V47UF6*7",
+        "description": "容值:47uF;精度:±20%;额定电压:63V;纹波电流:75mA@120Hz;",
+        "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-FD"
+      },
+      {
+        "id": "C2960225",
+        "name": "63V47uF CD288",
+        "description": "容值:47uF;精度:±20%;精度:±20%;额定电压:63V;",
+        "footprint": "CAP-TH_BD6.3-P2.50-D0.5-FD"
+      },
+      {
+        "id": "C970680",
+        "name": "RVT1J470M0810 47UF 63V",
+        "description": "容值:47uF;精度:±20%;额定电压:63V;纹波电流:125mA@120Hz;等效串联电阻(ESR):-;",
+        "footprint": "CAP-SMD_BD8.0-L8.3-W8.3-FD"
+      },
+      {
+        "id": "C19270693",
+        "name": "JBLH2470M063D090RLM 47UF 63V",
+        "description": "容值:47uF;精度:±20%;精度:±20%;额定电压:63V;纹波电流:950mA@100kHz;等效串联电阻(ESR):60mΩ@100kHz;",
+        "footprint": "CAP-TH_BD8.0-P3.50-D0.6-FD-2"
+      },
+      {
+        "id": "C346980",
+        "name": "NXH63VB47M6.3*11_LO",
+        "description": "容值:47uF;额定电压:63V;",
+        "footprint": "CAP-TH_BD6.3-P2.50-D1.0-FD"
+      },
+      {
+        "id": "C9900092009",
+        "name": "RT1_47uF/63V",
+        "description": "",
+        "footprint": "CAP-TH_BD6.3-P2.50-D0.6-FD"
+      },
+      {
+        "id": "C400080",
+        "name": "CT4-1206-2F4-63V-0.47uF-M",
+        "description": "容值:470nF;精度:±20%;额定电压:63V;温度系数:-;",
+        "footprint": "CAP-TH_L5.3-W3.8-P5.08-D0.5"
+      },
+      {
+        "id": "C9900202718",
+        "name": "CA55-Y-63V-47uF-M",
+        "description": "",
+        "footprint": "CAP-SMD_L7.5-W6.1"
+      },
+      {
+        "id": "C9900023708",
+        "name": "47UF/63V/1210",
+        "description": "",
+        "footprint": "C1210"
+      }
+    ]
+  },
+  {
+    "term": "47uF63V",
+    "items": []
+  },
+  {
+    "term": "10uH 9A",
+    "items": [
+      {
+        "id": "C9900092420",
+        "name": "FQD11P06TM_C9900092420",
+        "description": "",
+        "footprint": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW"
+      },
+      {
+        "id": "C9900003816",
+        "name": "BZD27-C5V1P",
+        "description": "",
+        "footprint": "SMF_L2.8-W1.8-LS3.7-FD-1"
+      },
+      {
+        "id": "C9900015122",
+        "name": "PLZ3V3B-G3/H",
+        "description": "",
+        "footprint": "DO-219AC_L1.9-W1.3-LS2.5-R-RD"
+      },
+      {
+        "id": "C9900191807",
+        "name": "SDM50N60TA",
+        "description": "",
+        "footprint": "DIP-27_NFVA35065L32"
+      },
+      {
+        "id": "C280384",
+        "name": "MB6S_C280384",
+        "description": "正向压降(Vf):-;直流反向耐压(Vr):-;平均整流电流(Io):-;正向浪涌电流(Ifsm):-;",
+        "footprint": "MBS_L4.7-W4.0-P2.50-LS7.0-TL"
+      },
+      {
+        "id": "C3590881",
+        "name": "S125",
+        "description": "正向压降(Vf):1.1V@800mA;直流反向耐压(Vr):250V;整流电流:800mA;",
+        "footprint": "TO-269AA_L4.8-W3.9-P2.54-LS6.7-BL"
+      },
+      {
+        "id": "C606157",
+        "name": "NTBLS1D1N08H",
+        "description": "数量:1个N沟道;漏源电压(Vdss):80V;连续漏极电流(Id):351A;导通电阻(RDS(on)):0.92mΩ@10V;耗散功率(Pd):311W;阈值电压(Vgs(th)):2V;",
+        "footprint": "H-PSOF-8_L9.8-W11.7-P1.20-BL"
+      },
+      {
+        "id": "C5245058",
+        "name": "FRS1ME-7",
+        "description": "二极管配置:1个独立式;正向压降(Vf):1.3V@1A;直流反向耐压(Vr):1kV;整流电流:1A;反向恢复时间(Trr):500ns;",
+        "footprint": "DO-219AA_L2.8-W1.9-LS3.8-RD"
+      },
+      {
+        "id": "C5123267",
+        "name": "SDM30N60FA",
+        "description": "类型:IGBT;漏源电压(Vdss):600V;连续漏极电流(Id):30A;开关频率:-;",
+        "footprint": "DIP-29_L52.5-W31.0_SDM30N60FA"
+      },
+      {
+        "id": "C9900004625",
+        "name": "S07G-M",
+        "description": "",
+        "footprint": "SMA_L4.3-W2.6-LS5.1-R-RD"
+      },
+      {
+        "id": "C123984",
+        "name": "MD7S",
+        "description": "正向压降(Vf):1V@400mA;直流反向耐压 (Vr):1kV;整流电流:500mA;非重复峰值浪涌电流 (Ifsm):30A;",
+        "footprint": "DIO-BG-SMD_MD-S"
+      },
+      {
+        "id": "C5264405",
+        "name": "V2PM15HM3/H",
+        "description": "二极管配置:1个独立式;正向压降(Vf):1.41V@2A;直流反向耐压(Vr):150V;整流电流:2A;",
+        "footprint": "MICROSMP_L2.2-W1.3-LS2.5-RD"
+      },
+      {
+        "id": "C3590609",
+        "name": "B380S2A-SLIM",
+        "description": "正向压降(Vf):-;直流反向耐压(Vr):800V;整流电流:2.3A;",
+        "footprint": "TO-269AA_L4.7-W3.9-P2.54-BL"
+      },
+      {
+        "id": "C212803",
+        "name": "S250",
+        "description": "正向压降(Vf):950mV@800mA;直流反向耐压(Vr):600V;整流电流:800mA;正向浪涌电流(Ifsm):44A;",
+        "footprint": "TO-269AA_L4.7-W3.9-P2.54-BL"
+      },
+      {
+        "id": "C7012101",
+        "name": "SMF4L6.0AQ-7",
+        "description": "极性:单向;反向工作电压(Vrwm):6V;钳位电压:10.3V;峰值脉冲电流(Ipp):38.3A;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):6.67V;",
+        "footprint": "DO-219AA_L2.8-W1.9-LS3.8-RD"
+      }
+    ]
+  }
+]

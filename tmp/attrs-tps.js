@@ -1,0 +1,2 @@
+const n=JSON.parse(await eda.sch_Netlist.getNetlist('JLCEDA'));
+return Object.values(n.components).filter(c=>['R10','C11','C12','C13','C14','C15'].includes(c.props.Designator)).map(c=>({ref:c.props.Designator,props:Object.fromEntries(Object.entries(c.props).filter(([k])=>['Device','Footprint','Designator','Supplier Part','Manufacturer','Manufacturer Part','Name','Description','DeviceName','FootprintName','Add into BOM','LCSC Part Name'].includes(k)))}));

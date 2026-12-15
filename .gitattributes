@@ -1,0 +1,7 @@
+# Preserve original bytes, including CSV line endings, across platforms.
+local-library/** -text
+local-library/modules.sqlite3 binary
+output/** -text
+tmp/** -text
+*.png binary
+*.pdf binary

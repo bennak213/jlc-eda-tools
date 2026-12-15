@@ -1,0 +1,4322 @@
+{
+  "bom": [
+    {
+      "位号": "U1",
+      "厂商": "ST(意法半导体)",
+      "型号": "STM32F407VET6",
+      "封装": "LQFP-100_L14.0-W14.0-P0.50-LS16.0-BL",
+      "用途": "主控（信号和电源两部分共用一颗）",
+      "立创编号": "C28730",
+      "规格": "CPU内核:ARM Cortex-M4;CPU最大主频:168MHz;CPU位数:32 Bit;"
+    },
+    {
+      "位号": "X1",
+      "厂商": "SOSET(索斯特)",
+      "型号": "3225 8M 12PF 10PPM",
+      "封装": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+      "用途": "HSE 8 MHz，CL=12 pF",
+      "立创编号": "C5181478",
+      "规格": "频率:8MHz;常温频差:±10ppm;负载电容:12pF;频率稳定度:±30ppm;"
+    },
+    {
+      "位号": "H1",
+      "厂商": "XFCN(兴飞)",
+      "型号": "PZ254V-11-04P",
+      "封装": "HDR-TH_4P-P2.54-V-M",
+      "用途": "1=3V3 参考 / 2=SWCLK / 3=SWDIO / 4=GND",
+      "立创编号": "C2691448",
+      "规格": "插针结构:1x4P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:4P;额定电流:3A;额定电压:250V;配合针长度:6.1mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;"
+    },
+    {
+      "位号": "R1",
+      "厂商": "UNI-ROYAL(厚声)",
+      "型号": "0603WAF1002T5E",
+      "封装": "R0603",
+      "用途": "BOOT0 下拉",
+      "立创编号": "C25804",
+      "规格": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+    },
+    {
+      "位号": "R2",
+      "厂商": "UNI-ROYAL(厚声)",
+      "型号": "0603WAF1002T5E",
+      "封装": "R0603",
+      "用途": "PB2/BOOT1 下拉",
+      "立创编号": "C25804",
+      "规格": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+    },
+    {
+      "位号": "C1",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 11 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C2",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 19 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C3",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 28 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C4",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 50 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C5",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 75 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C6",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "VDD 100 脚去耦",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "C7",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10A475KO8NNNC",
+      "封装": "C0603",
+      "用途": "3V3 储能",
+      "立创编号": "C19666",
+      "规格": "容值:4.7uF;精度:±10%;额定电压:16V;温度系数:X5R;"
+    },
+    {
+      "位号": "C12",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10A225KO8NNNC",
+      "封装": "C0603",
+      "用途": "VCAP_1 49 脚独立接地电容",
+      "立创编号": "C23630",
+      "规格": "容值:2.2uF;精度:±10%;额定电压:16V;温度系数:X5R;"
+    },
+    {
+      "位号": "C13",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10A225KO8NNNC",
+      "封装": "C0603",
+      "用途": "VCAP_2 73 脚独立接地电容",
+      "立创编号": "C23630",
+      "规格": "容值:2.2uF;精度:±10%;额定电压:16V;温度系数:X5R;"
+    },
+    {
+      "位号": "C14",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10C180JB8NNNC",
+      "封装": "C0603",
+      "用途": "OSC_IN 估算负载",
+      "立创编号": "C1647",
+      "规格": "容值:18pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+    },
+    {
+      "位号": "C15",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10C180JB8NNNC",
+      "封装": "C0603",
+      "用途": "OSC_OUT 估算负载",
+      "立创编号": "C1647",
+      "规格": "容值:18pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+    },
+    {
+      "位号": "C16",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10B104KB8NNNC",
+      "封装": "C0603",
+      "用途": "NRST 复位滤波",
+      "立创编号": "C1591",
+      "规格": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+    },
+    {
+      "位号": "X2",
+      "厂商": "Micro Crystal(瑞士微晶)",
+      "型号": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC",
+      "封装": "CRYSTAL-SMD_L3.2-W1.5-1",
+      "用途": "LSE 32.768 kHz，CL=6 pF",
+      "立创编号": "C5366540",
+      "规格": "频率:32.768kHz;常温频差:±20ppm;负载电容:6pF;频率稳定度:-;"
+    },
+    {
+      "位号": "C17",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10C060CB8NNNC",
+      "封装": "C0603",
+      "用途": "OSC32_IN 负载，按约 3 pF 杂散估算",
+      "立创编号": "C307496",
+      "规格": "容值:6pF;额定电压:50V;温度系数:C0G;"
+    },
+    {
+      "位号": "C18",
+      "厂商": "SAMSUNG(三星)",
+      "型号": "CL10C060CB8NNNC",
+      "封装": "C0603",
+      "用途": "OSC32_OUT 负载，按约 3 pF 杂散估算",
+      "立创编号": "C307496",
+      "规格": "容值:6pF;额定电压:50V;温度系数:C0G;"
+    }
+  ],
+  "layout": {
+    "anchor": "U1",
+    "components": [
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "valueVisible": true,
+            "x": 220,
+            "y": 720
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "valueVisible": true,
+            "x": 220,
+            "y": 170
+          },
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "valueVisible": true,
+            "x": 615,
+            "y": 705
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "valueVisible": true,
+            "x": 615,
+            "y": 585
+          }
+        ],
+        "footprint": "LQFP-100_L14.0-W14.0-P0.50-LS16.0-BL",
+        "lcsc": "C28730",
+        "mirror": false,
+        "name": "STM32F407VET6",
+        "nameExpression": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "PA0-WKUP(PA0)",
+            "number": "23",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 710
+          },
+          {
+            "name": "PA1",
+            "number": "24",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 700
+          },
+          {
+            "name": "PA2",
+            "number": "25",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 690
+          },
+          {
+            "name": "PA3",
+            "number": "26",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 680
+          },
+          {
+            "name": "PA4",
+            "number": "29",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 670
+          },
+          {
+            "name": "PA5",
+            "number": "30",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 660
+          },
+          {
+            "name": "PA6",
+            "number": "31",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 650
+          },
+          {
+            "name": "PA7",
+            "number": "32",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 640
+          },
+          {
+            "name": "PB0",
+            "number": "35",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 710
+          },
+          {
+            "name": "PB1",
+            "number": "36",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 700
+          },
+          {
+            "name": "PB10",
+            "number": "47",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 600
+          },
+          {
+            "name": "PB11",
+            "number": "48",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 590
+          },
+          {
+            "name": "PB12",
+            "number": "51",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 580
+          },
+          {
+            "name": "PB13",
+            "number": "52",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 570
+          },
+          {
+            "name": "PB14",
+            "number": "53",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 560
+          },
+          {
+            "name": "PB15",
+            "number": "54",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 550
+          },
+          {
+            "name": "PA8",
+            "number": "67",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 620
+          },
+          {
+            "name": "PA9",
+            "number": "68",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 610
+          },
+          {
+            "name": "PA10",
+            "number": "69",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 600
+          },
+          {
+            "name": "PA11",
+            "number": "70",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 590
+          },
+          {
+            "name": "PA12",
+            "number": "71",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 580
+          },
+          {
+            "name": "PA13(JTMS-SWDIO)",
+            "number": "72",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 570
+          },
+          {
+            "name": "PB3(JTDOTRACESWO)",
+            "number": "89",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 680
+          },
+          {
+            "name": "PB4(NJTRST)",
+            "number": "90",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 670
+          },
+          {
+            "name": "PB5",
+            "number": "91",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 660
+          },
+          {
+            "name": "PB6",
+            "number": "92",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 650
+          },
+          {
+            "name": "PB7",
+            "number": "93",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 640
+          },
+          {
+            "name": "PB8",
+            "number": "95",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 620
+          },
+          {
+            "name": "PB9",
+            "number": "96",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 610
+          },
+          {
+            "name": "PB2-BOOT1(PB2)",
+            "number": "37",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 690
+          },
+          {
+            "name": "PA14(JTCK-SWCLK)",
+            "number": "76",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 560
+          },
+          {
+            "name": "PA15(JTDI)",
+            "number": "77",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 550
+          },
+          {
+            "name": "PC13",
+            "number": "7",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 390
+          },
+          {
+            "name": "PC14-OSC32_IN(PC14)",
+            "number": "8",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 380
+          },
+          {
+            "name": "PC15-OSC32_OUT(PC15)",
+            "number": "9",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 370
+          },
+          {
+            "name": "PC0",
+            "number": "15",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 530
+          },
+          {
+            "name": "PC1",
+            "number": "16",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 520
+          },
+          {
+            "name": "PC2",
+            "number": "17",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 510
+          },
+          {
+            "name": "PC3",
+            "number": "18",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 500
+          },
+          {
+            "name": "PC4",
+            "number": "33",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 490
+          },
+          {
+            "name": "PC5",
+            "number": "34",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 480
+          },
+          {
+            "name": "PD8",
+            "number": "55",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 440
+          },
+          {
+            "name": "PD9",
+            "number": "56",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 430
+          },
+          {
+            "name": "PD10",
+            "number": "57",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 420
+          },
+          {
+            "name": "PD11",
+            "number": "58",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 410
+          },
+          {
+            "name": "PD12",
+            "number": "59",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 400
+          },
+          {
+            "name": "PD13",
+            "number": "60",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 390
+          },
+          {
+            "name": "PD14",
+            "number": "61",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 380
+          },
+          {
+            "name": "PD15",
+            "number": "62",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 370
+          },
+          {
+            "name": "PC6",
+            "number": "63",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 470
+          },
+          {
+            "name": "PC7",
+            "number": "64",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 460
+          },
+          {
+            "name": "PC8",
+            "number": "65",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 440
+          },
+          {
+            "name": "PC9",
+            "number": "66",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 430
+          },
+          {
+            "name": "PC10",
+            "number": "78",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 420
+          },
+          {
+            "name": "PC11",
+            "number": "79",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 410
+          },
+          {
+            "name": "PC12",
+            "number": "80",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 400
+          },
+          {
+            "name": "PD0",
+            "number": "81",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 530
+          },
+          {
+            "name": "PD1",
+            "number": "82",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 520
+          },
+          {
+            "name": "PD2",
+            "number": "83",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 510
+          },
+          {
+            "name": "PD3",
+            "number": "84",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 500
+          },
+          {
+            "name": "PD4",
+            "number": "85",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 490
+          },
+          {
+            "name": "PD5",
+            "number": "86",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 480
+          },
+          {
+            "name": "PD6",
+            "number": "87",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 470
+          },
+          {
+            "name": "PD7",
+            "number": "88",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 460
+          },
+          {
+            "name": "PE2",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 330
+          },
+          {
+            "name": "PE3",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 320
+          },
+          {
+            "name": "PE4",
+            "number": "3",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 310
+          },
+          {
+            "name": "PE5",
+            "number": "4",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 300
+          },
+          {
+            "name": "PE6",
+            "number": "5",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 290
+          },
+          {
+            "name": "PE7",
+            "number": "38",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 280
+          },
+          {
+            "name": "PE8",
+            "number": "39",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 260
+          },
+          {
+            "name": "PE9",
+            "number": "40",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 250
+          },
+          {
+            "name": "PE10",
+            "number": "41",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 240
+          },
+          {
+            "name": "PE11",
+            "number": "42",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 230
+          },
+          {
+            "name": "PE12",
+            "number": "43",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 220
+          },
+          {
+            "name": "PE13",
+            "number": "44",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 210
+          },
+          {
+            "name": "PE14",
+            "number": "45",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 200
+          },
+          {
+            "name": "PE15",
+            "number": "46",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 190
+          },
+          {
+            "name": "PE0",
+            "number": "97",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 350
+          },
+          {
+            "name": "PE1",
+            "number": "98",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 200,
+            "y": 340
+          },
+          {
+            "name": "BOOT0",
+            "number": "94",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 310
+          },
+          {
+            "name": "NRST",
+            "number": "14",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 290
+          },
+          {
+            "name": "VCAP_1",
+            "number": "49",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 270
+          },
+          {
+            "name": "VCAP_2",
+            "number": "73",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 260
+          },
+          {
+            "name": "PH0-OSC_IN(PH0)",
+            "number": "12",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 340
+          },
+          {
+            "name": "PH1-OSC_OUT(PH1)",
+            "number": "13",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1",
+            "x": 415,
+            "y": 330
+          },
+          {
+            "name": "VBAT",
+            "number": "6",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 695
+          },
+          {
+            "name": "VSS",
+            "number": "10",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 655
+          },
+          {
+            "name": "VDD",
+            "number": "11",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 675
+          },
+          {
+            "name": "VDD",
+            "number": "19",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 665
+          },
+          {
+            "name": "VSSA",
+            "number": "20",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 605
+          },
+          {
+            "name": "VREF+",
+            "number": "21",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 695
+          },
+          {
+            "name": "VDDA",
+            "number": "22",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 605
+          },
+          {
+            "name": "VSS",
+            "number": "27",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 645
+          },
+          {
+            "name": "VDD",
+            "number": "28",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 655
+          },
+          {
+            "name": "VDD",
+            "number": "50",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 645
+          },
+          {
+            "name": "VSS",
+            "number": "74",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 635
+          },
+          {
+            "name": "VDD",
+            "number": "75",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 635
+          },
+          {
+            "name": "VSS",
+            "number": "99",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 715,
+            "y": 625
+          },
+          {
+            "name": "VDD",
+            "number": "100",
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2",
+            "x": 595,
+            "y": 625
+          }
+        ],
+        "ref": "U1",
+        "rotation": 0,
+        "subParts": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "mirror": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.1"
+          },
+          {
+            "dx": 365,
+            "dy": 200,
+            "mirror": false,
+            "rotation": 0,
+            "subPartName": "STM32F407VET6.2"
+          }
+        ],
+        "symbol": "STM32F407VET6",
+        "x": 290,
+        "y": 450
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "valueVisible": true,
+            "x": 660,
+            "y": 360
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "valueVisible": true,
+            "x": 660,
+            "y": 310
+          }
+        ],
+        "footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+        "lcsc": "C5181478",
+        "mirror": false,
+        "name": "3225 8M 12PF 10PPM",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "x": 650,
+            "y": 330
+          },
+          {
+            "name": "3",
+            "number": "3",
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "x": 710,
+            "y": 350
+          },
+          {
+            "name": "GND",
+            "number": "4",
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "x": 650,
+            "y": 350
+          },
+          {
+            "name": "GND",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "3225 8M 12PF 10PPM.1",
+            "x": 710,
+            "y": 330
+          }
+        ],
+        "ref": "X1",
+        "rotation": 0,
+        "symbol": "3225 8M 12PF 10PPM",
+        "value": "8MHz",
+        "x": 680,
+        "y": 340
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "valueVisible": true,
+            "x": 920,
+            "y": 270
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "valueVisible": true,
+            "x": 920,
+            "y": 210
+          }
+        ],
+        "footprint": "HDR-TH_4P-P2.54-V-M",
+        "lcsc": "C2691448",
+        "mirror": false,
+        "name": "PZ254V-11-04P",
+        "nameExpression": "={Manufacturer Part}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "x": 950,
+            "y": 230
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "x": 950,
+            "y": 240
+          },
+          {
+            "name": "3",
+            "number": "3",
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "x": 950,
+            "y": 250
+          },
+          {
+            "name": "4",
+            "number": "4",
+            "rotation": 0,
+            "subPartName": "PZ254V-11-04P_C2691448.1",
+            "x": 950,
+            "y": 260
+          }
+        ],
+        "ref": "H1",
+        "rotation": 180,
+        "symbol": "PZ254V-11-04P_C2691448",
+        "x": 930,
+        "y": 245
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "valueVisible": true,
+            "x": 615,
+            "y": 250
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "valueVisible": true,
+            "x": 615,
+            "y": 230
+          }
+        ],
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "mirror": false,
+        "name": "0603WAF1002T5E",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "x": 645,
+            "y": 245
+          },
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "x": 605,
+            "y": 245
+          }
+        ],
+        "ref": "R1",
+        "rotation": 0,
+        "symbol": "0603WAF1002T5E",
+        "value": "10kΩ",
+        "x": 625,
+        "y": 245
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "valueVisible": true,
+            "x": 790,
+            "y": 250
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "valueVisible": true,
+            "x": 790,
+            "y": 230
+          }
+        ],
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "mirror": false,
+        "name": "0603WAF1002T5E",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "x": 820,
+            "y": 245
+          },
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "0603WAF1002T5E.1",
+            "x": 780,
+            "y": 245
+          }
+        ],
+        "ref": "R2",
+        "rotation": 0,
+        "symbol": "0603WAF1002T5E",
+        "value": "10kΩ",
+        "x": 800,
+        "y": 245
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A475KO8NNNC.1",
+            "valueVisible": true,
+            "x": 1045,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A475KO8NNNC.1",
+            "valueVisible": true,
+            "x": 1045,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C19666",
+        "mirror": false,
+        "name": "CL10A475KO8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10A475KO8NNNC.1",
+            "x": 1030,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10A475KO8NNNC.1",
+            "x": 1030,
+            "y": 510
+          }
+        ],
+        "ref": "C7",
+        "rotation": 90,
+        "symbol": "CL10A475KO8NNNC",
+        "value": "4.7uF",
+        "x": 1030,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "valueVisible": true,
+            "x": 965,
+            "y": 335
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "valueVisible": true,
+            "x": 965,
+            "y": 325
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C23630",
+        "mirror": false,
+        "name": "CL10A225KO8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "x": 950,
+            "y": 325
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "x": 950,
+            "y": 355
+          }
+        ],
+        "ref": "C12",
+        "rotation": 90,
+        "symbol": "CL10A225KO8NNNC",
+        "value": "2.2uF",
+        "x": 950,
+        "y": 340
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "valueVisible": true,
+            "x": 1075,
+            "y": 335
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "valueVisible": true,
+            "x": 1075,
+            "y": 325
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C23630",
+        "mirror": false,
+        "name": "CL10A225KO8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "x": 1060,
+            "y": 325
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10A225KO8NNNC.1",
+            "x": 1060,
+            "y": 355
+          }
+        ],
+        "ref": "C13",
+        "rotation": 90,
+        "symbol": "CL10A225KO8NNNC",
+        "value": "2.2uF",
+        "x": 1060,
+        "y": 340
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "valueVisible": true,
+            "x": 620,
+            "y": 350
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "valueVisible": true,
+            "x": 620,
+            "y": 340
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1647",
+        "mirror": false,
+        "name": "CL10C180JB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "x": 605,
+            "y": 340
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "x": 605,
+            "y": 370
+          }
+        ],
+        "ref": "C14",
+        "rotation": 90,
+        "symbol": "CL10C180JB8NNNC",
+        "value": "18pF",
+        "x": 605,
+        "y": 355
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "valueVisible": true,
+            "x": 770,
+            "y": 320
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "valueVisible": true,
+            "x": 770,
+            "y": 310
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1647",
+        "mirror": false,
+        "name": "CL10C180JB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "x": 755,
+            "y": 310
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10C180JB8NNNC.1",
+            "x": 755,
+            "y": 340
+          }
+        ],
+        "ref": "C15",
+        "rotation": 90,
+        "symbol": "CL10C180JB8NNNC",
+        "value": "18pF",
+        "x": 755,
+        "y": 325
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 595,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 595,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 580,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 580,
+            "y": 510
+          }
+        ],
+        "ref": "C1",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 580,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 670,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 670,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 655,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 655,
+            "y": 510
+          }
+        ],
+        "ref": "C2",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 655,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 745,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 745,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 730,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 730,
+            "y": 510
+          }
+        ],
+        "ref": "C3",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 730,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 820,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 820,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 805,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 805,
+            "y": 510
+          }
+        ],
+        "ref": "C4",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 805,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 895,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 895,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 880,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 880,
+            "y": 510
+          }
+        ],
+        "ref": "C5",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 880,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 970,
+            "y": 490
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 970,
+            "y": 480
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 955,
+            "y": 470
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 955,
+            "y": 510
+          }
+        ],
+        "ref": "C6",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 955,
+        "y": 490
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": null,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 860,
+            "y": 340
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "valueVisible": true,
+            "x": 860,
+            "y": 330
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C1591",
+        "mirror": false,
+        "name": "CL10B104KB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 845,
+            "y": 320
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10B104KB8NNNC.1",
+            "x": 845,
+            "y": 360
+          }
+        ],
+        "ref": "C16",
+        "rotation": 90,
+        "symbol": "CL10B104KB8NNNC",
+        "value": "100nF",
+        "x": 845,
+        "y": 340
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC.1",
+            "valueVisible": true,
+            "x": 250,
+            "y": 135
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC.1",
+            "valueVisible": true,
+            "x": 250,
+            "y": 105
+          }
+        ],
+        "footprint": "CRYSTAL-SMD_L3.2-W1.5-1",
+        "lcsc": "C5366540",
+        "mirror": false,
+        "name": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "OSC1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC.1",
+            "x": 240,
+            "y": 125
+          },
+          {
+            "name": "OSC2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC.1",
+            "x": 280,
+            "y": 125
+          }
+        ],
+        "ref": "X2",
+        "rotation": 0,
+        "symbol": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC",
+        "value": "32.768kHz",
+        "x": 260,
+        "y": 125
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "valueVisible": true,
+            "x": 210,
+            "y": 90
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "valueVisible": true,
+            "x": 210,
+            "y": 80
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C307496",
+        "mirror": false,
+        "name": "CL10C060CB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "x": 195,
+            "y": 70
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "x": 195,
+            "y": 110
+          }
+        ],
+        "ref": "C17",
+        "rotation": 0,
+        "symbol": "CL10C060CB8NNNC",
+        "value": "6pF",
+        "x": 195,
+        "y": 90
+      },
+      {
+        "attributes": [
+          {
+            "alignMode": 3,
+            "key": "Designator",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "valueVisible": true,
+            "x": 340,
+            "y": 90
+          },
+          {
+            "alignMode": null,
+            "key": "Name",
+            "keyVisible": false,
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "valueVisible": true,
+            "x": 340,
+            "y": 80
+          }
+        ],
+        "footprint": "C0603",
+        "lcsc": "C307496",
+        "mirror": false,
+        "name": "CL10C060CB8NNNC",
+        "nameExpression": "={Value}",
+        "pins": [
+          {
+            "name": "1",
+            "number": "1",
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "x": 325,
+            "y": 70
+          },
+          {
+            "name": "2",
+            "number": "2",
+            "rotation": 0,
+            "subPartName": "CL10C060CB8NNNC.1",
+            "x": 325,
+            "y": 110
+          }
+        ],
+        "ref": "C18",
+        "rotation": 0,
+        "symbol": "CL10C060CB8NNNC",
+        "value": "6pF",
+        "x": 325,
+        "y": 90
+      }
+    ],
+    "drc": [
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      },
+      {
+        "rule": "SHOWDANDLING",
+        "type": "warn"
+      }
+    ],
+    "editor": "4.1.128",
+    "format": 1,
+    "nets": {
+      "3V3": [
+        "U1.6",
+        "U1.11",
+        "U1.19",
+        "U1.21",
+        "U1.22",
+        "U1.28",
+        "U1.50",
+        "U1.75",
+        "U1.100",
+        "H1.1",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "C5.2",
+        "C6.2",
+        "C7.2"
+      ],
+      "BOOT0": [
+        "U1.94",
+        "R1.1"
+      ],
+      "GND": [
+        "U1.10",
+        "U1.20",
+        "U1.27",
+        "U1.74",
+        "U1.99",
+        "X1.2",
+        "X1.4",
+        "H1.4",
+        "R1.2",
+        "R2.2",
+        "C1.1",
+        "C2.1",
+        "C3.1",
+        "C4.1",
+        "C5.1",
+        "C6.1",
+        "C7.1",
+        "C12.1",
+        "C13.1",
+        "C14.2",
+        "C15.1",
+        "C16.1",
+        "C17.1",
+        "C18.1"
+      ],
+      "NRST": [
+        "U1.14",
+        "C16.2"
+      ],
+      "OSC32_IN": [
+        "U1.8",
+        "X2.1",
+        "C17.2"
+      ],
+      "OSC32_OUT": [
+        "U1.9",
+        "X2.2",
+        "C18.2"
+      ],
+      "OSC_IN": [
+        "U1.12",
+        "X1.1",
+        "C14.1"
+      ],
+      "OSC_OUT": [
+        "U1.13",
+        "X1.3",
+        "C15.2"
+      ],
+      "PA0": [
+        "U1.23"
+      ],
+      "PA1": [
+        "U1.24"
+      ],
+      "PA10": [
+        "U1.69"
+      ],
+      "PA11": [
+        "U1.70"
+      ],
+      "PA12": [
+        "U1.71"
+      ],
+      "PA13/SWDIO": [
+        "U1.72",
+        "H1.3"
+      ],
+      "PA14/SWCLK": [
+        "U1.76",
+        "H1.2"
+      ],
+      "PA15": [
+        "U1.77"
+      ],
+      "PA2": [
+        "U1.25"
+      ],
+      "PA3": [
+        "U1.26"
+      ],
+      "PA4": [
+        "U1.29"
+      ],
+      "PA5": [
+        "U1.30"
+      ],
+      "PA6": [
+        "U1.31"
+      ],
+      "PA7": [
+        "U1.32"
+      ],
+      "PA8": [
+        "U1.67"
+      ],
+      "PA9": [
+        "U1.68"
+      ],
+      "PB0": [
+        "U1.35"
+      ],
+      "PB1": [
+        "U1.36"
+      ],
+      "PB10": [
+        "U1.47"
+      ],
+      "PB11": [
+        "U1.48"
+      ],
+      "PB12": [
+        "U1.51"
+      ],
+      "PB13": [
+        "U1.52"
+      ],
+      "PB14": [
+        "U1.53"
+      ],
+      "PB15": [
+        "U1.54"
+      ],
+      "PB2/BOOT1": [
+        "U1.37",
+        "R2.1"
+      ],
+      "PB3": [
+        "U1.89"
+      ],
+      "PB4": [
+        "U1.90"
+      ],
+      "PB5": [
+        "U1.91"
+      ],
+      "PB6": [
+        "U1.92"
+      ],
+      "PB7": [
+        "U1.93"
+      ],
+      "PB8": [
+        "U1.95"
+      ],
+      "PB9": [
+        "U1.96"
+      ],
+      "PC0": [
+        "U1.15"
+      ],
+      "PC1": [
+        "U1.16"
+      ],
+      "PC10": [
+        "U1.78"
+      ],
+      "PC11": [
+        "U1.79"
+      ],
+      "PC12": [
+        "U1.80"
+      ],
+      "PC13": [
+        "U1.7"
+      ],
+      "PC2": [
+        "U1.17"
+      ],
+      "PC3": [
+        "U1.18"
+      ],
+      "PC4": [
+        "U1.33"
+      ],
+      "PC5": [
+        "U1.34"
+      ],
+      "PC6": [
+        "U1.63"
+      ],
+      "PC7": [
+        "U1.64"
+      ],
+      "PC8": [
+        "U1.65"
+      ],
+      "PC9": [
+        "U1.66"
+      ],
+      "PD0": [
+        "U1.81"
+      ],
+      "PD1": [
+        "U1.82"
+      ],
+      "PD10": [
+        "U1.57"
+      ],
+      "PD11": [
+        "U1.58"
+      ],
+      "PD12": [
+        "U1.59"
+      ],
+      "PD13": [
+        "U1.60"
+      ],
+      "PD14": [
+        "U1.61"
+      ],
+      "PD15": [
+        "U1.62"
+      ],
+      "PD2": [
+        "U1.83"
+      ],
+      "PD3": [
+        "U1.84"
+      ],
+      "PD4": [
+        "U1.85"
+      ],
+      "PD5": [
+        "U1.86"
+      ],
+      "PD6": [
+        "U1.87"
+      ],
+      "PD7": [
+        "U1.88"
+      ],
+      "PD8": [
+        "U1.55"
+      ],
+      "PD9": [
+        "U1.56"
+      ],
+      "PE0": [
+        "U1.97"
+      ],
+      "PE1": [
+        "U1.98"
+      ],
+      "PE10": [
+        "U1.41"
+      ],
+      "PE11": [
+        "U1.42"
+      ],
+      "PE12": [
+        "U1.43"
+      ],
+      "PE13": [
+        "U1.44"
+      ],
+      "PE14": [
+        "U1.45"
+      ],
+      "PE15": [
+        "U1.46"
+      ],
+      "PE2": [
+        "U1.1"
+      ],
+      "PE3": [
+        "U1.2"
+      ],
+      "PE4": [
+        "U1.3"
+      ],
+      "PE5": [
+        "U1.4"
+      ],
+      "PE6": [
+        "U1.5"
+      ],
+      "PE7": [
+        "U1.38"
+      ],
+      "PE8": [
+        "U1.39"
+      ],
+      "PE9": [
+        "U1.40"
+      ],
+      "VCAP_1": [
+        "U1.49",
+        "C12.2"
+      ],
+      "VCAP_2": [
+        "U1.73",
+        "C13.2"
+      ]
+    },
+    "terminals": [
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 745,
+        "y": 585
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 580,
+        "y": 455
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 845,
+        "y": 300
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 950,
+        "y": 300
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 1060,
+        "y": 300
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 180,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 650,
+        "y": 385
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 710,
+        "y": 295
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "3V3",
+        "rotation": 0,
+        "symbol": "Power-5V",
+        "type": "Power",
+        "x": 565,
+        "y": 715
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "3V3",
+        "rotation": 0,
+        "symbol": "Power-5V",
+        "type": "Power",
+        "x": 745,
+        "y": 715
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "3V3",
+        "rotation": 0,
+        "symbol": "Power-5V",
+        "type": "Power",
+        "x": 580,
+        "y": 525
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 665,
+        "y": 245
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 840,
+        "y": 245
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 180,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 1000,
+        "y": 260
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "3V3",
+        "rotation": 0,
+        "symbol": "Power-5V",
+        "type": "Power",
+        "x": 1060,
+        "y": 230
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 195,
+        "y": 55
+      },
+      {
+        "kind": "netflag",
+        "mirror": false,
+        "net": "GND",
+        "rotation": 0,
+        "symbol": "Ground-GND",
+        "type": "Ground",
+        "x": 325,
+        "y": 55
+      }
+    ],
+    "texts": [],
+    "wireNets": [
+      "PA0",
+      "PA1",
+      "PA2",
+      "PA3",
+      "PA4",
+      "PA5",
+      "PA6",
+      "PA7",
+      "PB0",
+      "PB1",
+      "PB10",
+      "PB11",
+      "PB12",
+      "PB13",
+      "PB14",
+      "PB15",
+      "PA8",
+      "PA9",
+      "PA10",
+      "PA11",
+      "PA12",
+      "PA13/SWDIO",
+      "PB3",
+      "PB4",
+      "PB5",
+      "PB6",
+      "PB7",
+      "PB8",
+      "PB9",
+      "PB2/BOOT1",
+      "PA14/SWCLK",
+      "PA15",
+      "PC13",
+      "OSC32_IN",
+      "OSC32_OUT",
+      "PC0",
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5",
+      "PD8",
+      "PD9",
+      "PD10",
+      "PD11",
+      "PD12",
+      "PD13",
+      "PD14",
+      "PD15",
+      "PC6",
+      "PC7",
+      "PC8",
+      "PC9",
+      "PC10",
+      "PC11",
+      "PC12",
+      "PD0",
+      "PD1",
+      "PD2",
+      "PD3",
+      "PD4",
+      "PD5",
+      "PD6",
+      "PD7",
+      "PE2",
+      "PE3",
+      "PE4",
+      "PE5",
+      "PE6",
+      "PE7",
+      "PE8",
+      "PE9",
+      "PE10",
+      "PE11",
+      "PE12",
+      "PE13",
+      "PE14",
+      "PE15",
+      "PE0",
+      "PE1",
+      "BOOT0",
+      "NRST",
+      "VCAP_1",
+      "VCAP_2",
+      "OSC_IN",
+      "OSC_OUT",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "NRST",
+      "",
+      "VCAP_1",
+      "",
+      "VCAP_2",
+      "",
+      "OSC_IN",
+      "",
+      "OSC_OUT",
+      "",
+      "BOOT0",
+      "PB2/BOOT1",
+      "PA13/SWDIO",
+      "PA14/SWCLK",
+      "",
+      "",
+      "",
+      "",
+      "OSC32_IN",
+      "OSC32_OUT",
+      "",
+      ""
+    ],
+    "wires": [
+      [
+        [
+          200,
+          710,
+          120,
+          710
+        ]
+      ],
+      [
+        [
+          200,
+          700,
+          120,
+          700
+        ]
+      ],
+      [
+        [
+          200,
+          690,
+          120,
+          690
+        ]
+      ],
+      [
+        [
+          200,
+          680,
+          120,
+          680
+        ]
+      ],
+      [
+        [
+          200,
+          670,
+          120,
+          670
+        ]
+      ],
+      [
+        [
+          200,
+          660,
+          120,
+          660
+        ]
+      ],
+      [
+        [
+          200,
+          650,
+          120,
+          650
+        ]
+      ],
+      [
+        [
+          200,
+          640,
+          120,
+          640
+        ]
+      ],
+      [
+        [
+          415,
+          710,
+          495,
+          710
+        ]
+      ],
+      [
+        [
+          415,
+          700,
+          495,
+          700
+        ]
+      ],
+      [
+        [
+          415,
+          600,
+          495,
+          600
+        ]
+      ],
+      [
+        [
+          415,
+          590,
+          495,
+          590
+        ]
+      ],
+      [
+        [
+          415,
+          580,
+          495,
+          580
+        ]
+      ],
+      [
+        [
+          415,
+          570,
+          495,
+          570
+        ]
+      ],
+      [
+        [
+          415,
+          560,
+          495,
+          560
+        ]
+      ],
+      [
+        [
+          415,
+          550,
+          495,
+          550
+        ]
+      ],
+      [
+        [
+          200,
+          620,
+          120,
+          620
+        ]
+      ],
+      [
+        [
+          200,
+          610,
+          120,
+          610
+        ]
+      ],
+      [
+        [
+          200,
+          600,
+          120,
+          600
+        ]
+      ],
+      [
+        [
+          200,
+          590,
+          120,
+          590
+        ]
+      ],
+      [
+        [
+          200,
+          580,
+          120,
+          580
+        ]
+      ],
+      [
+        [
+          200,
+          570,
+          120,
+          570
+        ]
+      ],
+      [
+        [
+          415,
+          680,
+          495,
+          680
+        ]
+      ],
+      [
+        [
+          415,
+          670,
+          495,
+          670
+        ]
+      ],
+      [
+        [
+          415,
+          660,
+          495,
+          660
+        ]
+      ],
+      [
+        [
+          415,
+          650,
+          495,
+          650
+        ]
+      ],
+      [
+        [
+          415,
+          640,
+          495,
+          640
+        ]
+      ],
+      [
+        [
+          415,
+          620,
+          495,
+          620
+        ]
+      ],
+      [
+        [
+          415,
+          610,
+          495,
+          610
+        ]
+      ],
+      [
+        [
+          415,
+          690,
+          495,
+          690
+        ]
+      ],
+      [
+        [
+          200,
+          560,
+          120,
+          560
+        ]
+      ],
+      [
+        [
+          200,
+          550,
+          120,
+          550
+        ]
+      ],
+      [
+        [
+          200,
+          390,
+          120,
+          390
+        ]
+      ],
+      [
+        [
+          200,
+          380,
+          120,
+          380
+        ]
+      ],
+      [
+        [
+          200,
+          370,
+          120,
+          370
+        ]
+      ],
+      [
+        [
+          200,
+          530,
+          120,
+          530
+        ]
+      ],
+      [
+        [
+          200,
+          520,
+          120,
+          520
+        ]
+      ],
+      [
+        [
+          200,
+          510,
+          120,
+          510
+        ]
+      ],
+      [
+        [
+          200,
+          500,
+          120,
+          500
+        ]
+      ],
+      [
+        [
+          200,
+          490,
+          120,
+          490
+        ]
+      ],
+      [
+        [
+          200,
+          480,
+          120,
+          480
+        ]
+      ],
+      [
+        [
+          415,
+          440,
+          495,
+          440
+        ]
+      ],
+      [
+        [
+          415,
+          430,
+          495,
+          430
+        ]
+      ],
+      [
+        [
+          415,
+          420,
+          495,
+          420
+        ]
+      ],
+      [
+        [
+          415,
+          410,
+          495,
+          410
+        ]
+      ],
+      [
+        [
+          415,
+          400,
+          495,
+          400
+        ]
+      ],
+      [
+        [
+          415,
+          390,
+          495,
+          390
+        ]
+      ],
+      [
+        [
+          415,
+          380,
+          495,
+          380
+        ]
+      ],
+      [
+        [
+          415,
+          370,
+          495,
+          370
+        ]
+      ],
+      [
+        [
+          200,
+          470,
+          120,
+          470
+        ]
+      ],
+      [
+        [
+          200,
+          460,
+          120,
+          460
+        ]
+      ],
+      [
+        [
+          200,
+          440,
+          120,
+          440
+        ]
+      ],
+      [
+        [
+          200,
+          430,
+          120,
+          430
+        ]
+      ],
+      [
+        [
+          200,
+          420,
+          120,
+          420
+        ]
+      ],
+      [
+        [
+          200,
+          410,
+          120,
+          410
+        ]
+      ],
+      [
+        [
+          200,
+          400,
+          120,
+          400
+        ]
+      ],
+      [
+        [
+          415,
+          530,
+          495,
+          530
+        ]
+      ],
+      [
+        [
+          415,
+          520,
+          495,
+          520
+        ]
+      ],
+      [
+        [
+          415,
+          510,
+          495,
+          510
+        ]
+      ],
+      [
+        [
+          415,
+          500,
+          495,
+          500
+        ]
+      ],
+      [
+        [
+          415,
+          490,
+          495,
+          490
+        ]
+      ],
+      [
+        [
+          415,
+          480,
+          495,
+          480
+        ]
+      ],
+      [
+        [
+          415,
+          470,
+          495,
+          470
+        ]
+      ],
+      [
+        [
+          415,
+          460,
+          495,
+          460
+        ]
+      ],
+      [
+        [
+          200,
+          330,
+          120,
+          330
+        ]
+      ],
+      [
+        [
+          200,
+          320,
+          120,
+          320
+        ]
+      ],
+      [
+        [
+          200,
+          310,
+          120,
+          310
+        ]
+      ],
+      [
+        [
+          200,
+          300,
+          120,
+          300
+        ]
+      ],
+      [
+        [
+          200,
+          290,
+          120,
+          290
+        ]
+      ],
+      [
+        [
+          200,
+          280,
+          120,
+          280
+        ]
+      ],
+      [
+        [
+          200,
+          260,
+          120,
+          260
+        ]
+      ],
+      [
+        [
+          200,
+          250,
+          120,
+          250
+        ]
+      ],
+      [
+        [
+          200,
+          240,
+          120,
+          240
+        ]
+      ],
+      [
+        [
+          200,
+          230,
+          120,
+          230
+        ]
+      ],
+      [
+        [
+          200,
+          220,
+          120,
+          220
+        ]
+      ],
+      [
+        [
+          200,
+          210,
+          120,
+          210
+        ]
+      ],
+      [
+        [
+          200,
+          200,
+          120,
+          200
+        ]
+      ],
+      [
+        [
+          200,
+          190,
+          120,
+          190
+        ]
+      ],
+      [
+        [
+          200,
+          350,
+          120,
+          350
+        ]
+      ],
+      [
+        [
+          200,
+          340,
+          120,
+          340
+        ]
+      ],
+      [
+        [
+          415,
+          310,
+          495,
+          310
+        ]
+      ],
+      [
+        [
+          415,
+          290,
+          495,
+          290
+        ]
+      ],
+      [
+        [
+          415,
+          270,
+          495,
+          270
+        ]
+      ],
+      [
+        [
+          415,
+          260,
+          495,
+          260
+        ]
+      ],
+      [
+        [
+          415,
+          340,
+          495,
+          340
+        ]
+      ],
+      [
+        [
+          415,
+          330,
+          495,
+          330
+        ]
+      ],
+      [
+        [
+          595,
+          605,
+          565,
+          605
+        ],
+        [
+          565,
+          605,
+          565,
+          625
+        ],
+        [
+          565,
+          625,
+          595,
+          625
+        ],
+        [
+          565,
+          635,
+          565,
+          625
+        ],
+        [
+          565,
+          635,
+          595,
+          635
+        ],
+        [
+          565,
+          645,
+          565,
+          635
+        ],
+        [
+          565,
+          645,
+          595,
+          645
+        ],
+        [
+          565,
+          655,
+          565,
+          645
+        ],
+        [
+          565,
+          655,
+          595,
+          655
+        ],
+        [
+          565,
+          665,
+          565,
+          655
+        ],
+        [
+          565,
+          665,
+          595,
+          665
+        ],
+        [
+          565,
+          675,
+          565,
+          665
+        ],
+        [
+          565,
+          675,
+          595,
+          675
+        ],
+        [
+          565,
+          695,
+          565,
+          675
+        ],
+        [
+          565,
+          695,
+          595,
+          695
+        ],
+        [
+          565,
+          715,
+          565,
+          695
+        ]
+      ],
+      [
+        [
+          745,
+          695,
+          715,
+          695
+        ],
+        [
+          745,
+          715,
+          745,
+          695
+        ]
+      ],
+      [
+        [
+          745,
+          655,
+          715,
+          655
+        ],
+        [
+          745,
+          655,
+          745,
+          645
+        ],
+        [
+          745,
+          645,
+          715,
+          645
+        ],
+        [
+          745,
+          645,
+          745,
+          635
+        ],
+        [
+          745,
+          635,
+          715,
+          635
+        ],
+        [
+          745,
+          635,
+          745,
+          625
+        ],
+        [
+          745,
+          625,
+          715,
+          625
+        ],
+        [
+          745,
+          625,
+          745,
+          605
+        ],
+        [
+          745,
+          605,
+          715,
+          605
+        ],
+        [
+          745,
+          585,
+          745,
+          605
+        ]
+      ],
+      [
+        [
+          1030,
+          525,
+          955,
+          525
+        ],
+        [
+          955,
+          525,
+          955,
+          510
+        ],
+        [
+          880,
+          525,
+          955,
+          525
+        ],
+        [
+          880,
+          525,
+          880,
+          510
+        ],
+        [
+          805,
+          525,
+          880,
+          525
+        ],
+        [
+          805,
+          525,
+          805,
+          510
+        ],
+        [
+          730,
+          525,
+          805,
+          525
+        ],
+        [
+          730,
+          525,
+          730,
+          510
+        ],
+        [
+          655,
+          525,
+          730,
+          525
+        ],
+        [
+          655,
+          525,
+          655,
+          510
+        ],
+        [
+          580,
+          525,
+          655,
+          525
+        ],
+        [
+          580,
+          525,
+          580,
+          510
+        ],
+        [
+          1030,
+          525,
+          1030,
+          510
+        ]
+      ],
+      [
+        [
+          1030,
+          455,
+          955,
+          455
+        ],
+        [
+          955,
+          455,
+          955,
+          470
+        ],
+        [
+          880,
+          455,
+          955,
+          455
+        ],
+        [
+          880,
+          455,
+          880,
+          470
+        ],
+        [
+          805,
+          455,
+          880,
+          455
+        ],
+        [
+          805,
+          455,
+          805,
+          470
+        ],
+        [
+          730,
+          455,
+          805,
+          455
+        ],
+        [
+          730,
+          455,
+          730,
+          470
+        ],
+        [
+          655,
+          455,
+          730,
+          455
+        ],
+        [
+          655,
+          455,
+          655,
+          470
+        ],
+        [
+          580,
+          455,
+          655,
+          455
+        ],
+        [
+          580,
+          455,
+          580,
+          470
+        ],
+        [
+          1030,
+          455,
+          1030,
+          470
+        ]
+      ],
+      [
+        [
+          845,
+          380,
+          800,
+          380
+        ],
+        [
+          845,
+          360,
+          845,
+          380
+        ]
+      ],
+      [
+        [
+          845,
+          300,
+          845,
+          320
+        ]
+      ],
+      [
+        [
+          950,
+          380,
+          905,
+          380
+        ],
+        [
+          950,
+          355,
+          950,
+          380
+        ]
+      ],
+      [
+        [
+          950,
+          300,
+          950,
+          325
+        ]
+      ],
+      [
+        [
+          1060,
+          380,
+          1015,
+          380
+        ],
+        [
+          1060,
+          355,
+          1060,
+          380
+        ]
+      ],
+      [
+        [
+          1060,
+          300,
+          1060,
+          325
+        ]
+      ],
+      [
+        [
+          545,
+          330,
+          605,
+          330
+        ],
+        [
+          605,
+          340,
+          605,
+          330
+        ],
+        [
+          650,
+          330,
+          605,
+          330
+        ]
+      ],
+      [
+        [
+          605,
+          385,
+          605,
+          370
+        ],
+        [
+          650,
+          385,
+          605,
+          385
+        ],
+        [
+          650,
+          350,
+          650,
+          385
+        ]
+      ],
+      [
+        [
+          805,
+          350,
+          755,
+          350
+        ],
+        [
+          755,
+          340,
+          755,
+          350
+        ],
+        [
+          710,
+          350,
+          755,
+          350
+        ]
+      ],
+      [
+        [
+          755,
+          295,
+          755,
+          310
+        ],
+        [
+          710,
+          295,
+          755,
+          295
+        ],
+        [
+          710,
+          330,
+          710,
+          295
+        ]
+      ],
+      [
+        [
+          530,
+          245,
+          605,
+          245
+        ]
+      ],
+      [
+        [
+          705,
+          245,
+          780,
+          245
+        ]
+      ],
+      [
+        [
+          950,
+          250,
+          1030,
+          250
+        ]
+      ],
+      [
+        [
+          950,
+          240,
+          1030,
+          240
+        ]
+      ],
+      [
+        [
+          645,
+          245,
+          665,
+          245
+        ]
+      ],
+      [
+        [
+          820,
+          245,
+          840,
+          245
+        ]
+      ],
+      [
+        [
+          950,
+          260,
+          1000,
+          260
+        ]
+      ],
+      [
+        [
+          950,
+          230,
+          1060,
+          230
+        ]
+      ],
+      [
+        [
+          240,
+          125,
+          195,
+          125
+        ],
+        [
+          195,
+          125,
+          195,
+          110
+        ],
+        [
+          115,
+          125,
+          195,
+          125
+        ]
+      ],
+      [
+        [
+          405,
+          125,
+          325,
+          125
+        ],
+        [
+          325,
+          125,
+          325,
+          110
+        ],
+        [
+          280,
+          125,
+          325,
+          125
+        ]
+      ],
+      [
+        [
+          195,
+          55,
+          195,
+          70
+        ]
+      ],
+      [
+        [
+          325,
+          55,
+          325,
+          70
+        ]
+      ]
+    ]
+  },
+  "model": "STM32F407VET6",
+  "notes": "仿真 / Board1 / Schematic1 / P1，用户确认的 20 件版。外供 3.3 V，HSE 8 MHz，LSE 32.768 kHz，H1 为 3V3 参考、SWCLK、SWDIO、GND（1–4 脚）。BOOT0 和 PB2/BOOT1 各 10 kΩ 下拉。保留 VDD 去耦及 VCAP，VDDA、VREF+ 直连 3V3，不含独立滤波 C8–C11。复用前确认模拟电源和参考去耦要求，尤其注意 ADC 精度和供电噪声。U1 是一个实物器件，按 subParts 在同一位号下放置两个子单元，坐标为主器件位置加 dx、dy。按 subPartName 匹配引脚和属性，使用 nameExpression 和 value 还原显示。严格 DRC 0 错误，75 条 SHOWDANDLING 对应仅引出标签的 GPIO。器件重叠检查通过，未经实物验证。",
+  "variant": "3V3-双晶振-8MHz-32.768kHz-SWD-P1",
+  "version": 1,
+  "refMap": {
+    "U1": "U1",
+    "X1": "X1",
+    "H1": "H1",
+    "R1": "R1",
+    "R2": "R2",
+    "C7": "C7",
+    "C12": "C12",
+    "C13": "C13",
+    "C14": "C14",
+    "C15": "C15",
+    "C1": "C1",
+    "C2": "C2",
+    "C3": "C3",
+    "C4": "C4",
+    "C5": "C5",
+    "C6": "C6",
+    "C16": "C16",
+    "X2": "X2",
+    "C17": "C17",
+    "C18": "C18"
+  },
+  "drawingPreferences": {
+    "analog_filter_groups": "默认不单独画 VDDA、VREF+ 的两组滤波电容（如 STM32F407VET6 的 C8/C9、C10/C11，各 100 nF 和 1 µF）。开画前分别询问本人。不省略必需供电、VDD 去耦或 VCAP。若手册要求某组必须配置，说明影响并请本人确认处理方式。",
+    "charger_temperature_sense": "充电芯片的 NTC、TEMP、TS 等温度检测脚，开画前询问本人是否启用。默认不画外部热敏电阻检测电路。说明对温度保护的影响，核实手册中允许的未用接法，不默认接地、悬空或旁路保护。",
+    "optional_pin_circuits": "所有芯片新画或复用时，开画前集中询问本人是否启用各项可选功能引脚及外围。默认不画可选外围，明确选择后再画。保留芯片引脚定义，未使用脚按具体手册处理。"
+  }
+}
