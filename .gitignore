@@ -1,0 +1,5 @@
+/local-library/
+/tmp/
+/output/
+__pycache__/
+*.pyc
