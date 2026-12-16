@@ -1,0 +1,767 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U6",
+      "lcsc": "C2859699",
+      "name": "INA219BID",
+      "mpn": "INA219BID",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "A1",
+          "x": -35,
+          "y": 15
+        },
+        {
+          "number": "2",
+          "name": "A0",
+          "x": -35,
+          "y": 5
+        },
+        {
+          "number": "3",
+          "name": "SDA",
+          "x": -35,
+          "y": -5
+        },
+        {
+          "number": "4",
+          "name": "SCL",
+          "x": -35,
+          "y": -15
+        },
+        {
+          "number": "5",
+          "name": "VS",
+          "x": 35,
+          "y": -15
+        },
+        {
+          "number": "6",
+          "name": "GND",
+          "x": 35,
+          "y": -5
+        },
+        {
+          "number": "7",
+          "name": "IN–",
+          "x": 35,
+          "y": 5
+        },
+        {
+          "number": "8",
+          "name": "IN+",
+          "x": 35,
+          "y": 15
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -25,
+          "y": 47,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -25,
+          "y": 37,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C50",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 275,
+      "y": -5,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 275,
+          "y": 15
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 275,
+          "y": -25
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 287,
+          "y": -2,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 287,
+          "y": -12,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R29",
+      "lcsc": "C22978",
+      "name": "0603WAF3301T5E",
+      "mpn": "0603WAF3301T5E",
+      "footprint": "R0603",
+      "x": 400,
+      "y": 0,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 400,
+          "y": -20
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 400,
+          "y": 20
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 412,
+          "y": 3,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 412,
+          "y": -7,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R30",
+      "lcsc": "C22978",
+      "name": "0603WAF3301T5E",
+      "mpn": "0603WAF3301T5E",
+      "footprint": "R0603",
+      "x": 535,
+      "y": 0,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 535,
+          "y": -20
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 535,
+          "y": 20
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 547,
+          "y": 3,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 547,
+          "y": -7,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R31",
+      "lcsc": "C25466",
+      "name": "25121WF100LT4E",
+      "mpn": "25121WF100LT4E",
+      "footprint": "R2512",
+      "x": 165,
+      "y": -160,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 185,
+          "y": -160
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 145,
+          "y": -160
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 155,
+          "y": -135,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 155,
+          "y": -145,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R32",
+      "lcsc": "C22859",
+      "name": "0603WAF100JT5E",
+      "mpn": "0603WAF100JT5E",
+      "footprint": "R0603",
+      "x": 40,
+      "y": -215,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 40,
+          "y": -235
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 40,
+          "y": -195
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 52,
+          "y": -212,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 52,
+          "y": -222,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R33",
+      "lcsc": "C22859",
+      "name": "0603WAF100JT5E",
+      "mpn": "0603WAF100JT5E",
+      "footprint": "R0603",
+      "x": 290,
+      "y": -215,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 290,
+          "y": -235
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 290,
+          "y": -195
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 302,
+          "y": -212,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 302,
+          "y": -222,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C51",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 165,
+      "y": -265,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 145,
+          "y": -265
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 185,
+          "y": -265
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 155,
+          "y": -240,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 155,
+          "y": -250,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "INA_3V3",
+      "x": 175,
+      "y": 70,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "INA_3V3",
+      "x": 275,
+      "y": 35,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 275,
+      "y": -45,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "INA_3V3",
+      "x": 400,
+      "y": 40,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "INA_3V3",
+      "x": 535,
+      "y": 40,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -35,
+        15,
+        -135,
+        15
+      ]
+    ],
+    [
+      [
+        -35,
+        5,
+        -135,
+        5
+      ]
+    ],
+    [
+      [
+        -35,
+        -5,
+        -135,
+        -5
+      ]
+    ],
+    [
+      [
+        -35,
+        -15,
+        -135,
+        -15
+      ]
+    ],
+    [
+      [
+        35,
+        -5,
+        135,
+        -5
+      ]
+    ],
+    [
+      [
+        35,
+        5,
+        135,
+        5
+      ]
+    ],
+    [
+      [
+        35,
+        15,
+        135,
+        15
+      ]
+    ],
+    [
+      [
+        35,
+        -15,
+        175,
+        -15
+      ],
+      [
+        175,
+        -15,
+        175,
+        70
+      ]
+    ],
+    [
+      [
+        275,
+        15,
+        275,
+        35
+      ]
+    ],
+    [
+      [
+        275,
+        -25,
+        275,
+        -45
+      ]
+    ],
+    [
+      [
+        400,
+        20,
+        400,
+        40
+      ]
+    ],
+    [
+      [
+        400,
+        -20,
+        400,
+        -40
+      ],
+      [
+        400,
+        -40,
+        505,
+        -40
+      ]
+    ],
+    [
+      [
+        535,
+        20,
+        535,
+        40
+      ]
+    ],
+    [
+      [
+        535,
+        -20,
+        535,
+        -40
+      ],
+      [
+        535,
+        -40,
+        640,
+        -40
+      ]
+    ],
+    [
+      [
+        145,
+        -160,
+        40,
+        -160
+      ],
+      [
+        40,
+        -160,
+        40,
+        -195
+      ],
+      [
+        40,
+        -160,
+        -75,
+        -160
+      ]
+    ],
+    [
+      [
+        145,
+        -265,
+        40,
+        -265
+      ],
+      [
+        40,
+        -265,
+        40,
+        -235
+      ],
+      [
+        40,
+        -265,
+        -75,
+        -265
+      ]
+    ],
+    [
+      [
+        185,
+        -160,
+        290,
+        -160
+      ],
+      [
+        290,
+        -160,
+        290,
+        -195
+      ],
+      [
+        290,
+        -160,
+        405,
+        -160
+      ]
+    ],
+    [
+      [
+        185,
+        -265,
+        290,
+        -265
+      ],
+      [
+        290,
+        -265,
+        290,
+        -235
+      ],
+      [
+        290,
+        -265,
+        405,
+        -265
+      ]
+    ]
+  ],
+  "wireNets": [
+    "GND",
+    "GND",
+    "INA_SDA",
+    "INA_SCL",
+    "GND",
+    "INA_INN",
+    "INA_INP",
+    "",
+    "",
+    "",
+    "",
+    "INA_SDA",
+    "",
+    "INA_SCL",
+    "INA_BUS",
+    "INA_INP",
+    "INA_LOAD",
+    "INA_INN"
+  ],
+  "labelAt": [
+    [
+      -129,
+      15
+    ],
+    [
+      -129,
+      5
+    ],
+    [
+      -129,
+      -5
+    ],
+    [
+      -129,
+      -15
+    ],
+    [
+      43,
+      -5
+    ],
+    [
+      43,
+      5
+    ],
+    [
+      43,
+      15
+    ],
+    null,
+    null,
+    null,
+    null,
+    [
+      408,
+      -40
+    ],
+    null,
+    [
+      543,
+      -40
+    ],
+    [
+      -68,
+      -160
+    ],
+    [
+      -68,
+      -265
+    ],
+    [
+      298,
+      -160
+    ],
+    [
+      298,
+      -265
+    ]
+  ],
+  "texts": [],
+  "nets": {
+    "GND": [
+      "U6.1",
+      "U6.2",
+      "U6.6",
+      "C50.2"
+    ],
+    "INA_SDA": [
+      "U6.3",
+      "R29.2"
+    ],
+    "INA_SCL": [
+      "U6.4",
+      "R30.2"
+    ],
+    "INA_3V3": [
+      "U6.5",
+      "C50.1",
+      "R29.1",
+      "R30.1"
+    ],
+    "INA_INN": [
+      "U6.7",
+      "R33.2",
+      "C51.2"
+    ],
+    "INA_INP": [
+      "U6.8",
+      "R32.2",
+      "C51.1"
+    ],
+    "INA_BUS": [
+      "R31.1",
+      "R32.1"
+    ],
+    "INA_LOAD": [
+      "R31.2",
+      "R33.1"
+    ]
+  },
+  "drc": [],
+  "anchor": "U6",
+  "noConnect": []
+}

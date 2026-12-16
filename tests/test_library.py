@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 
@@ -40,6 +41,33 @@ def fixture():
 
 
 class LibraryTests(unittest.TestCase):
+    def test_scene_search_uses_positive_function_and_exact_model(self):
+        with tempfile.TemporaryDirectory() as tmp, closing(library.connect(Path(tmp) / "test.db")) as db:
+            m = fixture()
+            m["scenario"] = dict(function="同相放大", conditions="5V", redesign="滤波要重做")
+            library.accept(db, m, library.digest(library.encode(m)))
+            self.assertEqual(len(list(library.scenarios(db, "demo-ic", "放大"))), 1)
+            self.assertEqual(len(list(library.scenarios(db, "DEMO-RES"))), 1)
+            self.assertEqual(list(library.scenarios(db, keyword="滤波")), [])
+            self.assertEqual(list(library.scenarios(db, "demo")), [])
+
+    def test_pull_moves_labels_and_remaps_only_real_nc_pins(self):
+        m = fixture()
+        layout = m["layout"]
+        layout["labelAt"] = [[-10, 0], None]
+        layout["noConnect"] = ["R1.3"]
+        with self.assertRaises(ValueError):
+            library.validate(m)
+        part = layout["components"][0]
+        part.update(name="DEMO-RES_C000001", mpn="DEMO-RES")
+        part["pins"].append(dict(number="3", x=60, y=40))
+        library.plan(m, 15, 20, ["R1"])
+        self.assertEqual(layout["labelAt"], [[5, 20], None])
+        self.assertEqual(layout["noConnect"], ["R2.3"])
+        layout["noConnect"].append("R2.1")
+        with self.assertRaises(ValueError):
+            library.validate(m)
+
     def test_review_keeps_source_files_and_preserves_history(self):
         with tempfile.TemporaryDirectory() as temp:
             db = Path(temp) / "modules.sqlite3"

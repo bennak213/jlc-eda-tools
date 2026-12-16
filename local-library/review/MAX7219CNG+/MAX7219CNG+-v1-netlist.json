@@ -1,0 +1,79 @@
+{
+  "project": "仿真",
+  "page": "MAX7219CNG+",
+  "pageUuid": "e0a2a75a5727217d",
+  "schematic": "Schematic1",
+  "components": {
+    "U10": {
+      "code": "C29160",
+      "mpn": "MAX7219CNG+",
+      "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+      "footprint": "DIP-24_L31.7-W6.6-P2.54-LS7.6-BL-2",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "MAX72_DIN",
+        "2": "MAX72_DIG0",
+        "3": "MAX72_DIG4",
+        "4": "GND",
+        "5": "MAX72_DIG6",
+        "6": "MAX72_DIG2",
+        "7": "MAX72_DIG3",
+        "8": "MAX72_DIG7",
+        "9": "GND",
+        "10": "MAX72_DIG5",
+        "11": "MAX72_DIG1",
+        "12": "MAX72_LOAD",
+        "13": "MAX72_CLK",
+        "14": "MAX72_SEGA",
+        "15": "MAX72_SEGF",
+        "16": "MAX72_SEGB",
+        "17": "MAX72_SEGG",
+        "18": "MAX72_ISET",
+        "19": "MAX72_5V",
+        "20": "MAX72_SEGC",
+        "21": "MAX72_SEGE",
+        "22": "MAX72_SEGDP",
+        "23": "MAX72_SEGD",
+        "24": "MAX72_DOUT"
+      }
+    },
+    "R77": {
+      "code": "C22967",
+      "mpn": "0603WAF2702T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "MAX72_ISET"
+      }
+    },
+    "C106": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "GND"
+      }
+    },
+    "C107": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

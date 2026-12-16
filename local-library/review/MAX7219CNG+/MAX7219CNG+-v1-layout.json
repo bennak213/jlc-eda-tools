@@ -1,0 +1,1044 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U10",
+      "lcsc": "C29160",
+      "name": "MAX7219CNG+",
+      "mpn": "MAX7219CNG+",
+      "footprint": "DIP-24_L31.7-W6.6-P2.54-LS7.6-BL-2",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "DIN",
+          "x": -50,
+          "y": 55
+        },
+        {
+          "number": "2",
+          "name": "DIG0",
+          "x": -50,
+          "y": 45
+        },
+        {
+          "number": "3",
+          "name": "DIG4",
+          "x": -50,
+          "y": 35
+        },
+        {
+          "number": "4",
+          "name": "GND",
+          "x": -50,
+          "y": 25
+        },
+        {
+          "number": "5",
+          "name": "DIG6",
+          "x": -50,
+          "y": 15
+        },
+        {
+          "number": "6",
+          "name": "DIG2",
+          "x": -50,
+          "y": 5
+        },
+        {
+          "number": "7",
+          "name": "DIG3",
+          "x": -50,
+          "y": -5
+        },
+        {
+          "number": "8",
+          "name": "DIG7",
+          "x": -50,
+          "y": -15
+        },
+        {
+          "number": "9",
+          "name": "GND",
+          "x": -50,
+          "y": -25
+        },
+        {
+          "number": "10",
+          "name": "DIG5",
+          "x": -50,
+          "y": -35
+        },
+        {
+          "number": "11",
+          "name": "DIG1",
+          "x": -50,
+          "y": -45
+        },
+        {
+          "number": "12",
+          "name": "LOAD",
+          "x": -50,
+          "y": -55
+        },
+        {
+          "number": "13",
+          "name": "CLK",
+          "x": 50,
+          "y": -55
+        },
+        {
+          "number": "14",
+          "name": "SEGA",
+          "x": 50,
+          "y": -45
+        },
+        {
+          "number": "15",
+          "name": "SEGF",
+          "x": 50,
+          "y": -35
+        },
+        {
+          "number": "16",
+          "name": "SEGB",
+          "x": 50,
+          "y": -25
+        },
+        {
+          "number": "17",
+          "name": "SEGG",
+          "x": 50,
+          "y": -15
+        },
+        {
+          "number": "18",
+          "name": "ISET",
+          "x": 50,
+          "y": -5
+        },
+        {
+          "number": "19",
+          "name": "VCC",
+          "x": 50,
+          "y": 5
+        },
+        {
+          "number": "20",
+          "name": "SEGC",
+          "x": 50,
+          "y": 15
+        },
+        {
+          "number": "21",
+          "name": "SEGE",
+          "x": 50,
+          "y": 25
+        },
+        {
+          "number": "22",
+          "name": "SEGDP",
+          "x": 50,
+          "y": 35
+        },
+        {
+          "number": "23",
+          "name": "SEGD",
+          "x": 50,
+          "y": 45
+        },
+        {
+          "number": "24",
+          "name": "DOUT",
+          "x": 50,
+          "y": 55
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -40,
+          "y": 89,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -40,
+          "y": 79,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R77",
+      "lcsc": "C22967",
+      "name": "0603WAF2702T5E",
+      "mpn": "0603WAF2702T5E",
+      "footprint": "R0603",
+      "x": 295,
+      "y": 20,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 295,
+          "y": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 295,
+          "y": 40
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 307,
+          "y": 23,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 307,
+          "y": 13,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C106",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 250,
+      "y": -150,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 250,
+          "y": -130
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 250,
+          "y": -170
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 262,
+          "y": -147,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 262,
+          "y": -157,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C107",
+      "lcsc": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "footprint": "C0805",
+      "x": 335,
+      "y": -150,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 335,
+          "y": -170
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 335,
+          "y": -130
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 347,
+          "y": -147,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 347,
+          "y": -157,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "MAX72_5V",
+      "x": 195,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "MAX72_5V",
+      "x": 295,
+      "y": 60,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "MAX72_5V",
+      "x": 250,
+      "y": -110,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 250,
+      "y": -190,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -50,
+        55,
+        -150,
+        55
+      ]
+    ],
+    [
+      [
+        -50,
+        45,
+        -150,
+        45
+      ]
+    ],
+    [
+      [
+        -50,
+        35,
+        -150,
+        35
+      ]
+    ],
+    [
+      [
+        -50,
+        25,
+        -150,
+        25
+      ]
+    ],
+    [
+      [
+        -50,
+        15,
+        -150,
+        15
+      ]
+    ],
+    [
+      [
+        -50,
+        5,
+        -150,
+        5
+      ]
+    ],
+    [
+      [
+        -50,
+        -5,
+        -150,
+        -5
+      ]
+    ],
+    [
+      [
+        -50,
+        -15,
+        -150,
+        -15
+      ]
+    ],
+    [
+      [
+        -50,
+        -25,
+        -150,
+        -25
+      ]
+    ],
+    [
+      [
+        -50,
+        -35,
+        -150,
+        -35
+      ]
+    ],
+    [
+      [
+        -50,
+        -45,
+        -150,
+        -45
+      ]
+    ],
+    [
+      [
+        -50,
+        -55,
+        -150,
+        -55
+      ]
+    ],
+    [
+      [
+        50,
+        -55,
+        150,
+        -55
+      ]
+    ],
+    [
+      [
+        50,
+        -45,
+        150,
+        -45
+      ]
+    ],
+    [
+      [
+        50,
+        -35,
+        150,
+        -35
+      ]
+    ],
+    [
+      [
+        50,
+        -25,
+        150,
+        -25
+      ]
+    ],
+    [
+      [
+        50,
+        -15,
+        150,
+        -15
+      ]
+    ],
+    [
+      [
+        50,
+        15,
+        150,
+        15
+      ]
+    ],
+    [
+      [
+        50,
+        25,
+        150,
+        25
+      ]
+    ],
+    [
+      [
+        50,
+        35,
+        150,
+        35
+      ]
+    ],
+    [
+      [
+        50,
+        45,
+        150,
+        45
+      ]
+    ],
+    [
+      [
+        50,
+        55,
+        150,
+        55
+      ]
+    ],
+    [
+      [
+        50,
+        -5,
+        150,
+        -5
+      ]
+    ],
+    [
+      [
+        50,
+        5,
+        195,
+        5
+      ],
+      [
+        195,
+        5,
+        195,
+        100
+      ]
+    ],
+    [
+      [
+        295,
+        40,
+        295,
+        60
+      ]
+    ],
+    [
+      [
+        295,
+        0,
+        295,
+        -20
+      ],
+      [
+        295,
+        -20,
+        400,
+        -20
+      ]
+    ],
+    [
+      [
+        250,
+        -130,
+        250,
+        -110
+      ],
+      [
+        335,
+        -130,
+        335,
+        -110
+      ],
+      [
+        250,
+        -110,
+        335,
+        -110
+      ]
+    ],
+    [
+      [
+        250,
+        -170,
+        250,
+        -190
+      ],
+      [
+        335,
+        -170,
+        335,
+        -190
+      ],
+      [
+        250,
+        -190,
+        335,
+        -190
+      ]
+    ]
+  ],
+  "wireNets": [
+    "MAX72_DIN",
+    "MAX72_DIG0",
+    "MAX72_DIG4",
+    "GND",
+    "MAX72_DIG6",
+    "MAX72_DIG2",
+    "MAX72_DIG3",
+    "MAX72_DIG7",
+    "GND",
+    "MAX72_DIG5",
+    "MAX72_DIG1",
+    "MAX72_LOAD",
+    "MAX72_CLK",
+    "MAX72_SEGA",
+    "MAX72_SEGF",
+    "MAX72_SEGB",
+    "MAX72_SEGG",
+    "MAX72_SEGC",
+    "MAX72_SEGE",
+    "MAX72_SEGDP",
+    "MAX72_SEGD",
+    "MAX72_DOUT",
+    "MAX72_ISET",
+    "",
+    "",
+    "MAX72_ISET",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      -144,
+      55
+    ],
+    [
+      -144,
+      45
+    ],
+    [
+      -144,
+      35
+    ],
+    [
+      -144,
+      25
+    ],
+    [
+      -144,
+      15
+    ],
+    [
+      -144,
+      5
+    ],
+    [
+      -144,
+      -5
+    ],
+    [
+      -144,
+      -15
+    ],
+    [
+      -144,
+      -25
+    ],
+    [
+      -144,
+      -35
+    ],
+    [
+      -144,
+      -45
+    ],
+    [
+      -144,
+      -55
+    ],
+    [
+      58,
+      -55
+    ],
+    [
+      58,
+      -45
+    ],
+    [
+      58,
+      -35
+    ],
+    [
+      58,
+      -25
+    ],
+    [
+      58,
+      -15
+    ],
+    [
+      58,
+      15
+    ],
+    [
+      58,
+      25
+    ],
+    [
+      58,
+      35
+    ],
+    [
+      58,
+      45
+    ],
+    [
+      58,
+      55
+    ],
+    [
+      58,
+      -5
+    ],
+    null,
+    null,
+    [
+      303,
+      -20
+    ],
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "MAX72_DIN": [
+      "U10.1"
+    ],
+    "MAX72_DIG0": [
+      "U10.2"
+    ],
+    "MAX72_DIG4": [
+      "U10.3"
+    ],
+    "GND": [
+      "U10.4",
+      "U10.9",
+      "C106.2",
+      "C107.2"
+    ],
+    "MAX72_DIG6": [
+      "U10.5"
+    ],
+    "MAX72_DIG2": [
+      "U10.6"
+    ],
+    "MAX72_DIG3": [
+      "U10.7"
+    ],
+    "MAX72_DIG7": [
+      "U10.8"
+    ],
+    "MAX72_DIG5": [
+      "U10.10"
+    ],
+    "MAX72_DIG1": [
+      "U10.11"
+    ],
+    "MAX72_LOAD": [
+      "U10.12"
+    ],
+    "MAX72_CLK": [
+      "U10.13"
+    ],
+    "MAX72_SEGA": [
+      "U10.14"
+    ],
+    "MAX72_SEGF": [
+      "U10.15"
+    ],
+    "MAX72_SEGB": [
+      "U10.16"
+    ],
+    "MAX72_SEGG": [
+      "U10.17"
+    ],
+    "MAX72_ISET": [
+      "U10.18",
+      "R77.2"
+    ],
+    "MAX72_5V": [
+      "U10.19",
+      "R77.1",
+      "C106.1",
+      "C107.1"
+    ],
+    "MAX72_SEGC": [
+      "U10.20"
+    ],
+    "MAX72_SEGE": [
+      "U10.21"
+    ],
+    "MAX72_SEGDP": [
+      "U10.22"
+    ],
+    "MAX72_SEGD": [
+      "U10.23"
+    ],
+    "MAX72_DOUT": [
+      "U10.24"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "b404554f526771ad",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N13"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "c08ef4dd20b6d90f",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N11"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "40e442b22fa87649",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N6"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "ad37a588205e0a98",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N7"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "ab190c9cc8744f81",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "f74d7c29d4c77d4d",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N10"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "5ae04aee716b48f0",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N5"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "ed8fa77160b60101",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "90b00fb82ac84b88",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N2"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "699a353f2e9ab7e3",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N1"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "e4638ef076c6da41",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N22"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "151121f0863907a7",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N12"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "eb37ea02a82363f5",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N14"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "efdbf40ea53434a6",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N16"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "bd80cf9e4d61d064",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N18"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "798d240a584b3cb5",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N21"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "70423ca16661d9b0",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N20"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "35432b21b70bc64b",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N19"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "af680790c59fedc8",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N15"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "16426edcb78aae22",
+          "sheet": "e0a2a75a5727217d",
+          "name": "$10N17"
+        }
+      ]
+    }
+  ],
+  "anchor": "U10",
+  "noConnect": []
+}

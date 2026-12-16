@@ -1,0 +1,111 @@
+{
+  "project": "仿真",
+  "page": "TM1637",
+  "pageUuid": "13bb22bdabe12afa",
+  "schematic": "Schematic1",
+  "components": {
+    "U17": {
+      "code": "C20001",
+      "mpn": "TM1637",
+      "manufacturer": "TM(天微)",
+      "footprint": "SOP-20_L12.8-W7.5-P1.27-LS10.4-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "TM_SG1",
+        "3": "TM_SG2",
+        "4": "TM_SG3",
+        "5": "TM_SG4",
+        "6": "TM_SG5",
+        "7": "TM_SG6",
+        "8": "TM_SG7",
+        "9": "TM_SG8",
+        "10": "TM_GRID6",
+        "11": "TM_GRID5",
+        "12": "TM_GRID4",
+        "13": "TM_GRID3",
+        "14": "TM_GRID2",
+        "15": "TM_GRID1",
+        "16": "TM_5V",
+        "17": "TM_DIO",
+        "18": "TM_CLK",
+        "19": "TM_K1",
+        "20": "TM_K2"
+      }
+    },
+    "R161": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_5V",
+        "2": "TM_DIO"
+      }
+    },
+    "C204": {
+      "code": "C14858",
+      "mpn": "CL10C101JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_DIO",
+        "2": "GND"
+      }
+    },
+    "R162": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_5V",
+        "2": "TM_CLK"
+      }
+    },
+    "C205": {
+      "code": "C14858",
+      "mpn": "CL10C101JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_CLK",
+        "2": "GND"
+      }
+    },
+    "C206": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_5V",
+        "2": "GND"
+      }
+    },
+    "C207": {
+      "code": "C81993",
+      "mpn": "RVT1C101M0605",
+      "manufacturer": "Chengx(承兴)",
+      "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "TM_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

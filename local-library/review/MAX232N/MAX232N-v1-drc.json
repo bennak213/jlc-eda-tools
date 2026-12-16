@@ -1,0 +1,100 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "eb934935aec42787",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N13"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "fcc2e811fd601280",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N12"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "c8d2a97a1399e4ed",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "287d1764f4c3c03b",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "7cae2be4a098948c",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N11"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "0055bb04e8a586f7",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N14"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "a9b7fa8a734959f6",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N10"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1248dcf9e3d7a2e3",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N7"
+        }
+      ]
+    }
+  ],
+  "projectCount": 93,
+  "overlaps": {
+    "pageUuid": "9c899bd0581b0636",
+    "checkedCount": 6,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

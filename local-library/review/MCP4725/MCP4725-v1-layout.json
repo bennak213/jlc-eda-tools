@@ -1,0 +1,522 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U20",
+      "lcsc": "C144198",
+      "name": "MCP4725A0T-E/CH",
+      "mpn": "MCP4725A0T-E/CH",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "VOUT",
+          "x": -40,
+          "y": 10
+        },
+        {
+          "number": "2",
+          "name": "VSS",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "number": "3",
+          "name": "VDD",
+          "x": -40,
+          "y": -10
+        },
+        {
+          "number": "4",
+          "name": "SDA",
+          "x": 40,
+          "y": -10
+        },
+        {
+          "number": "5",
+          "name": "SCL",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "number": "6",
+          "name": "A0",
+          "x": 40,
+          "y": 10
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -30,
+          "y": 44,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -30,
+          "y": 34,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R197",
+      "lcsc": "C23162",
+      "name": "0603WAF4701T5E",
+      "mpn": "0603WAF4701T5E",
+      "footprint": "R0603",
+      "x": 235,
+      "y": 75,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 235,
+          "y": 55
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 235,
+          "y": 95
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 247,
+          "y": 78,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 247,
+          "y": 68,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R198",
+      "lcsc": "C23162",
+      "name": "0603WAF4701T5E",
+      "mpn": "0603WAF4701T5E",
+      "footprint": "R0603",
+      "x": 380,
+      "y": 75,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 380,
+          "y": 55
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 380,
+          "y": 95
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 392,
+          "y": 78,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 392,
+          "y": 68,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C246",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 245,
+      "y": -85,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 245,
+          "y": -65
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 245,
+          "y": -105
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 257,
+          "y": -82,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 257,
+          "y": -92,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C247",
+      "lcsc": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "footprint": "C0805",
+      "x": 330,
+      "y": -85,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 330,
+          "y": -105
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 330,
+          "y": -65
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 342,
+          "y": -82,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 342,
+          "y": -92,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "DAC_3V3",
+      "x": -175,
+      "y": 50,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "DAC_3V3",
+      "x": 235,
+      "y": 115,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "DAC_3V3",
+      "x": 380,
+      "y": 115,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "DAC_3V3",
+      "x": 245,
+      "y": -45,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 245,
+      "y": -125,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -40,
+        10,
+        -140,
+        10
+      ]
+    ],
+    [
+      [
+        -40,
+        0,
+        -140,
+        0
+      ]
+    ],
+    [
+      [
+        -40,
+        -10,
+        -175,
+        -10
+      ],
+      [
+        -175,
+        -10,
+        -175,
+        50
+      ]
+    ],
+    [
+      [
+        40,
+        -10,
+        140,
+        -10
+      ]
+    ],
+    [
+      [
+        40,
+        0,
+        140,
+        0
+      ]
+    ],
+    [
+      [
+        40,
+        10,
+        140,
+        10
+      ]
+    ],
+    [
+      [
+        235,
+        95,
+        235,
+        115
+      ]
+    ],
+    [
+      [
+        235,
+        55,
+        235,
+        35
+      ],
+      [
+        235,
+        35,
+        340,
+        35
+      ]
+    ],
+    [
+      [
+        380,
+        95,
+        380,
+        115
+      ]
+    ],
+    [
+      [
+        380,
+        55,
+        380,
+        35
+      ],
+      [
+        380,
+        35,
+        485,
+        35
+      ]
+    ],
+    [
+      [
+        245,
+        -65,
+        245,
+        -45
+      ],
+      [
+        330,
+        -65,
+        330,
+        -45
+      ],
+      [
+        245,
+        -45,
+        330,
+        -45
+      ]
+    ],
+    [
+      [
+        245,
+        -105,
+        245,
+        -125
+      ],
+      [
+        330,
+        -105,
+        330,
+        -125
+      ],
+      [
+        245,
+        -125,
+        330,
+        -125
+      ]
+    ]
+  ],
+  "wireNets": [
+    "DAC_VOUT",
+    "GND",
+    "",
+    "DAC_SDA",
+    "DAC_SCL",
+    "GND",
+    "",
+    "DAC_SDA",
+    "",
+    "DAC_SCL",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      -134,
+      10
+    ],
+    [
+      -134,
+      0
+    ],
+    null,
+    [
+      48,
+      -10
+    ],
+    [
+      48,
+      0
+    ],
+    [
+      48,
+      10
+    ],
+    null,
+    [
+      243,
+      35
+    ],
+    null,
+    [
+      388,
+      35
+    ],
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "DAC_VOUT": [
+      "U20.1"
+    ],
+    "GND": [
+      "U20.2",
+      "U20.6",
+      "C246.2",
+      "C247.2"
+    ],
+    "DAC_3V3": [
+      "U20.3",
+      "R197.1",
+      "R198.1",
+      "C246.1",
+      "C247.1"
+    ],
+    "DAC_SDA": [
+      "U20.4",
+      "R197.2"
+    ],
+    "DAC_SCL": [
+      "U20.5",
+      "R198.2"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "88d78d6bd12275f1",
+          "sheet": "334a4566b5ab2a14",
+          "name": "$20N1"
+        }
+      ]
+    }
+  ],
+  "anchor": "U20",
+  "noConnect": []
+}

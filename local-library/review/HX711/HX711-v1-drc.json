@@ -1,0 +1,56 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1072a2ace3f9fc4c",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "76cfe90f34e332eb",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "623a97c9abd1f751",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N18"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "6f361f437e1c8c75",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N20"
+        }
+      ]
+    }
+  ],
+  "projectCount": 106,
+  "overlaps": {
+    "pageUuid": "bf5e08b8b5ed9010",
+    "checkedCount": 12,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "project": "仿真",
+  "page": "PAM8403",
+  "pageUuid": "8559ae966f4f9fbf",
+  "schematic": "Schematic1",
+  "components": {
+    "U14": {
+      "code": "C5122557",
+      "mpn": "PAM8403",
+      "manufacturer": "Slkor(萨科微)",
+      "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_LP",
+        "2": "GND",
+        "3": "PAM_LN",
+        "4": "PAM_5V",
+        "5": "PAM_MUTE_N",
+        "6": "PAM_5V",
+        "7": "PAM_INL",
+        "8": "PAM_VREF",
+        "9": "",
+        "10": "PAM_INR",
+        "11": "GND",
+        "12": "PAM_SHDN_N",
+        "13": "PAM_5V",
+        "14": "PAM_RN",
+        "15": "GND",
+        "16": "PAM_RP"
+      }
+    },
+    "R125": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "PAM_MUTE_N"
+      }
+    },
+    "R126": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "PAM_SHDN_N"
+      }
+    },
+    "C162": {
+      "code": "C105526",
+      "mpn": "CL10B474KO8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_AUDIOL",
+        "2": "$14N20"
+      }
+    },
+    "R127": {
+      "code": "C4184",
+      "mpn": "0603WAF2002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$14N20",
+        "2": "PAM_INL"
+      }
+    },
+    "C163": {
+      "code": "C105526",
+      "mpn": "CL10B474KO8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_AUDIOR",
+        "2": "$14N23"
+      }
+    },
+    "R128": {
+      "code": "C4184",
+      "mpn": "0603WAF2002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$14N23",
+        "2": "PAM_INR"
+      }
+    },
+    "C164": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_VREF",
+        "2": "GND"
+      }
+    },
+    "C165": {
+      "code": "C48970781",
+      "mpn": "RYRVT10V470UF8*10",
+      "manufacturer": "HONOR(荣誉)",
+      "footprint": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.1-FD_RYRVE6.3V1000UF8X10",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C166": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C167": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C168": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": [
+    "U14.9"
+  ]
+}

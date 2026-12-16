@@ -1,0 +1,34 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "2e0faf7546e66f5f",
+          "sheet": "dd363a0a004282ab",
+          "name": "$11N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "142e93141b029818",
+          "sheet": "dd363a0a004282ab",
+          "name": "$11N16"
+        }
+      ]
+    }
+  ],
+  "projectCount": 89,
+  "overlaps": {
+    "pageUuid": "dd363a0a004282ab",
+    "checkedCount": 10,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

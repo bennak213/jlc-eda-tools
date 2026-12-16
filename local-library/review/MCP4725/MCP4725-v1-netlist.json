@@ -1,0 +1,73 @@
+{
+  "project": "仿真",
+  "page": "MCP4725",
+  "pageUuid": "334a4566b5ab2a14",
+  "schematic": "Schematic1",
+  "components": {
+    "U20": {
+      "code": "C144198",
+      "mpn": "MCP4725A0T-E/CH",
+      "manufacturer": "MICROCHIP(美国微芯)",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "DAC_VOUT",
+        "2": "GND",
+        "3": "DAC_3V3",
+        "4": "DAC_SDA",
+        "5": "DAC_SCL",
+        "6": "GND"
+      }
+    },
+    "R197": {
+      "code": "C23162",
+      "mpn": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "DAC_3V3",
+        "2": "DAC_SDA"
+      }
+    },
+    "R198": {
+      "code": "C23162",
+      "mpn": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "DAC_3V3",
+        "2": "DAC_SCL"
+      }
+    },
+    "C246": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "DAC_3V3",
+        "2": "GND"
+      }
+    },
+    "C247": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "DAC_3V3",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

@@ -1,0 +1,23 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "71c249bd65e94f5d",
+          "sheet": "56a48a17c72de321",
+          "name": "$12N3"
+        }
+      ]
+    }
+  ],
+  "projectCount": 22,
+  "overlaps": {
+    "pageUuid": "56a48a17c72de321",
+    "checkedCount": 6,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

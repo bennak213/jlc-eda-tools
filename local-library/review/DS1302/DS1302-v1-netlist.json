@@ -1,0 +1,63 @@
+{
+  "project": "仿真",
+  "page": "DS1302",
+  "pageUuid": "296e95b4b87cd5cd",
+  "schematic": "Schematic1",
+  "components": {
+    "U15": {
+      "code": "C55488570",
+      "mpn": "DS1302",
+      "manufacturer": "TDD(台冠电子)",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC2_5V",
+        "2": "$15N7",
+        "3": "$15N8",
+        "4": "GND",
+        "5": "RTC2_CE",
+        "6": "RTC2_IO",
+        "7": "RTC2_SCLK",
+        "8": "RTC2_VBAT"
+      }
+    },
+    "X3": {
+      "code": "C5366540",
+      "mpn": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC",
+      "manufacturer": "Micro Crystal(瑞士微晶)",
+      "footprint": "CRYSTAL-SMD_L3.2-W1.5-1",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$15N7",
+        "2": "$15N8"
+      }
+    },
+    "C176": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC2_5V",
+        "2": "GND"
+      }
+    },
+    "R137": {
+      "code": "C25803",
+      "mpn": "0603WAF1003T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC2_CE",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

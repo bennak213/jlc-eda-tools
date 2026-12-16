@@ -1,0 +1,95 @@
+{
+  "project": "仿真",
+  "page": "MAX232N",
+  "pageUuid": "9c899bd0581b0636",
+  "schematic": "Schematic1",
+  "components": {
+    "U7": {
+      "code": "C353147",
+      "mpn": "MAX232N",
+      "manufacturer": "TI(德州仪器)",
+      "footprint": "PDIP-16_L19.7-W6.6-P2.54-LS7.8-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_C1P",
+        "2": "RS232_VP",
+        "3": "RS232_C1N",
+        "4": "RS232_C2P",
+        "5": "RS232_C2N",
+        "6": "RS232_VN",
+        "7": "RS232_T2OUT",
+        "8": "RS232_R2IN",
+        "9": "RS232_R2OUT",
+        "10": "RS232_T2IN",
+        "11": "RS232_T1IN",
+        "12": "RS232_R1OUT",
+        "13": "RS232_R1IN",
+        "14": "RS232_T1OUT",
+        "15": "GND",
+        "16": "RS232_5V"
+      }
+    },
+    "C64": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_C1P",
+        "2": "RS232_C1N"
+      }
+    },
+    "C65": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_C2P",
+        "2": "RS232_C2N"
+      }
+    },
+    "C66": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_VP",
+        "2": "GND"
+      }
+    },
+    "C67": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_VN",
+        "2": "GND"
+      }
+    },
+    "C68": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS232_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

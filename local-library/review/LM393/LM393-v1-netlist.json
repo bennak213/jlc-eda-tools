@@ -1,0 +1,63 @@
+{
+  "project": "仿真",
+  "page": "LM393",
+  "pageUuid": "1295f32b87a0f820",
+  "schematic": "Schematic1",
+  "components": {
+    "U5": {
+      "code": "C400839",
+      "mpn": "LM393",
+      "manufacturer": "IDCHIP(英锐芯)",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "CMP_OUTA",
+        "2": "CMP_INA_N",
+        "3": "CMP_INA_P",
+        "4": "GND",
+        "5": "CMP_INB_P",
+        "6": "CMP_INB_N",
+        "7": "CMP_OUTB",
+        "8": "CMP_5V"
+      }
+    },
+    "R17": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "CMP_5V",
+        "2": "CMP_OUTA"
+      }
+    },
+    "R18": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "CMP_5V",
+        "2": "CMP_OUTB"
+      }
+    },
+    "C36": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "CMP_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

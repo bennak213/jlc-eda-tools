@@ -35,11 +35,23 @@ def validate(m):
     layout = m["layout"]
     require(layout["format"] == 1 and m["model"].strip() and m["variant"].strip(), "缺少型号、版本或格式错误")
     require(base64.b64decode(m["preview"], validate=True).startswith(b"\x89PNG\r\n\x1a\n"), "无效预览")
+    if "scenario" in m:
+        scene = m["scenario"]
+        require(all(isinstance(scene.get(k), str) and scene[k].strip()
+                    for k in ("function", "conditions", "redesign")), "场景须包含用途、条件和改型边界")
+    validate_layout(layout, m["bom"], layout.get("noConnect", []))
+
+
+def validate_layout(layout, rows, no_connect=()):
+    """Check connectivity before placement as well as during library review."""
     parts = {p["ref"]: p for p in layout["components"]}
-    bom = {b["位号"]: b for b in m["bom"]}
-    require(parts.keys() == bom.keys() and len(parts) == len(layout["components"]) == len(m["bom"])
+    bom = {b["位号"]: b for b in rows}
+    require(parts.keys() == bom.keys() and len(parts) == len(layout["components"]) == len(rows)
             and layout["anchor"] in parts, "BOM 位号不一致或重复")
     require(not any(d["type"] in ("error", "fatalError") for d in layout["drc"]), "仍有电气错误")
+    all_pins = [p["ref"]+"."+str(pin["number"]) for p in parts.values() for pin in p["pins"]]
+    require(len(set(all_pins)) == len(all_pins) and len(set(no_connect)) == len(no_connect)
+            and set(no_connect) <= set(all_pins), "引脚重复或 NC 脚号无效")
     def xy(p):
         return p["x"], p["y"]
     # Connectivity follows wire groups. Distinct groups touching at a junction
@@ -50,6 +62,7 @@ def validate(m):
     require(len(wire_nets) == len(layout["wires"]) and
             all(isinstance(n, str) for n in wire_nets), "导线网名数量不符")
     for i, group in enumerate(layout["wires"]):
+        require(group, "导线组为空")
         graph = {}
         for x,y,u,v in group:
             a,b = (x,y),(u,v)
@@ -72,20 +85,26 @@ def validate(m):
         require(len(graph) == len(seen), "同组导线不连续")
     terminals = {}
     for t in layout["terminals"]:
+        require(xy(t) in ends, "端口未接线 "+t["net"])
         group = ends[xy(t)]
         require(terminals.setdefault(group,t["net"]) == t["net"], "端口短接")
         require(not wire_nets[group] or wire_nets[group] == t["net"], "端口与导线网名不符")
     actual = {}
     zero_pins = set()
     for ref,p in parts.items():
-        require(p["lcsc"] == bom[ref]["立创编号"] and p["name"] == bom[ref]["型号"]
+        require(p["lcsc"] == bom[ref]["立创编号"] and p.get("mpn", p["name"]) == bom[ref]["型号"]
                 and p["footprint"] and p["pins"], "器件或封装不一致 "+ref)
         for pin in p["pins"]:
+            key = ref+"."+str(pin["number"])
+            if key in no_connect:
+                require(xy(pin) not in ends, "NC 引脚接线 "+key)
+                continue
+            require(xy(pin) in ends, "引脚未接线 "+key)
             group = ends[xy(pin)]
             if group in zero_groups:
                 zero_pins.add(group)
             net = terminals.get(group) or wire_nets[group] or group
-            actual.setdefault(net,[]).append(ref+"."+str(pin["number"]))
+            actual.setdefault(net,[]).append(key)
     require(all(i in terminals and i in zero_pins for i in zero_groups), "零长度组未连接引脚与网络符号")
     def signatures(nets):
         named = set(terminals.values()) | {n for n in wire_nets if n}
@@ -109,6 +128,22 @@ def connect(path):
 
 def drawing_preferences(db):
     return dict(db.execute("SELECT name, preference FROM drawing_preferences ORDER BY name"))
+
+
+def scenarios(db, model=None, keyword=None):
+    """Search positive use cases only. Results always require an explicit variant."""
+    for row in db.execute("SELECT * FROM modules ORDER BY model,variant,version DESC"):
+        require(digest(row["payload"]) == row["sha256"], "数据库内容校验失败")
+        m = json.loads(row["payload"])
+        anchor = next(p for p in m["layout"]["components"] if p["ref"] == m["layout"]["anchor"])
+        mpn = anchor.get("mpn", anchor["name"])
+        if model and model.casefold() not in {m["model"].casefold(), mpn.casefold()}:
+            continue
+        scene = m.get("scenario")
+        if keyword and (not scene or keyword.casefold() not in scene["function"].casefold()):
+            continue
+        yield dict(model=m["model"], mpn=mpn, variant=m["variant"], version=row["version"],
+                   scenario=scene, notes=m["notes"] if not scene else "")
 
 
 def accept(db, m, confirmed):
@@ -169,6 +204,13 @@ def plan(m, x, y, used):
     for group in layout["wires"]:
         for seg in group:
             seg[:] = [v + (x if i%2 == 0 else y) for i,v in enumerate(seg)]
+    for at in layout.get("labelAt", []):
+        if at is not None:
+            at[0] += x
+            at[1] += y
+    if "noConnect" in layout:
+        layout["noConnect"] = [mapping[r]+"."+num for r,num in
+                               (key.split(".",1) for key in layout["noConnect"])]
     for pins in layout["nets"].values():
         pins[:] = [mapping[a]+"."+b for a,b in (p.split(".",1) for p in pins)]
     for row in m["bom"]:
@@ -216,6 +258,9 @@ def main():
     sub = ap.add_subparsers(dest="command",required=True)
     ls = sub.add_parser("list")
     ls.add_argument("model", nargs="?")
+    scenes = sub.add_parser("scenes", help="查阅已验收用途、条件及改型边界")
+    scenes.add_argument("model", nargs="?", help="归档型号或完整厂商型号")
+    scenes.add_argument("--function", help="用途关键词，只筛选有明确记录的场景")
     prefs = sub.add_parser("preferences", help="查看本地绘图偏好")
     prefs.add_argument("--set", dest="changes", nargs=2, action="append",
                        metavar=("NAME", "PREFERENCE"), help="新增或更新本人指定的偏好，可重复")
@@ -224,6 +269,7 @@ def main():
         stage.add_argument(arg)
     stage.add_argument("candidate", help="候选文件名，默认保存到数据库旁的 review/<型号>/")
     stage.add_argument("--notes",required=True)
+    stage.add_argument("--scenario", type=Path, help="用途、条件和改型边界 JSON")
     approve = sub.add_parser("approve")
     approve.add_argument("candidate")
     approve.add_argument("--confirmed-sha256",required=True)
@@ -241,6 +287,8 @@ def main():
         bom = list(csv.DictReader(io.StringIO(bom_bytes.decode("utf-8-sig"), newline="")))
         m = dict(model=args.model,variant=args.variant,notes=args.notes,bom=bom,layout=read(args.layout),
                  preview=base64.b64encode(preview).decode("ascii"))
+        if args.scenario:
+            m["scenario"] = read(args.scenario)
         validate(m)
         data = encode(m)
         path = candidate_path(args.db, args.model, args.candidate)
@@ -263,6 +311,8 @@ def main():
                                    ON CONFLICT(name) DO UPDATE SET preference=excluded.preference""",
                                    (name.strip(), preference.strip()))
             print(json.dumps(drawing_preferences(db), ensure_ascii=False, indent=2))
+        elif args.command == "scenes":
+            print(json.dumps(list(scenarios(db, args.model, args.function)), ensure_ascii=False, indent=2))
         elif args.command == "list":
             for row in db.execute("""SELECT model,variant,version,approved_utc,sha256 FROM modules
                                WHERE ? IS NULL OR model=? ORDER BY model,variant,version DESC""",
@@ -270,10 +320,11 @@ def main():
                 print(*row)
         else:
             m,rev = fetch(db,args.model,args.variant,args.version)
+            original_sha = digest(encode(m))
             refs = plan(m,*args.at,args.used)
             args.folder.mkdir(parents=True,exist_ok=False)
             (args.folder/"approved-preview.png").write_bytes(base64.b64decode(m.pop("preview")))
-            m.update(version=rev,refMap=refs)
+            m.update(version=rev,refMap=refs,sha256=original_sha)
             preferences = drawing_preferences(db)
             if preferences:
                 m["drawingPreferences"] = preferences

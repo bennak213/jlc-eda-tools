@@ -1,0 +1,124 @@
+{
+  "project": "仿真",
+  "page": "PAM8403",
+  "sources": [
+    "Slkor(SLKORMICRO Elec.) PAM8403 · C5122557 · PAM8403.pdf 第 3 页及引脚表"
+  ],
+  "decisions": [
+    "第3页图3及引脚表。5V，双通道 BTL，两根输出分别接同一喇叭两端，负端不能接地。低有效 MUTE 和 SHDN 外控，各用 10kΩ 上拉。9 脚按引脚表 NC 悬空。两路输入经 470nF、20kΩ，VREF 100nF。三个 1µF 分别靠近 4、13、6 脚。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U14": {
+      "code": "C5122557",
+      "basis": "第3页图3及引脚表。5V，双通道 BTL，两根输出分别接同一喇叭两端，负端不能接地。低有效 MUTE 和 SHDN 外控，各用 10kΩ 上拉。9 脚按引脚表 NC 悬空。两路输入经 470nF、20kΩ，VREF 100nF。三个 1µF 分别靠近 4、13、6 脚。",
+      "pins": {
+        "1": "PAM_LP",
+        "2": "GND",
+        "3": "PAM_LN",
+        "4": "PAM_5V",
+        "5": "PAM_MUTE_N",
+        "6": "PAM_5V",
+        "7": "PAM_INL",
+        "8": "PAM_VREF",
+        "9": null,
+        "10": "PAM_INR",
+        "11": "GND",
+        "12": "PAM_SHDN_N",
+        "13": "PAM_5V",
+        "14": "PAM_RN",
+        "15": "GND",
+        "16": "PAM_RP"
+      }
+    },
+    "R125": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "PAM_MUTE_N"
+      }
+    },
+    "R126": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "PAM_SHDN_N"
+      }
+    },
+    "C162": {
+      "code": "C105526",
+      "basis": "470nF 16V",
+      "pins": {
+        "1": "PAM_AUDIOL",
+        "2": "@L"
+      }
+    },
+    "R127": {
+      "code": "C4184",
+      "basis": "20kΩ 1%",
+      "pins": {
+        "1": "@L",
+        "2": "PAM_INL"
+      }
+    },
+    "C163": {
+      "code": "C105526",
+      "basis": "470nF 16V",
+      "pins": {
+        "1": "PAM_AUDIOR",
+        "2": "@R"
+      }
+    },
+    "R128": {
+      "code": "C4184",
+      "basis": "20kΩ 1%",
+      "pins": {
+        "1": "@R",
+        "2": "PAM_INR"
+      }
+    },
+    "C164": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "PAM_VREF",
+        "2": "GND"
+      }
+    },
+    "C165": {
+      "code": "C48970781",
+      "basis": "470µF 10V",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C166": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C167": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    },
+    "C168": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "PAM_5V",
+        "2": "GND"
+      }
+    }
+  }
+}

@@ -1,0 +1,894 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U7",
+      "lcsc": "C353147",
+      "name": "MAX232N",
+      "mpn": "MAX232N",
+      "footprint": "PDIP-16_L19.7-W6.6-P2.54-LS7.8-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "C1+",
+          "x": -60,
+          "y": 40
+        },
+        {
+          "number": "2",
+          "name": "V+",
+          "x": -60,
+          "y": 30
+        },
+        {
+          "number": "3",
+          "name": "C1-",
+          "x": -60,
+          "y": 20
+        },
+        {
+          "number": "4",
+          "name": "C2+",
+          "x": -60,
+          "y": 10
+        },
+        {
+          "number": "5",
+          "name": "C2-",
+          "x": -60,
+          "y": 0
+        },
+        {
+          "number": "6",
+          "name": "V-",
+          "x": -60,
+          "y": -10
+        },
+        {
+          "number": "7",
+          "name": "T2OUT",
+          "x": -60,
+          "y": -20
+        },
+        {
+          "number": "8",
+          "name": "R2IN",
+          "x": -60,
+          "y": -30
+        },
+        {
+          "number": "9",
+          "name": "R2OUT",
+          "x": 50,
+          "y": -30
+        },
+        {
+          "number": "10",
+          "name": "T2IN",
+          "x": 50,
+          "y": -20
+        },
+        {
+          "number": "11",
+          "name": "T1IN",
+          "x": 50,
+          "y": -10
+        },
+        {
+          "number": "12",
+          "name": "R1OUT",
+          "x": 50,
+          "y": 0
+        },
+        {
+          "number": "13",
+          "name": "R1IN",
+          "x": 50,
+          "y": 10
+        },
+        {
+          "number": "14",
+          "name": "T1OUT",
+          "x": 50,
+          "y": 20
+        },
+        {
+          "number": "15",
+          "name": "GND",
+          "x": 50,
+          "y": 30
+        },
+        {
+          "number": "16",
+          "name": "VCC",
+          "x": 50,
+          "y": 40
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -50,
+          "y": 62,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -50,
+          "y": 52,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C64",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "x": -75,
+      "y": -180,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": -55,
+          "y": -180
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": -95,
+          "y": -180
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -85,
+          "y": -155,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -85,
+          "y": -165,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C65",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "x": 270,
+      "y": -180,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 290,
+          "y": -180
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 250,
+          "y": -180
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 292,
+          "y": -155,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 292,
+          "y": -165,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C66",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "x": 260,
+      "y": 35,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 260,
+          "y": 15
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 260,
+          "y": 55
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 272,
+          "y": 38,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 272,
+          "y": 28,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C67",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "x": 420,
+      "y": 35,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 420,
+          "y": 15
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 420,
+          "y": 55
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 432,
+          "y": 38,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 432,
+          "y": 28,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C68",
+      "lcsc": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "x": 265,
+      "y": -90,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 265,
+          "y": -110
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 265,
+          "y": -70
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 277,
+          "y": -87,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 277,
+          "y": -97,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "RS232_5V",
+      "x": 85,
+      "y": 75,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 260,
+      "y": -5,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 420,
+      "y": -5,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "RS232_5V",
+      "x": 265,
+      "y": -50,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 265,
+      "y": -130,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -60,
+        40,
+        -160,
+        40
+      ]
+    ],
+    [
+      [
+        -60,
+        30,
+        -160,
+        30
+      ]
+    ],
+    [
+      [
+        -60,
+        20,
+        -160,
+        20
+      ]
+    ],
+    [
+      [
+        -60,
+        10,
+        -160,
+        10
+      ]
+    ],
+    [
+      [
+        -60,
+        0,
+        -160,
+        0
+      ]
+    ],
+    [
+      [
+        -60,
+        -10,
+        -160,
+        -10
+      ]
+    ],
+    [
+      [
+        -60,
+        -20,
+        -160,
+        -20
+      ]
+    ],
+    [
+      [
+        -60,
+        -30,
+        -160,
+        -30
+      ]
+    ],
+    [
+      [
+        50,
+        -30,
+        150,
+        -30
+      ]
+    ],
+    [
+      [
+        50,
+        -20,
+        150,
+        -20
+      ]
+    ],
+    [
+      [
+        50,
+        -10,
+        150,
+        -10
+      ]
+    ],
+    [
+      [
+        50,
+        0,
+        150,
+        0
+      ]
+    ],
+    [
+      [
+        50,
+        10,
+        150,
+        10
+      ]
+    ],
+    [
+      [
+        50,
+        20,
+        150,
+        20
+      ]
+    ],
+    [
+      [
+        50,
+        30,
+        150,
+        30
+      ]
+    ],
+    [
+      [
+        50,
+        40,
+        85,
+        40
+      ],
+      [
+        85,
+        40,
+        85,
+        75
+      ]
+    ],
+    [
+      [
+        -95,
+        -180,
+        -195,
+        -180
+      ]
+    ],
+    [
+      [
+        -55,
+        -180,
+        45,
+        -180
+      ]
+    ],
+    [
+      [
+        250,
+        -180,
+        150,
+        -180
+      ]
+    ],
+    [
+      [
+        290,
+        -180,
+        390,
+        -180
+      ]
+    ],
+    [
+      [
+        260,
+        55,
+        260,
+        75
+      ],
+      [
+        260,
+        75,
+        365,
+        75
+      ]
+    ],
+    [
+      [
+        260,
+        15,
+        260,
+        -5
+      ]
+    ],
+    [
+      [
+        420,
+        55,
+        420,
+        75
+      ],
+      [
+        420,
+        75,
+        525,
+        75
+      ]
+    ],
+    [
+      [
+        420,
+        15,
+        420,
+        -5
+      ]
+    ],
+    [
+      [
+        265,
+        -70,
+        265,
+        -50
+      ]
+    ],
+    [
+      [
+        265,
+        -110,
+        265,
+        -130
+      ]
+    ]
+  ],
+  "wireNets": [
+    "RS232_C1P",
+    "RS232_VP",
+    "RS232_C1N",
+    "RS232_C2P",
+    "RS232_C2N",
+    "RS232_VN",
+    "RS232_T2OUT",
+    "RS232_R2IN",
+    "RS232_R2OUT",
+    "RS232_T2IN",
+    "RS232_T1IN",
+    "RS232_R1OUT",
+    "RS232_R1IN",
+    "RS232_T1OUT",
+    "GND",
+    "",
+    "RS232_C1P",
+    "RS232_C1N",
+    "RS232_C2P",
+    "RS232_C2N",
+    "RS232_VP",
+    "",
+    "RS232_VN",
+    "",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      -154,
+      40
+    ],
+    [
+      -154,
+      30
+    ],
+    [
+      -154,
+      20
+    ],
+    [
+      -154,
+      10
+    ],
+    [
+      -154,
+      0
+    ],
+    [
+      -154,
+      -10
+    ],
+    [
+      -154,
+      -20
+    ],
+    [
+      -154,
+      -30
+    ],
+    [
+      58,
+      -30
+    ],
+    [
+      58,
+      -20
+    ],
+    [
+      58,
+      -10
+    ],
+    [
+      58,
+      0
+    ],
+    [
+      58,
+      10
+    ],
+    [
+      58,
+      20
+    ],
+    [
+      58,
+      30
+    ],
+    null,
+    [
+      -189,
+      -180
+    ],
+    [
+      -47,
+      -180
+    ],
+    [
+      156,
+      -180
+    ],
+    [
+      298,
+      -180
+    ],
+    [
+      268,
+      75
+    ],
+    null,
+    [
+      428,
+      75
+    ],
+    null,
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "RS232_C1P": [
+      "U7.1",
+      "C64.1"
+    ],
+    "RS232_VP": [
+      "U7.2",
+      "C66.1"
+    ],
+    "RS232_C1N": [
+      "U7.3",
+      "C64.2"
+    ],
+    "RS232_C2P": [
+      "U7.4",
+      "C65.1"
+    ],
+    "RS232_C2N": [
+      "U7.5",
+      "C65.2"
+    ],
+    "RS232_VN": [
+      "U7.6",
+      "C67.1"
+    ],
+    "RS232_T2OUT": [
+      "U7.7"
+    ],
+    "RS232_R2IN": [
+      "U7.8"
+    ],
+    "RS232_R2OUT": [
+      "U7.9"
+    ],
+    "RS232_T2IN": [
+      "U7.10"
+    ],
+    "RS232_T1IN": [
+      "U7.11"
+    ],
+    "RS232_R1OUT": [
+      "U7.12"
+    ],
+    "RS232_R1IN": [
+      "U7.13"
+    ],
+    "RS232_T1OUT": [
+      "U7.14"
+    ],
+    "GND": [
+      "U7.15",
+      "C66.2",
+      "C67.2",
+      "C68.2"
+    ],
+    "RS232_5V": [
+      "U7.16",
+      "C68.1"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "eb934935aec42787",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N13"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "fcc2e811fd601280",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N12"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "c8d2a97a1399e4ed",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "287d1764f4c3c03b",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "7cae2be4a098948c",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N11"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "0055bb04e8a586f7",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N14"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "a9b7fa8a734959f6",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N10"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1248dcf9e3d7a2e3",
+          "sheet": "9c899bd0581b0636",
+          "name": "$7N7"
+        }
+      ]
+    }
+  ],
+  "anchor": "U7",
+  "noConnect": []
+}

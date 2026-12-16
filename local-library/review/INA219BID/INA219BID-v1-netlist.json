@@ -1,0 +1,111 @@
+{
+  "project": "仿真",
+  "page": "INA219BID",
+  "pageUuid": "93c2da41c1d1bddb",
+  "schematic": "Schematic1",
+  "components": {
+    "U6": {
+      "code": "C2859699",
+      "mpn": "INA219BID",
+      "manufacturer": "TI(德州仪器)",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "INA_SDA",
+        "4": "INA_SCL",
+        "5": "INA_3V3",
+        "6": "GND",
+        "7": "INA_INN",
+        "8": "INA_INP"
+      }
+    },
+    "C50": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "GND"
+      }
+    },
+    "R29": {
+      "code": "C22978",
+      "mpn": "0603WAF3301T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "INA_SDA"
+      }
+    },
+    "R30": {
+      "code": "C22978",
+      "mpn": "0603WAF3301T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "INA_SCL"
+      }
+    },
+    "R31": {
+      "code": "C25466",
+      "mpn": "25121WF100LT4E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R2512",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_BUS",
+        "2": "INA_LOAD"
+      }
+    },
+    "R32": {
+      "code": "C22859",
+      "mpn": "0603WAF100JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_BUS",
+        "2": "INA_INP"
+      }
+    },
+    "R33": {
+      "code": "C22859",
+      "mpn": "0603WAF100JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_LOAD",
+        "2": "INA_INN"
+      }
+    },
+    "C51": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "INA_INP",
+        "2": "INA_INN"
+      }
+    }
+  },
+  "noConnect": []
+}

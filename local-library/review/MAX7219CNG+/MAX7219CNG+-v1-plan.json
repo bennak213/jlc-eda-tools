@@ -1,0 +1,68 @@
+{
+  "project": "仿真",
+  "page": "MAX7219CNG+",
+  "sources": [
+    "Analog Devices Inc./Maxim Integrated MAX7219CNG+ · C29160 · MAX7219CNG+.pdf 第 12 页及引脚表"
+  ],
+  "decisions": [
+    "标准 5V 共阴驱动，SEG 和 DIG 引出，ISET 选 27kΩ，0.1µF 和 10µF 旁路。按 LED 压降及热预算核定段电流。未采用第12页大尺寸外驱方案。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U10": {
+      "code": "C29160",
+      "basis": "标准 5V 共阴驱动，SEG 和 DIG 引出，ISET 选 27kΩ，0.1µF 和 10µF 旁路。按 LED 压降及热预算核定段电流。未采用第12页大尺寸外驱方案。",
+      "pins": {
+        "1": "MAX72_DIN",
+        "2": "MAX72_DIG0",
+        "3": "MAX72_DIG4",
+        "4": "GND",
+        "5": "MAX72_DIG6",
+        "6": "MAX72_DIG2",
+        "7": "MAX72_DIG3",
+        "8": "MAX72_DIG7",
+        "9": "GND",
+        "10": "MAX72_DIG5",
+        "11": "MAX72_DIG1",
+        "12": "MAX72_LOAD",
+        "13": "MAX72_CLK",
+        "14": "MAX72_SEGA",
+        "15": "MAX72_SEGF",
+        "16": "MAX72_SEGB",
+        "17": "MAX72_SEGG",
+        "18": "MAX72_ISET",
+        "19": "MAX72_5V",
+        "20": "MAX72_SEGC",
+        "21": "MAX72_SEGE",
+        "22": "MAX72_SEGDP",
+        "23": "MAX72_SEGD",
+        "24": "MAX72_DOUT"
+      }
+    },
+    "R77": {
+      "code": "C22967",
+      "basis": "27kΩ 1%",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "MAX72_ISET"
+      }
+    },
+    "C106": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "GND"
+      }
+    },
+    "C107": {
+      "code": "C15850",
+      "basis": "10µF 25V",
+      "pins": {
+        "1": "MAX72_5V",
+        "2": "GND"
+      }
+    }
+  }
+}

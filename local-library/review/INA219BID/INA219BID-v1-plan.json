@@ -1,0 +1,84 @@
+{
+  "project": "仿真",
+  "page": "INA219BID",
+  "sources": [
+    "Texas Instruments INA219BID · C2859699 · INA219BID.pdf 第 25 页及引脚表"
+  ],
+  "decisions": [
+    "手册图28的高侧电流检测接法。3.3V，地址 0x40。示例母线 12V、1A，0.1Ω/1W 分流，满载 100mV、0.1W，设 PGA ±160mV 并校准。两根开尔文线各串 10Ω，跨接 100nF。BUS 接电源，LOAD 接负载。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U6": {
+      "code": "C2859699",
+      "basis": "手册图28的高侧电流检测接法。3.3V，地址 0x40。示例母线 12V、1A，0.1Ω/1W 分流，满载 100mV、0.1W，设 PGA ±160mV 并校准。两根开尔文线各串 10Ω，跨接 100nF。BUS 接电源，LOAD 接负载。",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "INA_SDA",
+        "4": "INA_SCL",
+        "5": "INA_3V3",
+        "6": "GND",
+        "7": "INA_INN",
+        "8": "INA_INP"
+      }
+    },
+    "C50": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "GND"
+      }
+    },
+    "R29": {
+      "code": "C22978",
+      "basis": "3.3kΩ 1%",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "INA_SDA"
+      }
+    },
+    "R30": {
+      "code": "C22978",
+      "basis": "3.3kΩ 1%",
+      "pins": {
+        "1": "INA_3V3",
+        "2": "INA_SCL"
+      }
+    },
+    "R31": {
+      "code": "C25466",
+      "basis": "100mΩ 1W 1%",
+      "pins": {
+        "1": "INA_BUS",
+        "2": "INA_LOAD"
+      }
+    },
+    "R32": {
+      "code": "C22859",
+      "basis": "10Ω 1%",
+      "pins": {
+        "1": "INA_BUS",
+        "2": "INA_INP"
+      }
+    },
+    "R33": {
+      "code": "C22859",
+      "basis": "10Ω 1%",
+      "pins": {
+        "1": "INA_LOAD",
+        "2": "INA_INN"
+      }
+    },
+    "C51": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "INA_INP",
+        "2": "INA_INN"
+      }
+    }
+  }
+}

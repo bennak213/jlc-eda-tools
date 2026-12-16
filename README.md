@@ -1,6 +1,6 @@
 # 嘉立创 EDA 模块化原理图 Skill
 
-给出芯片型号和参考电路图片后，先核对嘉立创器件手册、分配位号和物料，再经确认绘制到嘉立创 EDA。生成的模块须经本人验收，才加入本地 SQLite 模块库供下次复用。
+给出芯片型号、功能需求或参考图片后，先查询本地库并核对器件资料。缺少完整应用图时，从引脚表、工作模式和应用资料推导接法，说明工程选值和待确认项。方案确认后在嘉立创 EDA 绘制。生成的模块须经本人验收，才加入本地 SQLite 模块库供下次复用。
 
 项目用于 **#嘉立创EDA AI生态热身赛**。这是社区 Skill，不代表嘉立创官方设计或实物验证。
 
@@ -8,6 +8,10 @@
 
 - [`jlc-image-schematic`](skills/jlc-image-schematic/SKILL.md)：图片与型号输入、手册交叉核对、选料、绘图、网表与 DRC 验收。
 - [`jlc-module-library`](skills/jlc-module-library/SKILL.md)：已确认模块的本地版本库、位号重排和复用。
+- [绘图辅助工具](skills/jlc-image-schematic/scripts/README.md) 支持按位号生成局部预览、分版本缓存本机 API 文档和统计 Codex 单次任务用量。
+- [设计依据与离线复核](skills/jlc-image-schematic/references/design-evidence.md) 提供 [MAX3485ESA 计划示例](skills/jlc-image-schematic/assets/design-plan.json)，可在绘制前记录逐脚预期，导出后比对网表、选料表和装配 BOM。
+- [批量绘制](skills/jlc-image-schematic/references/batch.md) 可读取新设计和库计划，自动放置、连线、设置标签、复核并导出。仅向已确认的空白独立图页写入。
+- [自动布局](skills/jlc-image-schematic/references/batch.md#自动布局) 从逐脚连接和库符号计算位置、旋转、网络标签和正交路径，可离线生成 MAX3485ESA 的 SVG 预览。
 - [`TP4056 与 TPS54560 场景`](examples/acceptance-cases.md)：可直接用于验收 Skill 的输入示例。
 - [`tests/test_library.py`](tests/test_library.py)：验证入库摘要、导线组连通约束和重用时位号平移。
 
@@ -28,7 +32,16 @@ python -X utf8 -B $tool preferences
 python -X utf8 -B -m unittest discover -s tests -v
 ```
 
-本次快照包含 TP4056、TPS54560DDAR-JSM 和 STM32F407VET6 三个已验收模块及三条绘图偏好。用 Codex 打开仓库根目录即可读取工作区规则。实际绘图还需在新电脑安装嘉立创 EDA 专业版和 `easyeda-cli` 技能，登录后打开目标工程。原云端工程仍需通过 EDA 账户打开。
+本次快照包含 21 个已验收模块和三条绘图偏好。查看[新增 18 款应用场景和图纸](local-library/SCENARIOS.md)。用 Codex 打开仓库根目录即可读取工作区规则。实际绘图还需在新电脑安装嘉立创 EDA 专业版和 `easyeda-cli` 技能，登录后打开目标工程。原云端工程仍需通过 EDA 账户打开。
+
+### 按用途选择模块
+
+同一芯片可有多个电路。先查用途和使用条件，确认本次供电、接口、负载和功能相符后再选择具体变体。例如 LM358DR2G 当前收录的是 5 V 双路同相放大器，增益为 2。需要有源滤波器时应另行设计。旧版记录可通过 notes 查看适用条件。
+
+```powershell
+python -X utf8 -B $tool scenes LM358DR2G
+python -X utf8 -B $tool scenes --function 电流
+```
 
 - `local-library/modules.sqlite3` 保存正式模块和偏好，`local-library/review/` 按芯片型号保存审核历史。
 - `output/` 保存导出图、物料表、网表、检查结果及手册。`tmp/` 中随仓库提供的是历史调试资料，部分脚本含原工程图页标识和本机路径，请勿在新工程直接运行。
@@ -54,7 +67,7 @@ python -X utf8 -B skills/jlc-module-library/scripts/library.py pull TP4056 '400m
 
 ## 验收标准
 
-1. 展示与完整型号匹配的数据手册页码、参考图截图，以及图片与手册的差异。
+1. 展示与完整型号匹配的手册页码、可得的图或表、连接依据和差异。记录未采用项，分清测试负载、外部电源和板上物料。
 2. 位号在工程所有图页唯一；BOM 含立创编号、厂家、型号、封装和关键规格。阻容默认先试 0603，功率/电压/有效容值不满足时扩大封装。
 3. NC/DNP 元件在原理图和 PCB 中留位，装配 BOM 排除；截图与 BOM 同一版本。
 4. 逐脚网表与审核的参考电路一致，本图页严格 DRC 无错误；预览紧凑且器件、位号和文字不重叠。
@@ -62,6 +75,9 @@ python -X utf8 -B skills/jlc-module-library/scripts/library.py pull TP4056 '400m
 
 ## 本地测试
 
+以下命令不连接 EDA。第一条检查 MAX3485ESA 示例，第二条运行测试。安装 Node.js 后可一并执行模拟 EDA 的批量写入和预览测试。
+
 ```powershell
+python -X utf8 -B skills/jlc-image-schematic/scripts/batch.py check skills/jlc-image-schematic/assets/design-plan.json --layout skills/jlc-image-schematic/assets/batch-layout.json
 python -X utf8 -B -m unittest discover -s tests -v
 ```

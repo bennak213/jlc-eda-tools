@@ -1,0 +1,46 @@
+{
+  "project": "示例工程",
+  "page": "MAX3485ESA",
+  "sources": [
+    "UMW MAX3485ESA，C668204，2025-04，https://atta.szlcsc.com/upload/public/pdf/source/20251224/34ED56AB920ED2FD410684B372578AA2.pdf",
+    "东沃 SM712，C293966，https://datasheet.lcsc.com/datasheet/pdf/395964a5f7b92969c7f1c175628a14fd.pdf?productCode=C293966"
+  ],
+  "decisions": [
+    "分散图。用户选择 3V3、半双工末端、三针接口和 SM712，不装 A/B 偏置。共用 3V3、GND，逻辑信号仅用标签引出。",
+    "UMW 第 9 至 11 页是测试电路，测试负载不装板。第 14 页图 11 列出多种防护方案，本版只使用双路 TVS。",
+    "方向低时接收，高时发送。合并控制后不能独立选用关断模式。总线空闲电平和板级防护效果仍需实测。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U3": {
+      "code": "C668204",
+      "basis": "UMW 第 2、8 页引脚和真值表。RO 接 MCU RX，DI 接 MCU TX，/RE 和 DE 共用 DIR。",
+      "pins": {"1":"RS485_RX","2":"RS485_DIR","3":"RS485_DIR","4":"RS485_TX","5":"GND","6":"RS485_A","7":"RS485_B","8":"3V3"}
+    },
+    "C21": {
+      "code": "C1591",
+      "basis": "工程选值，100 nF 去耦，布局靠近 U3 的 8 脚。",
+      "pins": {"1":"GND","2":"3V3"}
+    },
+    "R3": {
+      "code": "C25804",
+      "basis": "工程选值，10 kΩ 方向下拉，MCU 高阻时默认接收。",
+      "pins": {"1":"GND","2":"RS485_DIR"}
+    },
+    "R4": {
+      "code": "C17909",
+      "basis": "UMW 第 13 页图 9。用户确认在总线末端，按 120 Ω 线缆选 120 Ω、1206、0.25 W。",
+      "pins": {"1":"RS485_A","2":"RS485_B"}
+    },
+    "D1": {
+      "code": "C293966",
+      "basis": "东沃第 1、4 页。1、2 脚分别接 B、A，3 脚接地。靠近 H2，缩短泄放回路。",
+      "pins": {"1":"RS485_B","2":"RS485_A","3":"GND"}
+    },
+    "H2": {
+      "code": "C2937625",
+      "basis": "用户选择 2.54 mm 三针排针，依次引出 A、B、GND。",
+      "pins": {"1":"RS485_A","2":"RS485_B","3":"GND"}
+    }
+  }
+}

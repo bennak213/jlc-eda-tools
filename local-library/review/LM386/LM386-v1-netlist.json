@@ -1,0 +1,138 @@
+{
+  "project": "仿真",
+  "page": "LM386",
+  "pageUuid": "dd363a0a004282ab",
+  "schematic": "Schematic1",
+  "components": {
+    "U11": {
+      "code": "C5157706",
+      "mpn": "LM386",
+      "manufacturer": "Gcore(扬州国芯)",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$11N1",
+        "2": "GND",
+        "3": "$11N8",
+        "4": "GND",
+        "5": "A386_OUT",
+        "6": "A386_6V",
+        "7": "A386_BYP",
+        "8": ""
+      }
+    },
+    "R89": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$11N1",
+        "2": "$11N2"
+      }
+    },
+    "C120": {
+      "code": "C377760",
+      "mpn": "CL10B333JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$11N2",
+        "2": "A386_OUT"
+      }
+    },
+    "VR1": {
+      "code": "C118954",
+      "mpn": "3296W-1-103",
+      "manufacturer": "BOCHEN(博晨)",
+      "footprint": "RES-ADJ-TH_3P-L10.0-W10.0-P2.50-L",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "$11N8",
+        "3": "A386_IN"
+      }
+    },
+    "C121": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A386_BYP",
+        "2": "GND"
+      }
+    },
+    "C122": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A386_6V",
+        "2": "GND"
+      }
+    },
+    "C123": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A386_6V",
+        "2": "GND"
+      }
+    },
+    "C124": {
+      "code": "C48970763",
+      "mpn": "RYRVT16V220UF8*10",
+      "manufacturer": "HONOR(荣誉)",
+      "footprint": "CAP-SMD_BD8.0-L8.3-W8.3-LS9.1-FD_RYRVE6.3V1000UF8X10",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A386_OUT",
+        "2": "A386_SPK"
+      }
+    },
+    "C125": {
+      "code": "C2762284",
+      "mpn": "CL10B473KO8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A386_OUT",
+        "2": "$11N18"
+      }
+    },
+    "R90": {
+      "code": "C17903",
+      "mpn": "1206W4F100JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R1206",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$11N18",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": [
+    "U11.8"
+  ]
+}

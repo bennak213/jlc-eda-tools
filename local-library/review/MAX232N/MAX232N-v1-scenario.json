@@ -1,0 +1,5 @@
+{
+  "function": "双通道UART与RS-232电平转换",
+  "conditions": "第10页典型双通道接法，5V 供电，两个飞跨电容、V+ 和 V− 储能电容以及 VCC 旁路均为非极性 1µF / 50V。TnIN、RnOUT 为逻辑侧，引出的 RnIN、TnOUT 为 RS-232 侧。",
+  "redesign": "3.3V 逻辑、RS-485、隔离或防浪涌应用须重新核对收发器及外围。"
+}

@@ -1,0 +1,78 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "fc9672a379d793dc",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N19"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "f321fcc46e05c1fc",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N22"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "aedfbca4c8945e61",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "a711ccd51e5cdc97",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N1"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1ceeb9e1f806a005",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N10"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "5b6af50d85ed3438",
+          "sheet": "8559ae966f4f9fbf",
+          "name": "$14N12"
+        }
+      ]
+    }
+  ],
+  "projectCount": 69,
+  "overlaps": {
+    "pageUuid": "8559ae966f4f9fbf",
+    "checkedCount": 12,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

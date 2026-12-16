@@ -1,5 +1,6 @@
 /local-library/*
 !/local-library/modules.sqlite3
+!/local-library/SCENARIOS.md
 !/local-library/review/
 /tmp/
 /output/*

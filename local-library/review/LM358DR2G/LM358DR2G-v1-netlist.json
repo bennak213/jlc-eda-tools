@@ -1,0 +1,87 @@
+{
+  "project": "仿真",
+  "page": "LM358DR2G",
+  "pageUuid": "d7dc66c4a11698ad",
+  "schematic": "Schematic1",
+  "components": {
+    "U8": {
+      "code": "C7950",
+      "mpn": "LM358DR2G",
+      "manufacturer": "onsemi(安森美)",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A358_OUTA",
+        "2": "$8N6",
+        "3": "A358_INA",
+        "4": "GND",
+        "5": "A358_INB",
+        "6": "$8N8",
+        "7": "A358_OUTB",
+        "8": "A358_5V"
+      }
+    },
+    "R53": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A358_OUTA",
+        "2": "$8N6"
+      }
+    },
+    "R54": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N6",
+        "2": "GND"
+      }
+    },
+    "R55": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A358_OUTB",
+        "2": "$8N8"
+      }
+    },
+    "R56": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N8",
+        "2": "GND"
+      }
+    },
+    "C78": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "A358_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

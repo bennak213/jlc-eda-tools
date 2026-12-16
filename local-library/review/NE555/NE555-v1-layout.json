@@ -1,0 +1,627 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U12",
+      "lcsc": "C5125085",
+      "name": "NE555_C5125085",
+      "mpn": "NE555",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "x": -60,
+          "y": 20
+        },
+        {
+          "number": "2",
+          "name": "TRIG",
+          "x": -60,
+          "y": 10
+        },
+        {
+          "number": "3",
+          "name": "OUT",
+          "x": -60,
+          "y": 0
+        },
+        {
+          "number": "4",
+          "name": "RESET",
+          "x": -60,
+          "y": -10
+        },
+        {
+          "number": "5",
+          "name": "CONT",
+          "x": 50,
+          "y": -10
+        },
+        {
+          "number": "6",
+          "name": "THRES",
+          "x": 50,
+          "y": 0
+        },
+        {
+          "number": "7",
+          "name": "DISCH",
+          "x": 50,
+          "y": 10
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "x": 50,
+          "y": 20
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -50,
+          "y": 42,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -50,
+          "y": 32,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R101",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "x": 205,
+      "y": 55,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 205,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 205,
+          "y": 75
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 217,
+          "y": 58,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 217,
+          "y": 48,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R102",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "x": 295,
+      "y": 10,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 295,
+          "y": -10
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 295,
+          "y": 30
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 307,
+          "y": 13,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 307,
+          "y": 3,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C134",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 295,
+      "y": -80,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 295,
+          "y": -60
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 295,
+          "y": -100
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 307,
+          "y": -77,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 307,
+          "y": -87,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C135",
+      "lcsc": "C1589",
+      "name": "CL10B103KB8NNNC",
+      "mpn": "CL10B103KB8NNNC",
+      "footprint": "C0603",
+      "x": 95,
+      "y": -70,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 95,
+          "y": -55
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 95,
+          "y": -85
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 107,
+          "y": -67,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 107,
+          "y": -77,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C136",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": -135,
+      "y": -115,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": -135,
+          "y": -95
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": -135,
+          "y": -135
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -123,
+          "y": -112,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -123,
+          "y": -122,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T555_5V",
+      "x": -205,
+      "y": 70,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T555_5V",
+      "x": 205,
+      "y": 95,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T555_5V",
+      "x": 80,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 295,
+      "y": -120,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 95,
+      "y": -105,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T555_5V",
+      "x": -135,
+      "y": -75,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": -135,
+      "y": -155,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -60,
+        20,
+        -160,
+        20
+      ]
+    ],
+    [
+      [
+        -60,
+        10,
+        -160,
+        10
+      ]
+    ],
+    [
+      [
+        -60,
+        0,
+        -160,
+        0
+      ]
+    ],
+    [
+      [
+        -60,
+        -10,
+        -205,
+        -10
+      ],
+      [
+        -205,
+        -10,
+        -205,
+        70
+      ]
+    ],
+    [
+      [
+        50,
+        0,
+        150,
+        0
+      ]
+    ],
+    [
+      [
+        50,
+        10,
+        205,
+        10
+      ],
+      [
+        205,
+        10,
+        205,
+        35
+      ],
+      [
+        205,
+        10,
+        245,
+        10
+      ],
+      [
+        245,
+        10,
+        245,
+        30
+      ],
+      [
+        245,
+        30,
+        295,
+        30
+      ]
+    ],
+    [
+      [
+        205,
+        75,
+        205,
+        95
+      ]
+    ],
+    [
+      [
+        50,
+        20,
+        80,
+        20
+      ],
+      [
+        80,
+        20,
+        80,
+        80
+      ]
+    ],
+    [
+      [
+        295,
+        -10,
+        295,
+        -30
+      ],
+      [
+        295,
+        -30,
+        295,
+        -60
+      ],
+      [
+        295,
+        -30,
+        395,
+        -30
+      ]
+    ],
+    [
+      [
+        295,
+        -100,
+        295,
+        -120
+      ]
+    ],
+    [
+      [
+        50,
+        -10,
+        95,
+        -10
+      ],
+      [
+        95,
+        -10,
+        95,
+        -55
+      ]
+    ],
+    [
+      [
+        95,
+        -85,
+        95,
+        -105
+      ]
+    ],
+    [
+      [
+        -135,
+        -95,
+        -135,
+        -75
+      ]
+    ],
+    [
+      [
+        -135,
+        -135,
+        -135,
+        -155
+      ]
+    ]
+  ],
+  "wireNets": [
+    "GND",
+    "T555_TIME",
+    "T555_OUT",
+    "",
+    "T555_TIME",
+    "",
+    "",
+    "",
+    "T555_TIME",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      -154,
+      20
+    ],
+    [
+      -154,
+      10
+    ],
+    [
+      -154,
+      0
+    ],
+    null,
+    [
+      58,
+      0
+    ],
+    null,
+    null,
+    null,
+    [
+      301,
+      -30
+    ],
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "GND": [
+      "U12.1",
+      "C134.2",
+      "C135.2",
+      "C136.2"
+    ],
+    "T555_TIME": [
+      "U12.2",
+      "U12.6",
+      "R102.2",
+      "C134.1"
+    ],
+    "T555_OUT": [
+      "U12.3"
+    ],
+    "T555_5V": [
+      "U12.4",
+      "U12.8",
+      "R101.1",
+      "C136.1"
+    ],
+    "@CONT": [
+      "U12.5",
+      "C135.1"
+    ],
+    "@DIS": [
+      "U12.7",
+      "R101.2",
+      "R102.1"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "71c249bd65e94f5d",
+          "sheet": "56a48a17c72de321",
+          "name": "$12N3"
+        }
+      ]
+    }
+  ],
+  "anchor": "U12",
+  "noConnect": []
+}

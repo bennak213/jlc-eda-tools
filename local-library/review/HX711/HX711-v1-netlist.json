@@ -1,0 +1,170 @@
+{
+  "project": "仿真",
+  "page": "HX711",
+  "pageUuid": "bf5e08b8b5ed9010",
+  "schematic": "Schematic1",
+  "components": {
+    "U18": {
+      "code": "C6705483",
+      "mpn": "HX711",
+      "manufacturer": "AVIA(海芯科技)",
+      "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_5V",
+        "2": "$18N14",
+        "3": "HX_AVDD",
+        "4": "HX_VFB",
+        "5": "GND",
+        "6": "HX_VBG",
+        "7": "HX_INN",
+        "8": "HX_INP",
+        "9": "GND",
+        "10": "GND",
+        "11": "HX_SCK",
+        "12": "HX_DOUT",
+        "13": "",
+        "14": "GND",
+        "15": "GND",
+        "16": "HX_5V"
+      }
+    },
+    "Q1": {
+      "code": "C2931720",
+      "mpn": "S8550",
+      "manufacturer": "",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$18N14",
+        "2": "HX_5V",
+        "3": "HX_AVDD"
+      }
+    },
+    "R173": {
+      "code": "C23352",
+      "mpn": "0603WAF2402T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_AVDD",
+        "2": "HX_VFB"
+      }
+    },
+    "R174": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_VFB",
+        "2": "GND"
+      }
+    },
+    "C218": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_INN",
+        "2": "HX_INP"
+      }
+    },
+    "R175": {
+      "code": "C22775",
+      "mpn": "0603WAF1000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_SN",
+        "2": "HX_INN"
+      }
+    },
+    "R176": {
+      "code": "C22775",
+      "mpn": "0603WAF1000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_SP",
+        "2": "HX_INP"
+      }
+    },
+    "C219": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_VBG",
+        "2": "GND"
+      }
+    },
+    "C220": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_5V",
+        "2": "GND"
+      }
+    },
+    "C221": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_5V",
+        "2": "GND"
+      }
+    },
+    "C222": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_AVDD",
+        "2": "GND"
+      }
+    },
+    "C223": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "HX_AVDD",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": [
+    "U18.13"
+  ]
+}

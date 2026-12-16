@@ -1,0 +1,576 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U5",
+      "lcsc": "C400839",
+      "name": "LM393_C400839",
+      "mpn": "LM393",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "OUTA",
+          "x": 40,
+          "y": 0,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "number": "2",
+          "name": "INA-",
+          "x": -40,
+          "y": 10,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "number": "3",
+          "name": "INA+",
+          "x": -40,
+          "y": -10,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "x": 0,
+          "y": 40,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "number": "4",
+          "name": "GND",
+          "x": 0,
+          "y": -40,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "number": "7",
+          "name": "OUTB",
+          "x": 40,
+          "y": -185,
+          "subPartName": "LM393_C400839.2"
+        },
+        {
+          "number": "6",
+          "name": "INB-",
+          "x": -40,
+          "y": -175,
+          "subPartName": "LM393_C400839.2"
+        },
+        {
+          "number": "5",
+          "name": "INB+",
+          "x": -40,
+          "y": -195,
+          "subPartName": "LM393_C400839.2"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 25,
+          "y": 43,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "key": "Name",
+          "x": 25,
+          "y": 33,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0,
+          "subPartName": "LM393_C400839.1"
+        },
+        {
+          "key": "Designator",
+          "x": 25,
+          "y": -142,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0,
+          "subPartName": "LM393_C400839.2"
+        },
+        {
+          "key": "Name",
+          "x": 25,
+          "y": -152,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0,
+          "subPartName": "LM393_C400839.2"
+        }
+      ],
+      "subParts": [
+        {
+          "subPartName": "LM393_C400839.1",
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "mirror": false
+        },
+        {
+          "subPartName": "LM393_C400839.2",
+          "dx": 0,
+          "dy": -185,
+          "rotation": 0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "ref": "R17",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "x": 260,
+      "y": -15,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 260,
+          "y": -35
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 260,
+          "y": 5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 272,
+          "y": -12,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 272,
+          "y": -22,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R18",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "x": 260,
+      "y": -200,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 260,
+          "y": -220
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 260,
+          "y": -180
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 272,
+          "y": -197,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 272,
+          "y": -207,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C36",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 450,
+      "y": -15,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 450,
+          "y": 5
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 450,
+          "y": -35
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 462,
+          "y": -12,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 462,
+          "y": -22,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "CMP_5V",
+      "x": 0,
+      "y": 60,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 0,
+      "y": -60,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "CMP_5V",
+      "x": 260,
+      "y": 25,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "CMP_5V",
+      "x": 260,
+      "y": -160,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "CMP_5V",
+      "x": 450,
+      "y": 25,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 450,
+      "y": -55,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        40,
+        0,
+        140,
+        0
+      ]
+    ],
+    [
+      [
+        -40,
+        10,
+        -140,
+        10
+      ]
+    ],
+    [
+      [
+        -40,
+        -10,
+        -140,
+        -10
+      ]
+    ],
+    [
+      [
+        40,
+        -185,
+        140,
+        -185
+      ]
+    ],
+    [
+      [
+        -40,
+        -175,
+        -140,
+        -175
+      ]
+    ],
+    [
+      [
+        -40,
+        -195,
+        -140,
+        -195
+      ]
+    ],
+    [
+      [
+        0,
+        40,
+        0,
+        60
+      ]
+    ],
+    [
+      [
+        0,
+        -40,
+        0,
+        -60
+      ]
+    ],
+    [
+      [
+        260,
+        5,
+        260,
+        25
+      ]
+    ],
+    [
+      [
+        260,
+        -35,
+        260,
+        -55
+      ],
+      [
+        260,
+        -55,
+        365,
+        -55
+      ]
+    ],
+    [
+      [
+        260,
+        -180,
+        260,
+        -160
+      ]
+    ],
+    [
+      [
+        260,
+        -220,
+        260,
+        -240
+      ],
+      [
+        260,
+        -240,
+        365,
+        -240
+      ]
+    ],
+    [
+      [
+        450,
+        5,
+        450,
+        25
+      ]
+    ],
+    [
+      [
+        450,
+        -35,
+        450,
+        -55
+      ]
+    ]
+  ],
+  "wireNets": [
+    "CMP_OUTA",
+    "CMP_INA_N",
+    "CMP_INA_P",
+    "CMP_OUTB",
+    "CMP_INB_N",
+    "CMP_INB_P",
+    "",
+    "",
+    "",
+    "CMP_OUTA",
+    "",
+    "CMP_OUTB",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      48,
+      0
+    ],
+    [
+      -134,
+      10
+    ],
+    [
+      -134,
+      -10
+    ],
+    [
+      48,
+      -185
+    ],
+    [
+      -134,
+      -175
+    ],
+    [
+      -134,
+      -195
+    ],
+    null,
+    null,
+    null,
+    [
+      268,
+      -55
+    ],
+    null,
+    [
+      268,
+      -240
+    ],
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "CMP_OUTA": [
+      "U5.1",
+      "R17.2"
+    ],
+    "CMP_INA_N": [
+      "U5.2"
+    ],
+    "CMP_INA_P": [
+      "U5.3"
+    ],
+    "GND": [
+      "U5.4",
+      "C36.2"
+    ],
+    "CMP_INB_P": [
+      "U5.5"
+    ],
+    "CMP_INB_N": [
+      "U5.6"
+    ],
+    "CMP_OUTB": [
+      "U5.7",
+      "R18.2"
+    ],
+    "CMP_5V": [
+      "U5.8",
+      "R17.1",
+      "R18.1",
+      "C36.1"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "c9ec30b55bdc23cb",
+          "sheet": "1295f32b87a0f820",
+          "name": "$5N2"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "e187a0127cba3521",
+          "sheet": "1295f32b87a0f820",
+          "name": "$5N3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "c08581a180e686d1",
+          "sheet": "1295f32b87a0f820",
+          "name": "$5N5"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "a771fd90ef9f69a2",
+          "sheet": "1295f32b87a0f820",
+          "name": "$5N6"
+        }
+      ]
+    }
+  ],
+  "anchor": "U5",
+  "noConnect": []
+}

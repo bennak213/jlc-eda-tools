@@ -1,0 +1,184 @@
+"""Compile, preflight, draw or read back a single independent schematic page."""
+import argparse
+import csv
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import batch_plan
+import design_check
+import eda_tools
+
+HERE = Path(__file__).resolve().parent
+
+
+def program(job):
+    # JSON is data, including when the plan is larger than the Windows argv limit.
+    data = json.dumps(job, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+    return ("const input=JSON.parse(" + json.dumps(data) + ");\n" +
+            (HERE / "catalog.js").read_text(encoding="utf-8") + "\n" +
+            "async function renderDetail(__CLI__){\n" +
+            (HERE / "preview.js").read_text(encoding="utf-8") + "\n}\n" +
+            (HERE / "batch.js").read_text(encoding="utf-8"))
+
+
+def symbol_program(job):
+    # No document API or drawing code is sent for library-only geometry requests.
+    data = json.dumps(job, ensure_ascii=True, allow_nan=False)
+    return ((HERE / "catalog.js").read_text(encoding="utf-8") +
+            "\nconst job=JSON.parse(" + json.dumps(data) + ");\nreturn await symbolData(job.plan,job.hints);")
+
+
+def invoke(job, args):
+    exe = shutil.which(args.cli)
+    if not exe:
+        raise ValueError("未找到 EDA 客户端")
+    edition, build = eda_tools.detect(exe)
+    bridge = eda_tools.query(exe, "doctor")
+    if (edition != "jlceda" or not bridge.get("connected") or not bridge.get("versionMatch")
+            or bridge.get("bridgeVersion") != build):
+        raise ValueError("请检查嘉立创 EDA 客户端与运行端版本")
+    sessions = eda_tools.query(exe, "session", "list")
+    if not any(s["sessionId"] == args.session and s.get("status") == "alive" for s in sessions):
+        raise ValueError("目标会话已关闭或不可用，请重新核对活动工程与图页，不自动更换会话")
+    options = dict(project=args.project, page=args.page, mode=args.mode, shared=args.share)
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "batch.js"
+        path.write_text(symbol_program(job) if args.mode == "auto" else program(job), encoding="utf-8")
+        try:
+            return eda_tools.query(exe, "invoke", "--session", args.session, "--code-file", path.as_posix(),
+                                   "--args", json.dumps(options), "--timeout", "240000", timeout=260)
+        except Exception:
+            if args.mode == "draw":
+                print("操作可能部分生效或仍在运行。先核实执行状态并回读图页，禁止自动重试。", file=sys.stderr)
+            raise
+
+
+def write_json(path, data):
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
+
+
+def export(job, result, base):
+    plan = job["plan"]
+    netlist = result["netlist"]
+    rows = netlist["components"]
+    bom = {r: c["code"] for r, c in rows.items()}
+    fitted = {r: c["code"] for r, c in rows.items() if c["bom"] == "yes"}
+    differences = design_check.compare(plan, netlist, bom, fitted)
+    if differences:
+        raise ValueError("；".join(differences))
+    def target(suffix):
+        return base.with_name(base.name + suffix)
+    write_json(target("-netlist.json"), netlist)
+    write_json(target("-drc.json"), result["drc"])
+    for suffix, refs in [("-BOM.csv", bom), ("-assembly-BOM.csv", fitted)]:
+        with target(suffix).open("x", encoding="utf-8-sig", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["位号","立创编号","型号","厂商","封装","规格","装配"])
+            for ref in refs:
+                c = rows[ref]
+                writer.writerow([ref,c["code"],c["mpn"],c["manufacturer"],c["footprint"],
+                                 job["specs"][ref],"fit" if ref in fitted else "DNP"])
+    eda_tools.write_preview(result["png"], target(".png"))
+    eda_tools.write_preview(result["detail"], target("-detail.png"))
+    with target("-设计依据.md").open("x", encoding="utf-8") as f:
+        f.write(design_check.report(plan))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("auto", "check", "catalog", "probe", "draw", "export"))
+    parser.add_argument("plan", type=Path, help="设计 JSON 或 library.py pull 生成的 plan.json")
+    parser.add_argument("--layout", type=Path)
+    parser.add_argument("--symbols", type=Path, help="auto 模式的离线库符号数据")
+    parser.add_argument("--project-name")
+    parser.add_argument("--page-name")
+    parser.add_argument("--cli", default="lceda-pro")
+    for key in ("session", "project", "page"):
+        parser.add_argument("--"+key, help="目标实际 ID")
+    parser.add_argument("--share", nargs="+", default=[], help="已确认共用的跨页网络")
+    parser.add_argument("--out", type=Path, help="新的输出目录，以目录名作为文件前缀")
+    args = parser.parse_args()
+    source = design_check.load(args.plan)
+    drawing = design_check.load(args.layout) if args.layout else None
+    if args.mode == "auto":
+        import auto_layout
+        if not args.out or args.out.exists() or not (args.symbols or args.session):
+            parser.error("auto 需要 --out 新目录，以及 --session 或 --symbols")
+        design_check.validate(source)
+        hints = drawing or {}
+        if "parts" in hints:
+            parser.error("auto 使用布局偏好，无需已有 parts。手工布局请使用 check")
+        symbols = (design_check.load(args.symbols) if args.symbols else
+                   invoke(dict(plan=source, hints=hints), args))
+        full, preview, summary = auto_layout.generate(source, symbols, hints)
+        args.out.mkdir(parents=True, exist_ok=False)
+        write_json(args.out / "symbols.json", symbols)
+        write_json(args.out / "layout.json", full)
+        (args.out / "preview.svg").write_text(preview, encoding="utf-8")
+        print(json.dumps(dict(out=str(args.out), **summary), ensure_ascii=False))
+        return
+    if args.mode != "check" and not all((args.session, args.project, args.page)):
+        parser.error("EDA 操作需要 --session、--project、--page")
+    if args.mode == "catalog":
+        if not drawing or not args.out or args.out.suffix.lower() != ".json" or args.out.exists():
+            parser.error("catalog 需要 --layout 和未占用的 --out 布局.json")
+        if args.project_name:
+            source["project"] = args.project_name
+        if args.page_name:
+            source["page"] = args.page_name
+        design_check.validate(source)
+        if set(drawing["parts"]) != set(source["components"]):
+            parser.error("锚点与计划位号不一致")
+        for x, y, rotation in drawing["parts"].values():
+            batch_plan.point([x, y])
+            if rotation not in (0, 90, 180, 270):
+                parser.error("旋转角度不支持")
+        full = invoke(dict(plan=source, layout=drawing), args)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        write_json(args.out, full)
+        print(f"已读取 {len(full['parts'])} 个器件的库引脚，布局保存至 {args.out}")
+        return
+    job = batch_plan.prepare(source, drawing, args.project_name, args.page_name)
+    plan, layout = job["plan"], job["layout"]
+    summary = dict(mode=args.mode, project=plan["project"], page=plan["page"],
+                   parts=len(plan["components"]), pins=sum(len(p["pins"]) for p in plan["components"].values()),
+                   groups=len(layout["wires"]), labels=sum(bool(n) for n in layout["wireNets"]),
+                   terminals=len(layout["terminals"]))
+    if args.mode != "check":
+        if args.mode != "probe":
+            if not args.out or not args.out.name:
+                parser.error("绘制和导出需要 --out 新目录")
+            args.out.mkdir(parents=True, exist_ok=False)
+            base = args.out / args.out.name
+            write_json(args.out / (base.name+"-plan.json"), plan)
+            write_json(args.out / "batch-input.json", job)
+        result = invoke(job, args)
+        if args.mode == "probe":
+            if result.get("ready") is not True:
+                raise ValueError("预检未通过")
+            summary.update(result)
+        else:
+            if result["saved"] is not (args.mode == "draw"):
+                raise ValueError("保存状态不符")
+            try:
+                export(job, result, base)
+            except Exception:
+                if result["saved"]:
+                    print("图页已保存，本地导出失败。使用 export 和新目录复核。", file=sys.stderr)
+                raise
+            summary.update(saved=result["saved"], out=str(args.out),
+                           warnings=[d["rule"] for d in result["drc"]["local"]])
+    print(json.dumps(summary, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
+            csv.Error, subprocess.TimeoutExpired) as exc:
+        sys.exit("批量流程中止 " + str(exc)[:600])

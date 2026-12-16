@@ -1,0 +1,77 @@
+{
+  "project": "仿真",
+  "page": "DRV8833",
+  "sources": [
+    "Texas Instruments DRV8833PWPR · C50506 · DRV8833.pdf 第 12 页及引脚表"
+  ],
+  "decisions": [
+    "第12页图7双桥并联。VM 5V、MCU 3.3V，nFAULT 10kΩ 上拉，nSLEEP 由控制器驱动。图7的 BIN 脚号与第3页引脚表冲突，按表和库符号将 IN1 接 16 和 9，IN2 接 15 和 10，确保同相并联，OUT1、OUT2 接同一电机。共用 0.2Ω / 1W，典型合计限流约 1A。PCB 须按并联回路对称布线，裸焊盘接地。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U21": {
+      "code": "C50506",
+      "basis": "第12页图7双桥并联。VM 5V、MCU 3.3V，nFAULT 10kΩ 上拉，nSLEEP 由控制器驱动。图7的 BIN 脚号与第3页引脚表冲突，按表和库符号将 IN1 接 16 和 9，IN2 接 15 和 10，确保同相并联，OUT1、OUT2 接同一电机。共用 0.2Ω / 1W，典型合计限流约 1A。PCB 须按并联回路对称布线，裸焊盘接地。",
+      "pins": {
+        "1": "DRV_SLP_N",
+        "2": "DRV_OUT1",
+        "3": "DRV_ISEN",
+        "4": "DRV_OUT2",
+        "5": "DRV_OUT2",
+        "6": "DRV_ISEN",
+        "7": "DRV_OUT1",
+        "8": "DRV_FAULT_N",
+        "9": "DRV_IN1",
+        "10": "DRV_IN2",
+        "11": "DRV_VCP",
+        "12": "DRV_VM",
+        "13": "GND",
+        "14": "DRV_VINT",
+        "15": "DRV_IN2",
+        "16": "DRV_IN1",
+        "17": "GND"
+      }
+    },
+    "R209": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "DRV_3V3",
+        "2": "DRV_FAULT_N"
+      }
+    },
+    "R210": {
+      "code": "C83749",
+      "basis": "200mΩ 1W 1%",
+      "pins": {
+        "1": "DRV_ISEN",
+        "2": "GND"
+      }
+    },
+    "C260": {
+      "code": "C15850",
+      "basis": "10µF 25V",
+      "pins": {
+        "1": "DRV_VM",
+        "2": "GND"
+      }
+    },
+    "C261": {
+      "code": "C23630",
+      "basis": "2.2µF 16V",
+      "pins": {
+        "1": "DRV_VINT",
+        "2": "GND"
+      }
+    },
+    "C262": {
+      "code": "C1589",
+      "basis": "10nF 50V",
+      "pins": {
+        "1": "DRV_VM",
+        "2": "DRV_VCP"
+      }
+    }
+  }
+}

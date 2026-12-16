@@ -1,0 +1,52 @@
+{
+  "project": "仿真",
+  "page": "ULN2003ADR",
+  "sources": [
+    "Texas Instruments ULN2003ADR · C7512 · ULN2003ADR.pdf 第 16 页及引脚表"
+  ],
+  "decisions": [
+    "TI 第16页并联分组，3.3V 逻辑控制 2+2+3 路并联，COM 接外部 12V 感性负载正端。100nF 与 10µF 作为本地旁路。并联电流须按温升降额。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U4": {
+      "code": "C7512",
+      "basis": "TI 第16页并联分组，3.3V 逻辑控制 2+2+3 路并联，COM 接外部 12V 感性负载正端。100nF 与 10µF 作为本地旁路。并联电流须按温升降额。",
+      "pins": {
+        "1": "ULN_IN1",
+        "2": "ULN_IN1",
+        "3": "ULN_IN2",
+        "4": "ULN_IN2",
+        "5": "ULN_IN3",
+        "6": "ULN_IN3",
+        "7": "ULN_IN3",
+        "8": "GND",
+        "9": "ULN_12V",
+        "10": "ULN_OUT3",
+        "11": "ULN_OUT3",
+        "12": "ULN_OUT3",
+        "13": "ULN_OUT2",
+        "14": "ULN_OUT2",
+        "15": "ULN_OUT1",
+        "16": "ULN_OUT1"
+      }
+    },
+    "C22": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "ULN_12V",
+        "2": "GND"
+      }
+    },
+    "C23": {
+      "code": "C15850",
+      "basis": "10µF 25V",
+      "pins": {
+        "1": "ULN_12V",
+        "2": "GND"
+      }
+    }
+  }
+}

@@ -1,0 +1,1293 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "ref": "U18",
+      "lcsc": "C6705483",
+      "name": "HX711_C6705483",
+      "mpn": "HX711",
+      "footprint": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "VSUP",
+          "x": -50,
+          "y": 35
+        },
+        {
+          "number": "2",
+          "name": "BASE",
+          "x": -50,
+          "y": 25
+        },
+        {
+          "number": "3",
+          "name": "AVDD",
+          "x": -50,
+          "y": 15
+        },
+        {
+          "number": "4",
+          "name": "VFB",
+          "x": -50,
+          "y": 5
+        },
+        {
+          "number": "5",
+          "name": "AGND",
+          "x": -50,
+          "y": -5
+        },
+        {
+          "number": "6",
+          "name": "VBG",
+          "x": -50,
+          "y": -15
+        },
+        {
+          "number": "7",
+          "name": "INNA",
+          "x": -50,
+          "y": -25
+        },
+        {
+          "number": "8",
+          "name": "INPA",
+          "x": -50,
+          "y": -35
+        },
+        {
+          "number": "9",
+          "name": "INNB",
+          "x": 50,
+          "y": -35
+        },
+        {
+          "number": "10",
+          "name": "INPB",
+          "x": 50,
+          "y": -25
+        },
+        {
+          "number": "11",
+          "name": "PD_SCK",
+          "x": 50,
+          "y": -15
+        },
+        {
+          "number": "12",
+          "name": "DOUT",
+          "x": 50,
+          "y": -5
+        },
+        {
+          "number": "13",
+          "name": "XO",
+          "x": 50,
+          "y": 5
+        },
+        {
+          "number": "14",
+          "name": "XI",
+          "x": 50,
+          "y": 15
+        },
+        {
+          "number": "15",
+          "name": "RATE",
+          "x": 50,
+          "y": 25
+        },
+        {
+          "number": "16",
+          "name": "DVDD",
+          "x": 50,
+          "y": 35
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -40,
+          "y": 67,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -40,
+          "y": 57,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "Q1",
+      "lcsc": "C2931720",
+      "name": "S8550",
+      "mpn": "S8550",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "x": -260,
+      "y": 25,
+      "rotation": 180,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "3",
+          "name": "C",
+          "x": -270,
+          "y": 5
+        },
+        {
+          "number": "1",
+          "name": "B",
+          "x": -250,
+          "y": 25
+        },
+        {
+          "number": "2",
+          "name": "E",
+          "x": -270,
+          "y": 45
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -350,
+          "y": 37,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -350,
+          "y": 27,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ],
+      "nameExpression": "={Manufacturer Part}"
+    },
+    {
+      "ref": "R173",
+      "lcsc": "C23352",
+      "name": "0603WAF2402T5E",
+      "mpn": "0603WAF2402T5E",
+      "footprint": "R0603",
+      "x": -270,
+      "y": -100,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": -270,
+          "y": -120
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": -270,
+          "y": -80
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -258,
+          "y": -97,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -258,
+          "y": -107,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R174",
+      "lcsc": "C25804",
+      "name": "0603WAF1002T5E",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "x": -270,
+      "y": -205,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": -270,
+          "y": -225
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": -270,
+          "y": -185
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -258,
+          "y": -202,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -258,
+          "y": -212,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C218",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 60,
+      "y": -175,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 60,
+          "y": -155
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 60,
+          "y": -195
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 72,
+          "y": -172,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 72,
+          "y": -182,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R175",
+      "lcsc": "C22775",
+      "name": "0603WAF1000T5E",
+      "mpn": "0603WAF1000T5E",
+      "footprint": "R0603",
+      "x": -20,
+      "y": -125,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 0,
+          "y": -125
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": -40,
+          "y": -125
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -30,
+          "y": -100,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -30,
+          "y": -110,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "R176",
+      "lcsc": "C22775",
+      "name": "0603WAF1000T5E",
+      "mpn": "0603WAF1000T5E",
+      "footprint": "R0603",
+      "x": -20,
+      "y": -225,
+      "rotation": 0,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 0,
+          "y": -225
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": -40,
+          "y": -225
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -30,
+          "y": -200,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": -30,
+          "y": -210,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C219",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 235,
+      "y": 55,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 235,
+          "y": 75
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 235,
+          "y": 35
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 247,
+          "y": 58,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 247,
+          "y": 48,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C220",
+      "lcsc": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "footprint": "C0805",
+      "x": 265,
+      "y": -105,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 265,
+          "y": -125
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 265,
+          "y": -85
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 277,
+          "y": -102,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 277,
+          "y": -112,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C221",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 350,
+      "y": -105,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 350,
+          "y": -85
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 350,
+          "y": -125
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 362,
+          "y": -102,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 362,
+          "y": -112,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C222",
+      "lcsc": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "footprint": "C0805",
+      "x": 425,
+      "y": -200,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 425,
+          "y": -220
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 425,
+          "y": -180
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 437,
+          "y": -197,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 437,
+          "y": -207,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "C223",
+      "lcsc": "C1591",
+      "name": "CL10B104KB8NNNC",
+      "mpn": "CL10B104KB8NNNC",
+      "footprint": "C0603",
+      "x": 510,
+      "y": -200,
+      "rotation": 270,
+      "mirror": false,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 510,
+          "y": -180
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 510,
+          "y": -220
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 522,
+          "y": -197,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        },
+        {
+          "key": "Name",
+          "x": 522,
+          "y": -207,
+          "keyVisible": false,
+          "valueVisible": true,
+          "rotation": 0
+        }
+      ]
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "HX_5V",
+      "x": 80,
+      "y": 75,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "HX_5V",
+      "x": -270,
+      "y": 90,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "HX_AVDD",
+      "x": -370,
+      "y": -5,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": -270,
+      "y": -245,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 235,
+      "y": 15,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "HX_5V",
+      "x": 265,
+      "y": -65,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 265,
+      "y": -145,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "HX_AVDD",
+      "x": 425,
+      "y": -160,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "GND",
+      "x": 425,
+      "y": -240,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    [
+      [
+        -50,
+        5,
+        -150,
+        5
+      ]
+    ],
+    [
+      [
+        -50,
+        -5,
+        -150,
+        -5
+      ]
+    ],
+    [
+      [
+        -50,
+        -15,
+        -150,
+        -15
+      ]
+    ],
+    [
+      [
+        -50,
+        -25,
+        -150,
+        -25
+      ]
+    ],
+    [
+      [
+        -50,
+        -35,
+        -150,
+        -35
+      ]
+    ],
+    [
+      [
+        50,
+        -35,
+        150,
+        -35
+      ]
+    ],
+    [
+      [
+        50,
+        -25,
+        150,
+        -25
+      ]
+    ],
+    [
+      [
+        50,
+        -15,
+        150,
+        -15
+      ]
+    ],
+    [
+      [
+        50,
+        -5,
+        150,
+        -5
+      ]
+    ],
+    [
+      [
+        50,
+        15,
+        150,
+        15
+      ]
+    ],
+    [
+      [
+        50,
+        25,
+        150,
+        25
+      ]
+    ],
+    [
+      [
+        50,
+        35,
+        80,
+        35
+      ],
+      [
+        80,
+        35,
+        80,
+        75
+      ]
+    ],
+    [
+      [
+        -50,
+        35,
+        -160,
+        35
+      ],
+      [
+        -160,
+        35,
+        -160,
+        90
+      ],
+      [
+        -160,
+        90,
+        -270,
+        90
+      ],
+      [
+        -270,
+        90,
+        -270,
+        45
+      ]
+    ],
+    [
+      [
+        -50,
+        25,
+        -250,
+        25
+      ]
+    ],
+    [
+      [
+        -50,
+        15,
+        -185,
+        15
+      ],
+      [
+        -185,
+        15,
+        -185,
+        -25
+      ],
+      [
+        -185,
+        -25,
+        -270,
+        -25
+      ],
+      [
+        -270,
+        5,
+        -270,
+        -25
+      ],
+      [
+        -270,
+        -25,
+        -270,
+        -50
+      ],
+      [
+        -270,
+        -50,
+        -270,
+        -80
+      ],
+      [
+        -270,
+        -50,
+        -370,
+        -50
+      ],
+      [
+        -370,
+        -50,
+        -370,
+        -5
+      ]
+    ],
+    [
+      [
+        -270,
+        -120,
+        -270,
+        -155
+      ],
+      [
+        -270,
+        -155,
+        -270,
+        -185
+      ],
+      [
+        -270,
+        -155,
+        -170,
+        -155
+      ]
+    ],
+    [
+      [
+        -270,
+        -225,
+        -270,
+        -245
+      ]
+    ],
+    [
+      [
+        -40,
+        -125,
+        -140,
+        -125
+      ]
+    ],
+    [
+      [
+        0,
+        -125,
+        60,
+        -125
+      ],
+      [
+        60,
+        -125,
+        160,
+        -125
+      ],
+      [
+        60,
+        -155,
+        60,
+        -125
+      ]
+    ],
+    [
+      [
+        -40,
+        -225,
+        -140,
+        -225
+      ]
+    ],
+    [
+      [
+        0,
+        -225,
+        60,
+        -225
+      ],
+      [
+        60,
+        -225,
+        160,
+        -225
+      ],
+      [
+        60,
+        -195,
+        60,
+        -225
+      ]
+    ],
+    [
+      [
+        235,
+        75,
+        235,
+        95
+      ],
+      [
+        235,
+        95,
+        340,
+        95
+      ]
+    ],
+    [
+      [
+        235,
+        35,
+        235,
+        15
+      ]
+    ],
+    [
+      [
+        265,
+        -85,
+        265,
+        -65
+      ],
+      [
+        350,
+        -85,
+        350,
+        -65
+      ],
+      [
+        265,
+        -65,
+        350,
+        -65
+      ]
+    ],
+    [
+      [
+        265,
+        -125,
+        265,
+        -145
+      ],
+      [
+        350,
+        -125,
+        350,
+        -145
+      ],
+      [
+        265,
+        -145,
+        350,
+        -145
+      ]
+    ],
+    [
+      [
+        425,
+        -180,
+        425,
+        -160
+      ],
+      [
+        510,
+        -180,
+        510,
+        -160
+      ],
+      [
+        425,
+        -160,
+        510,
+        -160
+      ]
+    ],
+    [
+      [
+        425,
+        -220,
+        425,
+        -240
+      ],
+      [
+        510,
+        -220,
+        510,
+        -240
+      ],
+      [
+        425,
+        -240,
+        510,
+        -240
+      ]
+    ]
+  ],
+  "wireNets": [
+    "HX_VFB",
+    "GND",
+    "HX_VBG",
+    "HX_INN",
+    "HX_INP",
+    "GND",
+    "GND",
+    "HX_SCK",
+    "HX_DOUT",
+    "GND",
+    "GND",
+    "",
+    "",
+    "",
+    "",
+    "HX_VFB",
+    "",
+    "HX_SN",
+    "HX_INN",
+    "HX_SP",
+    "HX_INP",
+    "HX_VBG",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "labelAt": [
+    [
+      -144,
+      5
+    ],
+    [
+      -144,
+      -5
+    ],
+    [
+      -144,
+      -15
+    ],
+    [
+      -144,
+      -25
+    ],
+    [
+      -144,
+      -35
+    ],
+    [
+      58,
+      -35
+    ],
+    [
+      58,
+      -25
+    ],
+    [
+      58,
+      -15
+    ],
+    [
+      58,
+      -5
+    ],
+    [
+      58,
+      15
+    ],
+    [
+      58,
+      25
+    ],
+    null,
+    null,
+    null,
+    null,
+    [
+      -260,
+      -155
+    ],
+    null,
+    [
+      -134,
+      -125
+    ],
+    [
+      70,
+      -125
+    ],
+    [
+      -134,
+      -225
+    ],
+    [
+      70,
+      -225
+    ],
+    [
+      243,
+      95
+    ],
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "texts": [],
+  "nets": {
+    "HX_5V": [
+      "U18.1",
+      "U18.16",
+      "Q1.2",
+      "C220.1",
+      "C221.1"
+    ],
+    "@BASE": [
+      "U18.2",
+      "Q1.1"
+    ],
+    "HX_AVDD": [
+      "U18.3",
+      "Q1.3",
+      "R173.1",
+      "C222.1",
+      "C223.1"
+    ],
+    "HX_VFB": [
+      "U18.4",
+      "R173.2",
+      "R174.1"
+    ],
+    "GND": [
+      "U18.5",
+      "U18.9",
+      "U18.10",
+      "U18.14",
+      "U18.15",
+      "R174.2",
+      "C219.2",
+      "C220.2",
+      "C221.2",
+      "C222.2",
+      "C223.2"
+    ],
+    "HX_VBG": [
+      "U18.6",
+      "C219.1"
+    ],
+    "HX_INN": [
+      "U18.7",
+      "C218.1",
+      "R175.2"
+    ],
+    "HX_INP": [
+      "U18.8",
+      "C218.2",
+      "R176.2"
+    ],
+    "HX_SCK": [
+      "U18.11"
+    ],
+    "HX_DOUT": [
+      "U18.12"
+    ],
+    "HX_SN": [
+      "R175.1"
+    ],
+    "HX_SP": [
+      "R176.1"
+    ]
+  },
+  "drc": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1072a2ace3f9fc4c",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "76cfe90f34e332eb",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "623a97c9abd1f751",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N18"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "6f361f437e1c8c75",
+          "sheet": "bf5e08b8b5ed9010",
+          "name": "$18N20"
+        }
+      ]
+    }
+  ],
+  "anchor": "U18",
+  "noConnect": [
+    "U18.13"
+  ]
+}

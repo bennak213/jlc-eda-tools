@@ -1,0 +1,95 @@
+{
+  "project": "仿真",
+  "page": "DS3231",
+  "pageUuid": "f959dc1ce3ecb29c",
+  "schematic": "Schematic1",
+  "components": {
+    "U16": {
+      "code": "C722469",
+      "mpn": "DS3231SN#",
+      "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+      "footprint": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_CLK32",
+        "2": "RTC31_3V3",
+        "3": "RTC31_INT",
+        "4": "RTC31_RST",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "GND",
+        "10": "GND",
+        "11": "GND",
+        "12": "GND",
+        "13": "GND",
+        "14": "RTC31_VBAT",
+        "15": "RTC31_SDA",
+        "16": "RTC31_SCL"
+      }
+    },
+    "R149": {
+      "code": "C23162",
+      "mpn": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_3V3",
+        "2": "RTC31_SDA"
+      }
+    },
+    "R150": {
+      "code": "C23162",
+      "mpn": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_3V3",
+        "2": "RTC31_SCL"
+      }
+    },
+    "R151": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_3V3",
+        "2": "RTC31_CLK32"
+      }
+    },
+    "R152": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_3V3",
+        "2": "RTC31_INT"
+      }
+    },
+    "C190": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RTC31_3V3",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

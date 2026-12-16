@@ -1,0 +1,87 @@
+{
+  "project": "仿真",
+  "page": "NE555",
+  "pageUuid": "56a48a17c72de321",
+  "schematic": "Schematic1",
+  "components": {
+    "U12": {
+      "code": "C5125085",
+      "mpn": "NE555",
+      "manufacturer": "IDCHIP(英锐芯)",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "T555_TIME",
+        "3": "T555_OUT",
+        "4": "T555_5V",
+        "5": "$12N11",
+        "6": "T555_TIME",
+        "7": "$12N6",
+        "8": "T555_5V"
+      }
+    },
+    "R101": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T555_5V",
+        "2": "$12N6"
+      }
+    },
+    "R102": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$12N6",
+        "2": "T555_TIME"
+      }
+    },
+    "C134": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T555_TIME",
+        "2": "GND"
+      }
+    },
+    "C135": {
+      "code": "C1589",
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$12N11",
+        "2": "GND"
+      }
+    },
+    "C136": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T555_5V",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}
