@@ -1,0 +1,5 @@
+{
+  "function": "无线最小系统与 UART 下载",
+  "conditions": "C6 QFN40 外置 Flash，GPIO8 拉高，GPIO9 为 BOOT。RF 采用 CLCCL，后级 10pF 和 8.2nH 仅为调试初值。外供 3.3V，电源应满足发射峰值，建议至少 500mA 并留裕量。按住 BOOT、按下并释放 EN、再释放 BOOT，使用 3.3V TTL 串口。排针 1 为 VTref，2 接下载器 TX，3 接下载器 RX，4 接 GND。未加 USB。EN 10kΩ/1µF。VDD_SPI 输出给外部 W25Q64JVSSIQ，五路 0Ω 串联位，CS 直连。数字电源各 100nF，VDDA 1µF+10nF，射频电源串 2nH。主晶体 40MHz 负载 18pF×2，XTAL_P 串 24nH。RTC 32.768kHz 负载 6pF×2。两者按杂散约 3pF 初选，复核频偏与起振。芯片侧 CLC 初值 1.5pF、2.4nH、1.5pF，ANT 外接匹配好的 50Ω 天线。射频值需按实际 PCB 调谐，外部天线保护和天线端匹配在接口外实现。",
+  "redesign": "换用内置闪存封装、自动下载接口或不同天线时，复核引脚、GPIO8/GPIO9 启动电平与射频匹配。"
+}

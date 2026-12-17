@@ -1,0 +1,538 @@
+{
+  "project": "仿真",
+  "page": "ESP32-C6",
+  "pageUuid": "16b0352bbcaf3d96",
+  "schematic": "Schematic1",
+  "components": {
+    "U25": {
+      "code": "C5364646",
+      "mpn": "ESP32-C6",
+      "manufacturer": "ESPRESSIF(乐鑫)",
+      "footprint": "QFN-40_L5.0-W5.0-P0.40-TL-EP3.3",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_RF",
+        "2": "C6_V_RF",
+        "3": "C6_V_RF",
+        "4": "C6_EN",
+        "5": "C6_3V3",
+        "6": "C6_OSC32I",
+        "7": "C6_OSC32O",
+        "8": "C6_IO2",
+        "9": "C6_IO3",
+        "10": "C6_IO4",
+        "11": "C6_IO5",
+        "12": "C6_IO6",
+        "13": "C6_IO7",
+        "14": "C6_IO8",
+        "15": "C6_IO9/BOOT",
+        "16": "C6_IO10",
+        "17": "C6_IO11",
+        "18": "C6_IO12",
+        "19": "C6_IO13",
+        "20": "C6_FCS",
+        "21": "C6_FQ",
+        "22": "C6_FWP",
+        "23": "C6_V_SPI",
+        "24": "C6_FHD",
+        "25": "C6_FCLK",
+        "26": "C6_FD",
+        "27": "C6_IO15",
+        "28": "C6_3V3",
+        "29": "C6_TXD",
+        "30": "C6_RXD",
+        "31": "C6_IO18",
+        "32": "C6_IO19",
+        "33": "C6_IO20",
+        "34": "C6_IO21",
+        "35": "C6_IO22",
+        "36": "C6_IO23",
+        "37": "C6_3V3",
+        "38": "C6_XO",
+        "39": "C6_XI",
+        "40": "C6_3V3",
+        "41": "GND"
+      }
+    },
+    "C323": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C324": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C325": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C326": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C327": {
+      "code": "C1589",
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "L11": {
+      "code": "C18216",
+      "mpn": "LQG15HS2N0S02D",
+      "manufacturer": "muRata(村田)",
+      "footprint": "L0402",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_V_RF"
+      }
+    },
+    "C328": {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C329": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C330": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C331": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_V_RF",
+        "2": "GND"
+      }
+    },
+    "C332": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "C333": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "C334": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "U29": {
+      "code": "C179171",
+      "mpn": "W25Q64JVSSIQ",
+      "manufacturer": "Winbond(华邦)",
+      "footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_FCS",
+        "2": "$24N51",
+        "3": "$24N53",
+        "4": "GND",
+        "5": "$24N55",
+        "6": "$24N57",
+        "7": "$24N59",
+        "8": "C6_V_SPI"
+      }
+    },
+    "R241": {
+      "code": "C21189",
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_FQ",
+        "2": "$24N51"
+      }
+    },
+    "R242": {
+      "code": "C21189",
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_FWP",
+        "2": "$24N53"
+      }
+    },
+    "R243": {
+      "code": "C21189",
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N55",
+        "2": "C6_FD"
+      }
+    },
+    "R244": {
+      "code": "C21189",
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N57",
+        "2": "C6_FCLK"
+      }
+    },
+    "R245": {
+      "code": "C21189",
+      "mpn": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N59",
+        "2": "C6_FHD"
+      }
+    },
+    "R246": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_EN"
+      }
+    },
+    "SW3": {
+      "code": "C52175904",
+      "mpn": "TS-1088-AR02026",
+      "manufacturer": "XUNPU(讯普)",
+      "footprint": "SW-SMD_L3.9-W3.0_TS-1088-AR02026",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_EN",
+        "2": "GND"
+      }
+    },
+    "C335": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_EN",
+        "2": "GND"
+      }
+    },
+    "R247": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_IO9/BOOT"
+      }
+    },
+    "SW4": {
+      "code": "C52175904",
+      "mpn": "TS-1088-AR02026",
+      "manufacturer": "XUNPU(讯普)",
+      "footprint": "SW-SMD_L3.9-W3.0_TS-1088-AR02026",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_IO9/BOOT",
+        "2": "GND"
+      }
+    },
+    "R248": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_IO8"
+      }
+    },
+    "H5": {
+      "code": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_RXD",
+        "3": "$24N72",
+        "4": "GND"
+      }
+    },
+    "R249": {
+      "code": "C23065",
+      "mpn": "0603WAF4990T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N72",
+        "2": "C6_TXD"
+      }
+    },
+    "C336": {
+      "code": "C512801",
+      "mpn": "V1R5B0201C0G500NAT",
+      "manufacturer": "VIIYONG(微容)",
+      "footprint": "C0201",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_RF",
+        "2": "GND"
+      }
+    },
+    "L12": {
+      "code": "C98042",
+      "mpn": "LQP03TN2N4B02D",
+      "manufacturer": "muRata(村田)",
+      "footprint": "L0201",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_RF",
+        "2": "$24N79"
+      }
+    },
+    "C337": {
+      "code": "C512801",
+      "mpn": "V1R5B0201C0G500NAT",
+      "manufacturer": "VIIYONG(微容)",
+      "footprint": "C0201",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N79",
+        "2": "GND"
+      }
+    },
+    "C338": {
+      "code": "C76921",
+      "mpn": "GRM0335C1H100JA01D",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0201",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N79",
+        "2": "C6_ANT"
+      }
+    },
+    "L13": {
+      "code": "C98047",
+      "mpn": "LQP03TN8N2H02D",
+      "manufacturer": "muRata(村田)",
+      "footprint": "L0201",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_ANT",
+        "2": "GND"
+      }
+    },
+    "X9": {
+      "code": "C271641",
+      "mpn": "SX32Y040000BC1T",
+      "manufacturer": "TKD(泰晶)",
+      "footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N86",
+        "2": "GND",
+        "3": "C6_XO",
+        "4": "GND"
+      }
+    },
+    "C339": {
+      "code": "C1647",
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$24N86",
+        "2": "GND"
+      }
+    },
+    "C340": {
+      "code": "C1647",
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_XO",
+        "2": "GND"
+      }
+    },
+    "L14": {
+      "code": "C167472",
+      "mpn": "LQW15AN24NG00D",
+      "manufacturer": "muRata(村田)",
+      "footprint": "L0402",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_XI",
+        "2": "$24N86"
+      }
+    },
+    "X10": {
+      "code": "C5366540",
+      "mpn": "CM7V-T1A-LOW-ESR-32.768KHZ-6PF-20PPM-TA-QC",
+      "manufacturer": "Micro Crystal(瑞士微晶)",
+      "footprint": "CRYSTAL-SMD_L3.2-W1.5-1",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_OSC32I",
+        "2": "C6_OSC32O"
+      }
+    },
+    "C341": {
+      "code": "C170142",
+      "mpn": "CL10C060DB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_OSC32I",
+        "2": "GND"
+      }
+    },
+    "C342": {
+      "code": "C170142",
+      "mpn": "CL10C060DB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "C6_OSC32O",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

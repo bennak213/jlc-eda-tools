@@ -1,0 +1,163 @@
+{
+  "project": "仿真",
+  "page": "GD32F330F8P6TR",
+  "pageUuid": "7593eb2dda387571",
+  "schematic": "Schematic1",
+  "components": {
+    "U27": {
+      "code": "C179650",
+      "mpn": "GD32F330F8P6TR",
+      "manufacturer": "GigaDevice(兆易创新)",
+      "footprint": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_BOOT0",
+        "2": "F330_XI",
+        "3": "F330_XO",
+        "4": "F330_NRST",
+        "5": "F330_3V3",
+        "6": "F330_PA0",
+        "7": "F330_PA1",
+        "8": "F330_PA2",
+        "9": "F330_PA3",
+        "10": "F330_PA4",
+        "11": "F330_PA5",
+        "12": "F330_PA6",
+        "13": "F330_PA7",
+        "14": "F330_PB1",
+        "15": "GND",
+        "16": "F330_3V3",
+        "17": "F330_PA9",
+        "18": "F330_PA10",
+        "19": "F330_PA13/SWDIO",
+        "20": "F330_PA14/SWCLK"
+      }
+    },
+    "C383": {
+      "code": "C19666",
+      "mpn": "CL10A475KO8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C384": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C385": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C386": {
+      "code": "C1589",
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "X13": {
+      "code": "C5181478",
+      "mpn": "3225 8M 12PF 10PPM",
+      "manufacturer": "SOSET(索斯特)",
+      "footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_XI",
+        "2": "GND",
+        "3": "F330_XO",
+        "4": "GND"
+      }
+    },
+    "C387": {
+      "code": "C1647",
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_XI",
+        "2": "GND"
+      }
+    },
+    "C388": {
+      "code": "C1647",
+      "mpn": "CL10C180JB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_XO",
+        "2": "GND"
+      }
+    },
+    "H7": {
+      "code": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "F330_PA14/SWCLK",
+        "3": "F330_PA13/SWDIO",
+        "4": "GND"
+      }
+    },
+    "R271": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_BOOT0",
+        "2": "GND"
+      }
+    },
+    "C389": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "F330_NRST",
+        "2": "GND"
+      }
+    }
+  },
+  "noConnect": []
+}

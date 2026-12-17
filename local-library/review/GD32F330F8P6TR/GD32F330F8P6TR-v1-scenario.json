@@ -1,0 +1,5 @@
+{
+  "function": "单晶振最小系统与 SWD 调试",
+  "conditions": "外供 3.3V，从主 Flash 启动，NRST 内部上拉并外接 100nF，四针 SWD 的 1 脚为目标电压参考。VDDA 单独就近 1µF 和 10nF，VREF+ 未独立引出。TSSOP20 未引出 LXTAL，只有 8MHz。16 脚 100nF，5 脚模拟供电，BOOT0 下拉。 8MHz 负载为 18pF×2。晶体均按约 3pF 杂散初选，PCB 后确认起振裕量。",
+  "redesign": "需要外部 32.768kHz 时须重新选型并核对封装引脚。更换高速晶体时复核负载。"
+}

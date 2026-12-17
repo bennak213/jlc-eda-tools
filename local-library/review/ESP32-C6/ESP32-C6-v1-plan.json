@@ -1,0 +1,384 @@
+{
+  "project": "仿真",
+  "page": "ESP32-C6",
+  "sources": [
+    "Espressif C6 v1.6，QFN40 管脚与 p34 启动 https://documentation.espressif.com/esp32-c6_datasheet_en.pdf",
+    "C6 硬件指南 PDF p7 图1、p9–15 供电、Flash 和射频 https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/esp-hardware-design-guidelines-en-master-esp32c6.pdf"
+  ],
+  "decisions": [
+    "C6 QFN40 外置 Flash，GPIO8 拉高，GPIO9 为 BOOT。RF 采用 CLCCL，后级 10pF 和 8.2nH 仅为调试初值。外供 3.3V，电源应满足发射峰值，建议至少 500mA 并留裕量。按住 BOOT、按下并释放 EN、再释放 BOOT，使用 3.3V TTL 串口。排针 1 为 VTref，2 接下载器 TX，3 接下载器 RX，4 接 GND。未加 USB。EN 10kΩ/1µF。VDD_SPI 输出给外部 W25Q64JVSSIQ，五路 0Ω 串联位，CS 直连。数字电源各 100nF，VDDA 1µF+10nF，射频电源串 2nH。主晶体 40MHz 负载 18pF×2，XTAL_P 串 24nH。RTC 32.768kHz 负载 6pF×2。两者按杂散约 3pF 初选，复核频偏与起振。芯片侧 CLC 初值 1.5pF、2.4nH、1.5pF，ANT 外接匹配好的 50Ω 天线。射频值需按实际 PCB 调谐，外部天线保护和天线端匹配在接口外实现。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U25": {
+      "code": "C5364646",
+      "basis": "C6 QFN40 外置 Flash，GPIO8 拉高，GPIO9 为 BOOT。RF 采用 CLCCL，后级 10pF 和 8.2nH 仅为调试初值。外供 3.3V，电源应满足发射峰值，建议至少 500mA 并留裕量。按住 BOOT、按下并释放 EN、再释放 BOOT，使用 3.3V TTL 串口。排针 1 为 VTref，2 接下载器 TX，3 接下载器 RX，4 接 GND。未加 USB。EN 10kΩ/1µF。VDD_SPI 输出给外部 W25Q64JVSSIQ，五路 0Ω 串联位，CS 直连。数字电源各 100nF，VDDA 1µF+10nF，射频电源串 2nH。主晶体 40MHz 负载 18pF×2，XTAL_P 串 24nH。RTC 32.768kHz 负载 6pF×2。两者按杂散约 3pF 初选，复核频偏与起振。芯片侧 CLC 初值 1.5pF、2.4nH、1.5pF，ANT 外接匹配好的 50Ω 天线。射频值需按实际 PCB 调谐，外部天线保护和天线端匹配在接口外实现。",
+      "pins": {
+        "1": "C6_RF",
+        "2": "C6_V_RF",
+        "3": "C6_V_RF",
+        "4": "C6_EN",
+        "5": "C6_3V3",
+        "6": "C6_OSC32I",
+        "7": "C6_OSC32O",
+        "8": "C6_IO2",
+        "9": "C6_IO3",
+        "10": "C6_IO4",
+        "11": "C6_IO5",
+        "12": "C6_IO6",
+        "13": "C6_IO7",
+        "14": "C6_IO8",
+        "15": "C6_IO9/BOOT",
+        "16": "C6_IO10",
+        "17": "C6_IO11",
+        "18": "C6_IO12",
+        "19": "C6_IO13",
+        "20": "C6_FCS",
+        "21": "C6_FQ",
+        "22": "C6_FWP",
+        "23": "C6_V_SPI",
+        "24": "C6_FHD",
+        "25": "C6_FCLK",
+        "26": "C6_FD",
+        "27": "C6_IO15",
+        "28": "C6_3V3",
+        "29": "C6_TXD",
+        "30": "C6_RXD",
+        "31": "C6_IO18",
+        "32": "C6_IO19",
+        "33": "C6_IO20",
+        "34": "C6_IO21",
+        "35": "C6_IO22",
+        "36": "C6_IO23",
+        "37": "C6_3V3",
+        "38": "C6_XO",
+        "39": "C6_XI",
+        "40": "C6_3V3",
+        "41": "GND"
+      }
+    },
+    "C323": {
+      "code": "C15850",
+      "basis": "10µF 25V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C324": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C325": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C326": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C327": {
+      "code": "C1589",
+      "basis": "10nF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "L11": {
+      "code": "C18216",
+      "basis": "2nH 900mA",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_V_RF"
+      }
+    },
+    "C328": {
+      "code": "C15850",
+      "basis": "10µF 25V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C329": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C330": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "GND"
+      }
+    },
+    "C331": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_V_RF",
+        "2": "GND"
+      }
+    },
+    "C332": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "C333": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "C334": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "C6_V_SPI",
+        "2": "GND"
+      }
+    },
+    "U29": {
+      "code": "C179171",
+      "basis": "W25Q64JVSSIQ，64Mbit QSPI，由 VDD_SPI 供电",
+      "pins": {
+        "1": "C6_FCS",
+        "2": "@Q",
+        "3": "@WP",
+        "4": "GND",
+        "5": "@D",
+        "6": "@CLK",
+        "7": "@HD",
+        "8": "C6_V_SPI"
+      }
+    },
+    "R241": {
+      "code": "C21189",
+      "basis": "0Ω",
+      "pins": {
+        "1": "C6_FQ",
+        "2": "@Q"
+      }
+    },
+    "R242": {
+      "code": "C21189",
+      "basis": "0Ω",
+      "pins": {
+        "1": "C6_FWP",
+        "2": "@WP"
+      }
+    },
+    "R243": {
+      "code": "C21189",
+      "basis": "0Ω",
+      "pins": {
+        "1": "@D",
+        "2": "C6_FD"
+      }
+    },
+    "R244": {
+      "code": "C21189",
+      "basis": "0Ω",
+      "pins": {
+        "1": "@CLK",
+        "2": "C6_FCLK"
+      }
+    },
+    "R245": {
+      "code": "C21189",
+      "basis": "0Ω",
+      "pins": {
+        "1": "@HD",
+        "2": "C6_FHD"
+      }
+    },
+    "R246": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_EN"
+      }
+    },
+    "SW3": {
+      "code": "C52175904",
+      "basis": "常开瞬时按键，复位",
+      "pins": {
+        "1": "C6_EN",
+        "2": "GND"
+      }
+    },
+    "C335": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "C6_EN",
+        "2": "GND"
+      }
+    },
+    "R247": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_IO9/BOOT"
+      }
+    },
+    "SW4": {
+      "code": "C52175904",
+      "basis": "常开瞬时按键，下载",
+      "pins": {
+        "1": "C6_IO9/BOOT",
+        "2": "GND"
+      }
+    },
+    "R248": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_IO8"
+      }
+    },
+    "H5": {
+      "code": "C2691448",
+      "basis": "1 VTref 3.3V，2 MCU RX，3 MCU TX，4 GND",
+      "pins": {
+        "1": "C6_3V3",
+        "2": "C6_RXD",
+        "3": "@TX",
+        "4": "GND"
+      }
+    },
+    "R249": {
+      "code": "C23065",
+      "basis": "499Ω 1%",
+      "pins": {
+        "1": "@TX",
+        "2": "C6_TXD"
+      }
+    },
+    "C336": {
+      "code": "C512801",
+      "basis": "1.5pF C0G 0201",
+      "pins": {
+        "1": "C6_RF",
+        "2": "GND"
+      }
+    },
+    "L12": {
+      "code": "C98042",
+      "basis": "2.4nH 0201",
+      "pins": {
+        "1": "C6_RF",
+        "2": "@MATCH"
+      }
+    },
+    "C337": {
+      "code": "C512801",
+      "basis": "1.5pF C0G 0201",
+      "pins": {
+        "1": "@MATCH",
+        "2": "GND"
+      }
+    },
+    "C338": {
+      "code": "C76921",
+      "basis": "10pF C0G 0201",
+      "pins": {
+        "1": "@MATCH",
+        "2": "C6_ANT"
+      }
+    },
+    "L13": {
+      "code": "C98047",
+      "basis": "8.2nH 0201",
+      "pins": {
+        "1": "C6_ANT",
+        "2": "GND"
+      }
+    },
+    "X9": {
+      "code": "C271641",
+      "basis": "40MHz CL=12pF",
+      "pins": {
+        "1": "@X",
+        "2": "GND",
+        "3": "C6_XO",
+        "4": "GND"
+      }
+    },
+    "C339": {
+      "code": "C1647",
+      "basis": "18pF C0G",
+      "pins": {
+        "1": "@X",
+        "2": "GND"
+      }
+    },
+    "C340": {
+      "code": "C1647",
+      "basis": "18pF C0G",
+      "pins": {
+        "1": "C6_XO",
+        "2": "GND"
+      }
+    },
+    "L14": {
+      "code": "C167472",
+      "basis": "24nH",
+      "pins": {
+        "1": "C6_XI",
+        "2": "@X"
+      }
+    },
+    "X10": {
+      "code": "C5366540",
+      "basis": "32.768kHz CL=6pF",
+      "pins": {
+        "1": "C6_OSC32I",
+        "2": "C6_OSC32O"
+      }
+    },
+    "C341": {
+      "code": "C170142",
+      "basis": "6pF C0G",
+      "pins": {
+        "1": "C6_OSC32I",
+        "2": "GND"
+      }
+    },
+    "C342": {
+      "code": "C170142",
+      "basis": "6pF C0G",
+      "pins": {
+        "1": "C6_OSC32O",
+        "2": "GND"
+      }
+    }
+  }
+}

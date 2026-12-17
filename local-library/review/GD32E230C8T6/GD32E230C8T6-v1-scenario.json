@@ -1,0 +1,5 @@
+{
+  "function": "双晶振最小系统与 SWD 调试",
+  "conditions": "外供 3.3V，从主 Flash 启动，NRST 内部上拉并外接 100nF，四针 SWD 的 1 脚为目标电压参考。VDDA 单独就近 1µF 和 10nF，VREF+ 未独立引出。1、24、48 脚各 100nF。35、36 脚是 PF6、PF7。BOOT0 下拉，PB2 保持 GPIO。 8MHz 负载为 18pF×2。32.768kHz 负载为 6pF×2。晶体均按约 3pF 杂散初选，PCB 后确认起振裕量。",
+  "redesign": "更换封装、使用其他时钟源或改变启动方式时，复核供电脚、晶振负载与 BOOT0。"
+}

@@ -1,0 +1,199 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "9f947b8799d6694d",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N27"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "2d73fd17edcd5a6d",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N26"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "8d468975228b8638",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "acc005e2b3221a88",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N6"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "830367b2732ecaa5",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N5"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "83d93bc763407c1d",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N7"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "bb6d1e44e23c44d6",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N23"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1f78b2d614bcb9fc",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N22"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "76afe0a7c3cadec2",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N21"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "8b4078a39ccfbc7a",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N20"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "b7c30509cbd14213",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N19"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "91410cc46c122e00",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N14"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "5766390112486c44",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N13"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "bdd60d03d5f6958d",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N15"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "f09f96f968f664f1",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N16"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "9f315501df8f4e34",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N17"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1a17ca7698673086",
+          "sheet": "16b0352bbcaf3d96",
+          "name": "$24N18"
+        }
+      ]
+    }
+  ],
+  "projectCount": 248,
+  "overlaps": {
+    "pageUuid": "16b0352bbcaf3d96",
+    "checkedCount": 40,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

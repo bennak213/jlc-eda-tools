@@ -32,7 +32,7 @@ python -X utf8 -B $tool preferences
 python -X utf8 -B -m unittest discover -s tests -v
 ```
 
-本次快照包含 21 个已验收模块和三条绘图偏好。查看[新增 18 款应用场景和图纸](local-library/SCENARIOS.md)。用 Codex 打开仓库根目录即可读取工作区规则。实际绘图还需在新电脑安装嘉立创 EDA 专业版和 `easyeda-cli` 技能，登录后打开目标工程。原云端工程仍需通过 EDA 账户打开。
+本次快照包含 26 个已验收模块和三条绘图偏好。查看[应用场景和图纸（含本次新增的 5 款 MCU 最小系统）](local-library/SCENARIOS.md)。用 Codex 打开仓库根目录即可读取工作区规则。实际绘图还需在新电脑安装嘉立创 EDA 专业版和 `easyeda-cli` 技能，登录后打开目标工程。原云端工程仍需通过 EDA 账户打开。
 
 ### 按用途选择模块
 

@@ -1,0 +1,133 @@
+{
+  "strict": true,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "b6e061a7c3c20d88",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N6"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "381846822b9d9b1c",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N7"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "4a12c4ef6754ea43",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N8"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "1133e89a3f41aa9f",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N9"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "939f666f2cacdd1f",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N10"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "9a59e49cc0501673",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N11"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "e344876cd0aa1d8e",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N12"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "153f768c5df45add",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N15"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "8cc3933eb2ac3a9c",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N16"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "cf4c8e93959ca11d",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N5"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "384c8970110b6033",
+          "sheet": "7593eb2dda387571",
+          "name": "$26N13"
+        }
+      ]
+    }
+  ],
+  "projectCount": 243,
+  "overlaps": {
+    "pageUuid": "7593eb2dda387571",
+    "checkedCount": 11,
+    "overlaps": [],
+    "uncheckedComponents": []
+  }
+}

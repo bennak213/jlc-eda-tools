@@ -1,0 +1,124 @@
+{
+  "project": "仿真",
+  "page": "GD32F330F8P6TR",
+  "sources": [
+    "GD32F330xx Rev2.6，PDF p32–33 表2-10、p46 图4-1 https://www.gd32mcu.com/data/documents/datasheet/GD32F330xx_Datasheet_Rev2.6.pdf"
+  ],
+  "decisions": [
+    "外供 3.3V，从主 Flash 启动，NRST 内部上拉并外接 100nF，四针 SWD 的 1 脚为目标电压参考。VDDA 单独就近 1µF 和 10nF，VREF+ 未独立引出。TSSOP20 未引出 LXTAL，只有 8MHz。16 脚 100nF，5 脚模拟供电，BOOT0 下拉。 8MHz 负载为 18pF×2。晶体均按约 3pF 杂散初选，PCB 后确认起振裕量。",
+    "用户确认采用独立模块，仅共用 GND。外部负载、控制、供电由网络标签或电源符号引出。本人已验收原理图，未做实物验证。"
+  ],
+  "unresolved": [],
+  "components": {
+    "U27": {
+      "code": "C179650",
+      "basis": "外供 3.3V，从主 Flash 启动，NRST 内部上拉并外接 100nF，四针 SWD 的 1 脚为目标电压参考。VDDA 单独就近 1µF 和 10nF，VREF+ 未独立引出。TSSOP20 未引出 LXTAL，只有 8MHz。16 脚 100nF，5 脚模拟供电，BOOT0 下拉。 8MHz 负载为 18pF×2。晶体均按约 3pF 杂散初选，PCB 后确认起振裕量。",
+      "pins": {
+        "1": "F330_BOOT0",
+        "2": "F330_XI",
+        "3": "F330_XO",
+        "4": "F330_NRST",
+        "5": "F330_3V3",
+        "6": "F330_PA0",
+        "7": "F330_PA1",
+        "8": "F330_PA2",
+        "9": "F330_PA3",
+        "10": "F330_PA4",
+        "11": "F330_PA5",
+        "12": "F330_PA6",
+        "13": "F330_PA7",
+        "14": "F330_PB1",
+        "15": "GND",
+        "16": "F330_3V3",
+        "17": "F330_PA9",
+        "18": "F330_PA10",
+        "19": "F330_PA13/SWDIO",
+        "20": "F330_PA14/SWCLK"
+      }
+    },
+    "C383": {
+      "code": "C19666",
+      "basis": "4.7µF 16V",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C384": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C385": {
+      "code": "C15849",
+      "basis": "1µF 50V",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "C386": {
+      "code": "C1589",
+      "basis": "10nF 50V",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "GND"
+      }
+    },
+    "X13": {
+      "code": "C5181478",
+      "basis": "8MHz CL=12pF",
+      "pins": {
+        "1": "F330_XI",
+        "2": "GND",
+        "3": "F330_XO",
+        "4": "GND"
+      }
+    },
+    "C387": {
+      "code": "C1647",
+      "basis": "18pF C0G",
+      "pins": {
+        "1": "F330_XI",
+        "2": "GND"
+      }
+    },
+    "C388": {
+      "code": "C1647",
+      "basis": "18pF C0G",
+      "pins": {
+        "1": "F330_XO",
+        "2": "GND"
+      }
+    },
+    "H7": {
+      "code": "C2691448",
+      "basis": "1 VTref 3.3V，2 SWCLK，3 SWDIO，4 GND",
+      "pins": {
+        "1": "F330_3V3",
+        "2": "F330_PA14/SWCLK",
+        "3": "F330_PA13/SWDIO",
+        "4": "GND"
+      }
+    },
+    "R271": {
+      "code": "C25804",
+      "basis": "10kΩ 1%",
+      "pins": {
+        "1": "F330_BOOT0",
+        "2": "GND"
+      }
+    },
+    "C389": {
+      "code": "C1591",
+      "basis": "100nF 50V",
+      "pins": {
+        "1": "F330_NRST",
+        "2": "GND"
+      }
+    }
+  }
+}

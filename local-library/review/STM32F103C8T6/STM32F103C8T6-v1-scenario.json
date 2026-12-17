@@ -1,0 +1,5 @@
+{
+  "function": "双晶振最小系统与 SWD 调试",
+  "conditions": "外供 3.3V，从主 Flash 启动，NRST 内部上拉并外接 100nF，四针 SWD 的 1 脚为目标电压参考。VDDA 单独就近 1µF 和 10nF，VREF+ 未独立引出。VBAT 与 3V3 同网，不接备用电池。24、36、48 脚各 100nF，4.7µF 靠近 VDD_3。BOOT0、PB2/BOOT1 各 10kΩ 下拉。 8MHz 负载为 18pF×2。32.768kHz 负载为 6pF×2。晶体均按约 3pF 杂散初选，PCB 后确认起振裕量。",
+  "redesign": "增加备用电池、改用串口下载或更换晶体时，复核 VBAT、启动配置与晶体负载。"
+}
