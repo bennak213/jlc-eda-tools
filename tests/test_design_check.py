@@ -51,6 +51,19 @@ class OfflineCheck(unittest.TestCase):
         self.assertIn("C2", self.check(1))
         self.assertFalse(self.note.exists())
 
+    def test_compact_plan_preserves_pin_order_nc_and_duplicate_parts(self):
+        parts = self.plan["components"]
+        parts["U1"]["pins"] = ["VIN", "GND", None]
+        parts["C1, C2"] = parts.pop("C1")
+        del parts["C2"]
+        self.check(0)
+        self.assertIn("| C1 |", self.note.read_text(encoding="utf-8"))
+        self.assertIn("| C2 |", self.note.read_text(encoding="utf-8"))
+        self.actual["components"]["C2"]["pins"]["1"] = "GND"
+        self.assertIn("C2.1", self.check(1))
+        parts["c2"] = parts["C1, C2"]
+        self.assertIn("重复", self.check(2, preflight=True))
+
     def test_dnp_needs_footprint_and_exclusion(self):
         self.plan["components"]["C2"]["dnp"] = True
         actual = self.actual["components"]["C2"]

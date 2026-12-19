@@ -1,0 +1,50 @@
+{
+  "project": "仿真",
+  "board": "Board1",
+  "schematic": "Schematic1",
+  "page": "MAX3485ESA",
+  "pageUuid": "b3b4ce3424369918",
+  "strict": true,
+  "errors": 0,
+  "warnings": 2,
+  "local": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "f26eb2bfbc37b538",
+          "sheet": "b3b4ce3424369918",
+          "name": "$3N1"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        {
+          "primitiveId": "47554a905e9f6dab",
+          "sheet": "b3b4ce3424369918",
+          "name": "$3N2"
+        }
+      ]
+    }
+  ],
+  "warningNets": [
+    "RS485_RX",
+    "RS485_TX"
+  ],
+  "note": "RX、TX 仅由网络标签引出，未接 MCU。DIR 连接 R3 下拉，尚未接 MCU。",
+  "overlaps": {
+    "pageUuid": "b3b4ce3424369918",
+    "checkedCount": 6,
+    "overlaps": [],
+    "uncheckedComponents": []
+  },
+  "checkedPins": 20,
+  "unchangedExistingParts": 23,
+  "existingWarnings": 15,
+  "projectDRCCount": 17,
+  "otherPagesDRCUnchangedByTypeRuleSheet": true
+}

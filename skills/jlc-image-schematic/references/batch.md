@@ -4,7 +4,7 @@
 
 ## 选用输入
 
-**正式库复用**　用 `library.py pull` 生成的 `plan.json`。位号和坐标已重排，省去重新编写布局。指定 `--project-name` 和 `--page-name`。核实 notes、原版预览、子部件及装配状态；改变功能或参数时重新审核方案。
+**正式库复用**　优先用下方快速复用流程。已有 `library.py pull` 的 `plan.json` 时也可直接传给 `batch.py`，指定 `--project-name` 和 `--page-name`。核实 notes、原版预览、子部件及装配状态。改变功能或参数时重新审核方案。
 
 **新电路**　AI 从手册和用户决定生成独立的[设计计划](../assets/design-plan.json)，用[布局文件](../assets/batch-layout.json)表达摆放、线段和标签。示例是已核对过的 MAX3485ESA 末端方案，示例工程名要换成本次名称。命令可以直接覆盖名称，无需改动原文件。
 
@@ -15,7 +15,60 @@ $inputFiles = @("$skill/assets/design-plan.json", '--layout', "$skill/assets/bat
 python -X utf8 -B $batch check @inputFiles
 ```
 
-`check` 完全离线。预检计划、引脚集合、坐标、正交路径、导线组连通、标签与端口、NC 意外接线。预检无法判断功能选择是否正确。以手册和用户确认为准，尤其复查自动引出线的预期网名。
+`check` 完全离线。预检计划、引脚集合、坐标、正交路径、导线组连通、标签与端口、NC 意外接线。另用 `layoutWarnings` 提醒偏离 5 单位网格的线端、可能的多余线头和指定了位置的标签水平空间不足。文字宽度是估算值，请复核实际预览。预检无法判断功能选择是否正确。
+
+## 快速复用
+
+先查本地已验收模块。可以一次给出多个型号。未命中的型号列在 missing，绘图偏好列在 preferences。加 `--out` 可保存原始验收图，路径见 preview。
+
+```powershell
+$lib = 'skills/jlc-module-library/scripts/library.py'
+$reuse = 'skills/jlc-image-schematic/scripts/reuse.py'
+python -X utf8 -B $lib lookup STM32F103C8T6 ESP32-S3R8 --out tmp/mcu-review
+```
+
+核对用途、供电、负载、可选引脚、原版警告和改型条件。已明确的内容无需重复询问。按确认结果指定 `--variant` 或正向用途关键词 `--function`，配合 `--version` 锁定版本。脚本只接受唯一匹配。下例仅用于已确认的 STM32 双晶振 SWD 版本，基准器件坐标为 (400,480)，只共用 GND，其余外部网名前加 A_。
+
+```powershell
+$selection = @('STM32F103C8T6','--function','SWD','--version','1','--at','400','480','--share','GND','--net-prefix','A_')
+python -X utf8 -B $reuse check @selection --used U23 C263 --out tmp/f103-review
+```
+
+离线检查的 `--used` 可选。复核 `module.json` 中的来源、位号映射和布局提示，`batch-input.json` 含完整计划。原始预览保留旧位号和网名。使用前缀时尤其要检查文字宽度。不共用任何网络时省略 `--share`。共用网名填原模块中的准确名称。绘制时会拒绝未经确认的跨页同名网。
+
+确认方案并核对实际活动图页后，再运行一次写入命令。以下变量取自本次会话和目标图页。所有新任务都使用未占用的目录。
+
+```powershell
+$target = @('--session',$session,'--project',$projectUUID,'--page',$pageUUID,'--project-name',$projectName,'--page-name',$pageName)
+python -X utf8 -B $reuse draw @selection @target --out output/f103-run
+```
+
+脚本先检查空白页、读取全工程已用位号和原有连接，再重排、预检并保存检查点。器件和符号按需去重，最多并发 4 个只读查询。放置、接线、校验、保存按顺序执行。每轮耗时记在 `timings.jsonl`，单位为毫秒。`totalMs` 是本次脚本执行用时，`edaStagesMs` 已计入 `edaInvocationMs`。这些计时不含 AI 查资料、生成方案和等待回复的时间。结果在 `result/`，包含逐脚计划、BOM、装配 BOM、网表、DRC、预览和设计依据。
+
+### 中断后恢复
+
+CLI 超时后，原调用可能继续执行。确认它已结束，先只读查看目标页。保留原目录中的 `checkpoint.json`，勿重跑 `draw`。根据进度只选一种操作。
+
+- 只放了部分器件或导线，尚无端口、电源符号和说明文字时，用 `python -X utf8 -B $reuse resume --out output/f103-run`。核对原工程连接、位号、位置、封装、引脚和已有导线后补缺。可在测试页首次绘制时加 `--pause-after-placement` 验证该流程。
+- 图已完成但本地导出中断时，用 `python -X utf8 -B $reuse export --out output/f103-run` 只读复核并导出。此命令不保存图页。若已经有 `result/`，直接检查现有结果。
+- 原会话失效时，核对原工程和图页后加 `--session 新会话ID`。检测到额外图元或与计划不符时先处理差异。没有检查点的图页、部分端口或文字已放置的图页需要定点处理。检查通过后仍须本人验收才能入库。
+
+## 简写计划
+
+新设计可在设计 JSON 的 `components` 里用逗号列出多个位号。仅合并料号、物理脚接法、装配状态和依据完全一致的器件。物理脚号从 1 连续编号时，`pins` 可以按脚号顺序写成数组，NC 写 `null`。跳号、字母脚号和特殊焊盘以原有的脚号字典表示。以下两只电容各自占用一个位号。
+
+```json
+{
+  "C1,C2": {
+    "code": "C1591",
+    "spec": "100nF 50 V X7R",
+    "basis": "已核对的两处 3V3 去耦，每处一只",
+    "pins": ["GND","3V3"]
+  }
+}
+```
+
+`batch.py` 和 `design_check.py` 会先展开位号和引脚，重复位号会报错。相同的内部网标记也会共用，独立支路须分开命名。仍须记录 sources、decisions、unresolved，对照手册逐个核对。自动布局同时输出展开后的 `plan.json`，可与 `layout.json` 配套用于后续复核和绘制。规格可写在器件的 `spec`，布局里的 `specs` 按位号优先。
 
 ## 自动布局
 

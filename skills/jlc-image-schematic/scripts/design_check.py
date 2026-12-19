@@ -24,6 +24,29 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
 
 
+def load_plan(path):
+    """Expand only explicit duplicate parts and sequential physical pin numbers."""
+    plan = load(path)
+    if "layout" in plan or not isinstance(plan.get("components"), dict):
+        return plan
+    components, seen = {}, set()
+    for group, part in plan["components"].items():
+        if not isinstance(part, dict):
+            raise ValueError(f"{group} 器件定义应为对象")
+        pins = part.get("pins")
+        if isinstance(pins, list):
+            pins = {str(i): net for i, net in enumerate(pins, 1)}
+        if not isinstance(pins, dict):
+            raise ValueError(f"{group} 缺少逐脚连接")
+        for raw in group.split(","):
+            ref = raw.strip()
+            if not ref or ref.upper() in seen:
+                raise ValueError(f"重复或空白位号 {group}")
+            seen.add(ref.upper())
+            components[ref] = dict(part, pins=pins.copy())
+    return dict(plan, components=components)
+
+
 def read_bom(path):
     result = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -155,7 +178,7 @@ def main():
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
     try:
-        plan = load(args.plan)
+        plan = load_plan(args.plan)
         validate(plan)
         if not any((args.netlist, args.bom, args.assembly, args.out)):
             print("计划字段完整，尚未比对导出文件")

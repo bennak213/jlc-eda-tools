@@ -1,0 +1,125 @@
+{
+  "project": "仿真",
+  "board": "Board1",
+  "schematic": "Schematic1",
+  "page": "MAX3485ESA",
+  "pageUuid": "b3b4ce3424369918",
+  "components": {
+    "U3": {
+      "code": "C668204",
+      "mpn": "MAX3485ESA(UMW)",
+      "manufacturer": "UMW(友台半导体)",
+      "footprint": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS485_RX",
+        "2": "RS485_DIR",
+        "3": "RS485_DIR",
+        "4": "RS485_TX",
+        "5": "GND",
+        "6": "RS485_A",
+        "7": "RS485_B",
+        "8": "3V3"
+      },
+      "pinNames": {
+        "1": "RO",
+        "2": "#RE",
+        "3": "DE",
+        "4": "DI",
+        "5": "GND",
+        "6": "A",
+        "7": "B",
+        "8": "VCC"
+      }
+    },
+    "R3": {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "RS485_DIR"
+      },
+      "pinNames": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C21": {
+      "code": "C1591",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "GND",
+        "2": "3V3"
+      },
+      "pinNames": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "H2": {
+      "code": "C2937625",
+      "mpn": "PZ254V-11-03P",
+      "manufacturer": "XFCN(兴飞)",
+      "footprint": "HDR-TH_3P-P2.54-V-M_PZ254V-11-03P",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS485_A",
+        "2": "RS485_B",
+        "3": "GND"
+      },
+      "pinNames": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "R4": {
+      "code": "C17909",
+      "mpn": "1206W4F1200T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R1206",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS485_A",
+        "2": "RS485_B"
+      },
+      "pinNames": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "D1": {
+      "code": "C293966",
+      "mpn": "SM712",
+      "manufacturer": "DOWO(东沃)",
+      "footprint": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "RS485_B",
+        "2": "RS485_A",
+        "3": "GND"
+      },
+      "pinNames": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    }
+  },
+  "sharedNetworks": [
+    "3V3",
+    "GND"
+  ]
+}

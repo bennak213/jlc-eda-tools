@@ -3,6 +3,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -24,6 +25,29 @@ class AutoLayout(unittest.TestCase):
 
     def generate(self):
         return auto_layout.generate(self.plan,self.symbols,self.hints)
+
+    def test_compact_auto_expands_both_parallel_capacitors(self):
+        parts = self.plan["components"]
+        parts["C21,C22"] = parts.pop("C21")
+        self.symbols["C22"] = self.symbols["C21"]
+        for ref,part in parts.items():
+            part["pins"] = list(part["pins"].values())
+            part["spec"] = self.hints["specs"][ref.split(",")[0]]
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            dest = folder/"auto"
+            batch.write_json(folder/"compact.json",self.plan)
+            batch.write_json(folder/"symbols.json",self.symbols)
+            subprocess.run([sys.executable,"-X","utf8","-B",str(SKILL/"scripts/batch.py"),
+                            "auto","compact.json","--symbols","symbols.json","--out","auto"],
+                           cwd=folder,check=True,capture_output=True)
+            plan = batch.design_check.load(dest/"plan.json")
+            layout = batch.design_check.load(dest/"layout.json")
+            job = batch.batch_plan.prepare(plan,layout)
+            self.assertEqual(set(plan["components"]),set(self.symbols))
+            self.assertEqual(plan["components"]["C22"]["pins"],{"1":"GND","2":"3V3"})
+            self.assertEqual(job["specs"]["C22"],self.hints["specs"]["C21"])
+            self.assertNotEqual(layout["parts"]["C21"][2:4],layout["parts"]["C22"][2:4])
 
     def test_zero_coordinates_and_connectivity(self):
         result = self.generate()

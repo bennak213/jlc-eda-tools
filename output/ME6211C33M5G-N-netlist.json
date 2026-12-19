@@ -1,0 +1,41 @@
+{
+  "project": "仿真",
+  "board": "Board1",
+  "schematic": "Schematic1",
+  "page": "ME6211C33M5G-N",
+  "components": {
+    "U2": {
+      "code": "C82942",
+      "mpn": "ME6211C33M5G-N",
+      "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+      "pins": {
+        "1": "5V",
+        "2": "GND",
+        "3": "5V",
+        "4": "",
+        "5": "3V3"
+      }
+    },
+    "C19": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "pins": {
+        "1": "GND",
+        "2": "5V"
+      }
+    },
+    "C20": {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "pins": {
+        "1": "GND",
+        "2": "3V3"
+      }
+    }
+  },
+  "noConnect": [
+    "U2.4"
+  ]
+}

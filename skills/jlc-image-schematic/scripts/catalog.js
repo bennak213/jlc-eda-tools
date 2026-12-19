@@ -1,34 +1,50 @@
-// One library lookup per LCSC code, one geometry request per symbol and subpart.
-async function catalog(instances, expected) {
-    const devices = new Map(), symbols = new Map();
-    for (const inst of instances) {
-        const {c,sub,x,y,rotation,mirror} = inst;
-        const part = expected[c.ref];
-        const code = part.code;
-        if (!devices.has(code)) {
-            const list = await eda.lib_Device.search(code,undefined,undefined,undefined,30,1);
-            const found = list.filter(d=>d.supplierId===code && d.libraryUuid && d.symbol?.uuid &&
-                (!c.name || d.name===c.name) && (!c.footprint || d.footprint?.name===c.footprint));
-            if (found.length!==1) throw Error("库器件未唯一匹配 "+c.ref+" "+code);
-            devices.set(code,found[0]);
+// Only library reads run concurrently. Keep the same search scope and exact
+// match rules, including the ambiguity check, regardless of completion order.
+async function catalog(instances, expected, limit=4) {
+    async function lookup(requests, read) {
+        const queue = requests.entries();
+        const results = new Map();
+        async function worker() {
+            for (const [key,item] of queue) results.set(key,await read(key,item));
         }
-        const d = devices.get(code);
+        await Promise.all(Array.from({length:Math.min(limit,requests.size)},worker));
+        return results;
+    }
+    const codes = new Map(), geometries = new Map();
+    for (const {c,mirror} of instances) {
+        if (mirror) throw Error("镜像布局需单独核对 "+c.ref);
+        const code = expected[c.ref].code;
+        if (!codes.has(code)) codes.set(code,c);
+    }
+    const devices = await lookup(codes,async (code,c)=>{
+        const list = await eda.lib_Device.search(code,undefined,undefined,undefined,30,1);
+        const found = list.filter(d=>d.supplierId===code && d.libraryUuid && d.symbol?.uuid &&
+            (!c.name || d.name===c.name) && (!c.footprint || d.footprint?.name===c.footprint));
+        if (found.length!==1) throw Error("库器件未唯一匹配 "+c.ref+" "+code);
+        return found[0];
+    });
+    const symbolKey = ({device:d,sub})=>JSON.stringify([d.symbol.libraryUuid,d.symbol.uuid,sub]);
+    for (const inst of instances) {
+        const {c} = inst;
+        const d = devices.get(expected[c.ref].code);
         if (!d.footprint?.name || !d.name || (c.name && c.name!==d.name) ||
             (c.footprint && c.footprint!==d.footprint.name)) throw Error("型号或封装冲突 "+c.ref);
-        const key = JSON.stringify([d.symbol.libraryUuid,d.symbol.uuid,sub]);
-        if (!symbols.has(key)) {
-            const g = await eda.lib_Symbol.getGeometry(d.symbol.uuid,d.symbol.libraryUuid,sub);
-            if (!g?.pins?.length) throw Error("未获取引脚 "+c.ref);
-            symbols.set(key,g);
-        }
-        if (mirror) throw Error("镜像布局需单独核对 "+c.ref);
-        inst.geometry = symbols.get(key);
+        inst.device = d;
+        geometries.set(symbolKey(inst),inst);
+    }
+    const symbols = await lookup(geometries,async (_, {device:d,sub,c})=>{
+        const g = await eda.lib_Symbol.getGeometry(d.symbol.uuid,d.symbol.libraryUuid,sub);
+        if (!g?.pins?.length) throw Error("未获取引脚 "+c.ref);
+        return g;
+    });
+    for (const inst of instances) {
+        const {x,y,rotation} = inst;
+        inst.geometry = symbols.get(symbolKey(inst));
         inst.libraryPins = inst.geometry.pins.map(pin=>{
             let u=pin.x, v=pin.y;
             for(let i=0;i<rotation;i+=90) [u,v]=[-v,u];
             return {...pin,x:x+u,y:y+v};
         });
-        inst.device = d;
     }
     return devices.size;
 }

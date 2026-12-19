@@ -9,6 +9,7 @@ description: 在嘉立创 EDA 画原理图模块时优先查本地 SQLite 已确
 
 ```powershell
 $tool = 'skills/jlc-module-library/scripts/library.py'
+python -X utf8 -B $tool lookup STM32F103C8T6 ESP32-S3R8 --out tmp/review-01
 python -X utf8 -B $tool list
 python -X utf8 -B $tool scenes LM358DR2G
 python -X utf8 -B $tool scenes --function 电流
@@ -17,9 +18,9 @@ python -X utf8 -B $tool list TP4056
 python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 690 445 --used U1 R1 C1
 ```
 
-- 每次先查库。用 `scenes <型号>` 读取已验收场景，支持归档型号和完整厂商型号。用 `scenes --function <关键词>` 筛选用途。旧记录没有场景字段时读 notes 和设计依据。
+- 每次先查库。已知型号时优先运行一次 `lookup <型号> [更多型号]`，同时读取已验收场景、notes、警告统计、未命中型号和当前偏好。按归档型号或完整厂商型号精确查找。需要看原版时加 `--out 新目录`，预览路径见各项 preview。仅知道用途时用 `scenes --function <关键词>`。旧记录没有场景字段时读 notes 和设计依据。
 - 型号仅用于找候选。即使只查到一个版本，也要先明确本次用途。核对 function（功能）、conditions（供电、范围、接口、负载与选配）、redesign（改型条件）。需求缺失时集中询问。用途不同或触发改型条件时重新查手册、设计和验收，保留原记录。例如 LM358DR2G 双路同相放大版不适用于有源滤波。只有场景和参数都匹配，才按归档型号、变体及版本提取。
-- 每次查库后运行 `preferences`，未命中模块也要读取。按[绘制前的功能选择](../jlc-image-schematic/SKILL.md#绘制前的功能选择)询问本人。只有用户要求保存偏好时才用 `preferences --set 名称 内容` 更新本机数据库。偏好独立于已验收模块。
+- 查库后读取偏好，未命中也要读取。`lookup` 已返回 preferences，使用 `scenes` 或 `list` 时另运行 `preferences`。按[绘制前的功能选择](../jlc-image-schematic/SKILL.md#绘制前的功能选择)集中询问尚未明确的选项。只有用户要求保存偏好时才用 `preferences --set 名称 内容` 更新本机数据库。偏好独立于已验收模块。
 - `pull` 仅从本地库读数据。输出目录必须未占用。先读取 plan.json 的 notes、drawingPreferences（如有）和 approved-preview.png，告知用户参数及已知警告。预览图对应原版，位号以本次计划为准。对照本次选择检查原版中已接或已禁用的功能引脚及外围，存在差异时派生候选并复核，不能直接照搬或改写已验收版本。
 - 操作 EDA 前按 easyeda-cli 技能确认当前版本、工程和图页。在目标原理图全工程已占用位号基础上生成 `--used` 列表，`--at` 采用目标空白区域内的基准器件锚点。检查文字、导线、器件外框及重复网名，包括 5V、BAT+、GND。相同网名会跨模块连通。按用户意图匹配接口，不能默认共用电池。确认绘制范围后执行，不额外插入示例。
 - 命中且参数一致时复用库中原有数据，免去重复读手册和选型。若参数变化，派生候选版本并重新校验。未命中或改型时按[参考电路核对方法](../jlc-image-schematic/references/design-evidence.md)查对应手册。缺少完整应用图时展示关键表格或分图和推导依据。给出位号和选料，阻容优先 0603，先满足额定余量，再兼顾价格、库存和尺寸。用户确认后才绘制。
@@ -27,7 +28,7 @@ python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 6
 
 ## 从计划重绘
 
-复用到空白独立图页时，优先将 `pull` 的 `plan.json` 交给[批量绘制脚本](../jlc-image-schematic/references/batch.md)，指定本次工程名和图页名。无需手写各器件的坐标和 API 调用。脚本按下列规则执行和检查，仍须人工确认图面、已选功能和跨页共用网络。已画好的图页使用只读复核，禁止直接重跑放置。
+场景、参数及可选功能一致，且目标为空白独立图页时，优先使用[快速复用](../jlc-image-schematic/references/batch.md#快速复用)。按确认版本运行 `reuse.py check` 和 `draw`，脚本自动读取工程位号、重排、校验、绘制并导出。已有 `pull` 计划时可直接交给 `batch.py`。保留图面、已选功能和跨页共用网络复核。中断后确认原调用结束，核对检查点再续画。已完成图页只读复核，禁止直接重跑放置。
 
 1. 计划使用 EDA API 坐标，`--at` 已平移全部坐标。按 bom 的立创编号和型号核实库符号和封装，以 components 的 ref、name、x、y、rotation、mirror 创建新实例。不要重用旧工程 ID。在接线前比对实际引脚号、引脚坐标及极性，遇到不匹配就停下核对。
 2. 用 Source 的 updateAttribute 按 attributes 恢复位号和型号显示。按 texts 放置说明，按 terminals 的 kind、type、net 放置网络端口和电源符号。源数据写入后等待落盘和画布一致。

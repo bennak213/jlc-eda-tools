@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import ceil, floor
 import re
 
-from batch_plan import point, prepare, require
+from batch_plan import layout_warnings, point, prepare, require
 from layout_preview import render
 from ortho import Router, STEP
 
@@ -265,10 +265,11 @@ def generate(plan, symbols, hints):
                 p.emit(layout)
             router = Router(placed,rails,area)
             router.route(layout,split)
-            prepare(plan,layout)
+            job = prepare(plan,layout)
+            warnings = layout_warnings(job["layout"])
             return layout,render(placed,layout),dict(parts=len(placed),groups=len(layout["routes"]),
                   segments=sum(len(r["paths"]) for r in layout["routes"]),terminals=len(layout["terminals"]),
-                  spacing=spacing,checked=True)
+                  spacing=spacing,checked=True,layoutWarningCount=len(warnings),layoutWarnings=warnings[:3])
         except ValueError as exc:
             failures.append(str(exc))
     raise ValueError("自动布局未通过，未执行绘制。" + " / ".join(dict.fromkeys(failures)))

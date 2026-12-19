@@ -46,11 +46,30 @@ class BatchTests(unittest.TestCase):
     def test_closed_session_never_invoked(self):
         bridge = dict(connected=True, versionMatch=True, bridgeVersion="test")
         sessions = [dict(sessionId="old",status="closed"), dict(sessionId="another",status="alive")]
+        def read(_, *args):
+            return {("doctor",):bridge, ("session","list"):sessions}[args]
+
         with patch.object(batch.eda_tools,"detect",return_value=("jlceda","test")), \
-                patch.object(batch.eda_tools,"query",side_effect=[bridge,sessions]) as query:
+                patch.object(batch.eda_tools,"query",side_effect=read) as query:
             with self.assertRaisesRegex(ValueError, "会话"):
                 batch.invoke(self.compile(), SimpleNamespace(cli=sys.executable,session="old"))
             self.assertEqual(query.call_count, 2)
+
+    def test_layout_warnings(self):
+        layout = self.compile()["layout"]
+        self.assertEqual(batch_plan.layout_warnings(layout), [])
+        layout["wireNets"][0] = "A"*30
+        layout["wires"].append([[105, 155, 112, 155]])
+        layout["terminals"].append(dict(x=105, y=155))
+        layout["wireNets"].append("")
+        layout["labelAt"].append(None)
+        problems = batch_plan.layout_warnings(layout)
+        for message in ("标签", "网格", "线头"):
+            self.assertTrue(any(message in p for p in problems), problems)
+
+    @unittest.skipUnless(shutil.which("node"), "需要 Node.js 模拟器件库")
+    def test_parallel_catalog(self):
+        subprocess.run(["node",str(ROOT / "tests/catalog_mock.js")],check=True,timeout=10)
 
     def test_reject_invalid_before_eda(self):
         self.drawing["routes"][0]["paths"][0][1] = [446, 466]
@@ -90,7 +109,8 @@ class BatchTests(unittest.TestCase):
         self.plan["components"]["R4"]["dnp"] = True
         job = self.compile()
         proc = subprocess.run(["node",str(ROOT / "tests/batch_mock.js")],
-                              input=json.dumps(dict(job=job,source=batch.program(job))),
+                              input=json.dumps(dict(job=job,source=batch.program(job),
+                                                   checkpoint=batch.program(dict(job,baseline="[]")))),
                               capture_output=True,encoding="utf-8",timeout=15)
         self.assertEqual(proc.returncode,0,proc.stderr)
         with tempfile.TemporaryDirectory() as temp:

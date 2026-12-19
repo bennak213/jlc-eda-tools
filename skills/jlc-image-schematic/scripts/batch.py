@@ -1,5 +1,6 @@
 """Compile, preflight, draw or read back a single independent schematic page."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 import shutil
@@ -32,18 +33,29 @@ def symbol_program(job):
             "\nconst job=JSON.parse(" + json.dumps(data) + ");\nreturn await symbolData(job.plan,job.hints);")
 
 
-def invoke(job, args):
+def checked_client(args):
     exe = shutil.which(args.cli)
     if not exe:
         raise ValueError("未找到 EDA 客户端")
-    edition, build = eda_tools.detect(exe)
-    bridge = eda_tools.query(exe, "doctor")
+    # These independent CLI processes only read client state. Always wait for
+    # all three, even when an earlier query fails, before invoking any script.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        banner = pool.submit(eda_tools.detect, exe)
+        doctor = pool.submit(eda_tools.query, exe, "doctor")
+        listing = pool.submit(eda_tools.query, exe, "session", "list")
+        edition, build = banner.result()
+        bridge = doctor.result()
+        sessions = listing.result()
     if (edition != "jlceda" or not bridge.get("connected") or not bridge.get("versionMatch")
             or bridge.get("bridgeVersion") != build):
         raise ValueError("请检查嘉立创 EDA 客户端与运行端版本")
-    sessions = eda_tools.query(exe, "session", "list")
     if not any(s["sessionId"] == args.session and s.get("status") == "alive" for s in sessions):
         raise ValueError("目标会话已关闭或不可用，请重新核对活动工程与图页，不自动更换会话")
+    return exe
+
+
+def invoke(job, args):
+    exe = checked_client(args)
     options = dict(project=args.project, page=args.page, mode=args.mode, shared=args.share)
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "batch.js"
@@ -52,7 +64,7 @@ def invoke(job, args):
             return eda_tools.query(exe, "invoke", "--session", args.session, "--code-file", path.as_posix(),
                                    "--args", json.dumps(options), "--timeout", "240000", timeout=260)
         except Exception:
-            if args.mode == "draw":
+            if args.mode in ("draw", "place", "resume"):
                 print("操作可能部分生效或仍在运行。先核实执行状态并回读图页，禁止自动重试。", file=sys.stderr)
             raise
 
@@ -103,7 +115,7 @@ def main():
     parser.add_argument("--share", nargs="+", default=[], help="已确认共用的跨页网络")
     parser.add_argument("--out", type=Path, help="新的输出目录，以目录名作为文件前缀")
     args = parser.parse_args()
-    source = design_check.load(args.plan)
+    source = design_check.load_plan(args.plan)
     drawing = design_check.load(args.layout) if args.layout else None
     if args.mode == "auto":
         import auto_layout
@@ -113,10 +125,13 @@ def main():
         hints = drawing or {}
         if "parts" in hints:
             parser.error("auto 使用布局偏好，无需已有 parts。手工布局请使用 check")
+        specs = {r:p["spec"] for r,p in source["components"].items() if "spec" in p}
+        hints["specs"] = {**specs, **hints.get("specs", {})}
         symbols = (design_check.load(args.symbols) if args.symbols else
                    invoke(dict(plan=source, hints=hints), args))
         full, preview, summary = auto_layout.generate(source, symbols, hints)
         args.out.mkdir(parents=True, exist_ok=False)
+        write_json(args.out / "plan.json", source)
         write_json(args.out / "symbols.json", symbols)
         write_json(args.out / "layout.json", full)
         (args.out / "preview.svg").write_text(preview, encoding="utf-8")
@@ -145,9 +160,11 @@ def main():
         return
     job = batch_plan.prepare(source, drawing, args.project_name, args.page_name)
     plan, layout = job["plan"], job["layout"]
+    warnings = batch_plan.layout_warnings(layout)
     summary = dict(mode=args.mode, project=plan["project"], page=plan["page"],
                    parts=len(plan["components"]), pins=sum(len(p["pins"]) for p in plan["components"].values()),
                    groups=len(layout["wires"]), labels=sum(bool(n) for n in layout["wireNets"]),
+                   layoutWarningCount=len(warnings), layoutWarnings=warnings if args.mode=="check" else warnings[:3],
                    terminals=len(layout["terminals"]))
     if args.mode != "check":
         if args.mode != "probe":
@@ -171,7 +188,7 @@ def main():
                 if result["saved"]:
                     print("图页已保存，本地导出失败。使用 export 和新目录复核。", file=sys.stderr)
                 raise
-            summary.update(saved=result["saved"], out=str(args.out),
+            summary.update(saved=result["saved"], out=str(args.out), edaStagesMs=result["timings"],
                            warnings=[d["rule"] for d in result["drc"]["local"]])
     print(json.dumps(summary, ensure_ascii=False))
 

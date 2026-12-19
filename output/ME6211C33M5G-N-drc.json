@@ -1,0 +1,24 @@
+{
+  "strict": true,
+  "findings": [],
+  "overlap": {
+    "pageUuid": "5022c0abffe10d0e",
+    "checkedCount": 3,
+    "overlaps": [],
+    "uncheckedComponents": []
+  },
+  "connectivityMismatches": [],
+  "otherPageWarnings": 15,
+  "project3V3": [
+    "U1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "U2",
+    "C20"
+  ]
+}

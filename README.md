@@ -11,6 +11,7 @@
 - [绘图辅助工具](skills/jlc-image-schematic/scripts/README.md) 支持按位号生成局部预览、分版本缓存本机 API 文档和统计 Codex 单次任务用量。
 - [设计依据与离线复核](skills/jlc-image-schematic/references/design-evidence.md) 提供 [MAX3485ESA 计划示例](skills/jlc-image-schematic/assets/design-plan.json)，可在绘制前记录逐脚预期，导出后比对网表、选料表和装配 BOM。
 - [批量绘制](skills/jlc-image-schematic/references/batch.md) 可读取新设计和库计划，自动放置、连线、设置标签、复核并导出。仅向已确认的空白独立图页写入。
+- [快速复用与断点续画](skills/jlc-image-schematic/references/batch.md#快速复用) 支持一次查多个型号、自动避开已用位号、分阶段计时。新设计支持[合并填写同料号同接法的器件](skills/jlc-image-schematic/references/batch.md#简写计划)。
 - [自动布局](skills/jlc-image-schematic/references/batch.md#自动布局) 从逐脚连接和库符号计算位置、旋转、网络标签和正交路径，可离线生成 MAX3485ESA 的 SVG 预览。
 - [`TP4056 与 TPS54560 场景`](examples/acceptance-cases.md)：可直接用于验收 Skill 的输入示例。
 - [`tests/test_library.py`](tests/test_library.py)：验证入库摘要、导线组连通约束和重用时位号平移。
@@ -27,8 +28,7 @@
 git clone https://github.com/bennak213/jlc-eda-tools.git
 Set-Location jlc-eda-tools
 $tool = 'skills/jlc-module-library/scripts/library.py'
-python -X utf8 -B $tool list
-python -X utf8 -B $tool preferences
+python -X utf8 -B $tool lookup STM32F103C8T6 ESP32-S3R8
 python -X utf8 -B -m unittest discover -s tests -v
 ```
 
@@ -48,6 +48,12 @@ python -X utf8 -B $tool scenes --function 电流
 - 换机前先在原电脑提交并推送需要同步的改动，在另一台电脑执行 `git pull --ff-only`。SQLite 文件无法由 Git 自动合并，请避免在两台电脑同时修改数据库。仓库公开，提交前请核对新增文件和绘图偏好。
 
 ### 绘制和复用
+
+需要复用已验收模块时，可以直接说明型号、功能及本次差异。AI 先核对场景和可选功能，匹配时按验收版提取布局。下面的命令在本地检查一版 STM32 最小系统，不连接编辑器。
+
+```powershell
+python -X utf8 -B skills/jlc-image-schematic/scripts/reuse.py check STM32F103C8T6 --function SWD --version 1 --at 400 480 --out tmp/first-f103
+```
 
 将本仓库的 `skills/jlc-image-schematic` 与 `skills/jlc-module-library` 两个目录放进 Codex 的技能目录，或直接在本仓库工作区使用。安装 CLI Skill 后，在对话中调用 `$jlc-image-schematic`，提供图片、完整芯片型号、目标工程和图页；也可以只描述功能，由 Skill 查找参考设计。用户给定物料优先，其余物料由 Skill 按额定余量、封装、价格和库存选择。
 

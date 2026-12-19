@@ -4,6 +4,13 @@ const {plan, layout} = input;
 const expected = plan.components;
 const refs = Object.keys(expected);
 const ensure = (ok, msg) => { if (!ok) throw Error(msg); };
+const timings = {};
+let started = Date.now();
+function elapsed(stage) {
+    const now = Date.now();
+    timings[stage] = now - started;
+    started = now;
+}
 function value(r) {
     ensure(r?.ok, JSON.stringify(r?.error || "EDA 调用失败"));
     return r.value;
@@ -18,7 +25,7 @@ async function sync() {
     await guard();
 }
 await guard();
-ensure(["catalog","draw","probe","export"].includes(mode), "未知操作");
+ensure(["catalog","draw","probe","export","inventory","resume","place"].includes(mode), "未知操作");
 const owner = await eda.dmt_Project.getCurrentProjectInfo();
 ensure(owner.uuid === project && owner.friendlyName === plan.project, "计划工程名或 UUID 不匹配");
 const sheet = (await eda.dmt_Schematic.getAllSchematicsInfo()).find(s =>
@@ -54,7 +61,11 @@ const instances = layout.components.flatMap(c => (c.subParts || [{}]).map(s => (
     rotation:s.rotation ?? c.rotation ?? 0, mirror:s.mirror ?? c.mirror ?? false,
     pins:c.pins.filter(p=>!s.subPartName || p.subPartName === s.subPartName)
 })));
-const before = await readBoard();
+const boardAtStart = await readBoard();
+const recovering = mode==="resume";
+const writing = ["draw","place","resume"].includes(mode);
+const before = recovering || (mode==="export" && input.baseline!==undefined)
+    ? boardAtStart.filter(c=>!refs.includes(c.props.Designator)) : boardAtStart;
 const isAuto = n => /^\$\d+N\d+$/.test(n);
 const pinKey = c => Object.values(c.pinInfoMap).map(p=>[c.props.Designator+"."+p.number,p.net || ""]);
 function boardSignature(board) {
@@ -74,6 +85,50 @@ async function blank() {
     const region = {minX:-100000,minY:-100000,maxX:100000,maxY:100000};
     const elements = value(await eda.sch_Document.getElementsInRegion({...id,region}));
     ensure(!elements.some(e=>e.type!=="Sheet" && e.type!=="DrawingSheet"), "图页含其他图元，请先检查");
+}
+if (mode==="inventory") {
+    await blank();
+    const used = [...new Set([...before.map(c=>c.props.Designator),
+        ...(await component.getAll("part",true)).map(c=>c.designator)])].filter(Boolean);
+    return {used,baseline:boardSignature(before)};
+}
+if (input.baseline !== undefined || recovering) {
+    ensure(input.baseline===boardSignature(before), "工程基线已变化，请复核本次任务");
+}
+// The editor can reorder segments and reverse their endpoints on readback.
+function wireKey(coords, net) {
+    ensure(coords.length % 4 === 0, "导线坐标无效");
+    const segments = [];
+    for (let i=0;i<coords.length;i+=4) {
+        segments.push([coords.slice(i,i+2).join(","),coords.slice(i+2,i+4).join(",")].sort().join("/"));
+    }
+    return JSON.stringify([net || "",segments.sort()]);
+}
+const existingParts = new Map(), existingWires = new Map();
+async function readPartial() {
+    const parts = await component.getAll("part"), wires = await wire.getAll();
+    const ids = new Set([...parts,...wires].map(o=>o.primitiveId));
+    const region = {minX:-100000,minY:-100000,maxX:100000,maxY:100000};
+    const elements = value(await eda.sch_Document.getElementsInRegion({...id,region}));
+    ensure(elements.every(e=>["Sheet","DrawingSheet"].includes(e.type) || ids.has(e.primitiveId) ||
+        (e.type==="NetLabel" && wires.some(w=>w.primitiveId===e.parentId && w.net===e.net))),
+        "续画页含额外图元或已进入端口阶段，请先只读复核");
+    ensure((await component.getAll()).every(o=>["part","sheet"].includes(o.componentType)) &&
+        !(await eda.sch_PrimitiveText.getAll()).length, "端口或文字已经放置，请使用 export 复核");
+    for (const p of parts) {
+        const inst = instances.find(i=>i.c.ref===p.designator && (!i.sub || i.sub===p.subPartName));
+        ensure(inst && !existingParts.has(inst) && p.x===inst.x && p.y===inst.y &&
+            p.rotation===inst.rotation && !!p.mirror===inst.mirror && p.supplierId===inst.c.lcsc &&
+            p.footprint?.name===inst.c.footprint,"续画时器件与计划不符 "+p.designator);
+        checkPins(inst,await geometry(p.primitiveId));
+        existingParts.set(inst,p.primitiveId);
+    }
+    const planned = new Set(layout.wires.map((g,i)=>wireKey(g.flat(),layout.wireNets[i])));
+    for (const w of wires) {
+        const key = wireKey(w.line,w.net);
+        ensure(planned.has(key) && !existingWires.has(key),"已有导线与计划不一致");
+        existingWires.set(key,w.primitiveId);
+    }
 }
 function checkPins(inst, pins) {
     // SourcePin may return every unit at the same origin. Inspect this unit only.
@@ -100,7 +155,7 @@ async function inspect() {
         for (const p of pins) if (p.noConnected) nc.push(c.ref+"."+p.pinNumber);
     }
     const board = await readBoard();
-    if (mode==="draw") {
+    if (writing) {
         const old = board.filter(c=>!refs.includes(c.props.Designator));
         ensure(boardSignature(old)===boardSignature(before),"原工程的其他连接发生变化");
     }
@@ -141,27 +196,37 @@ async function inspect() {
 }
 
 if (mode!=="export") {
-    await blank();
+    if (recovering) await readPartial();
+    else await blank();
+    const recoveredIds = new Set(existingParts.values());
     const used = new Set([...before.map(c=>c.props.Designator),
-        ...(await component.getAll("part",true)).map(c=>c.designator)].map(r=>r.toUpperCase()));
+        ...(await component.getAll("part",true)).filter(c=>!recoveredIds.has(c.primitiveId)).map(c=>c.designator)].map(r=>r.toUpperCase()));
     const occupied = refs.filter(r=>used.has(r.toUpperCase()));
     ensure(!occupied.length,"位号已占用 "+occupied.join(","));
     const existing = new Set(before.flatMap(pinKey).map(p=>p[1]).filter(Boolean));
     const conflicts = Object.values(expected).flatMap(c=>Object.values(c.pins))
         .filter(n=>existing.has(n) && !shared.includes(n));
     ensure(!conflicts.length,"跨页网名未确认 "+[...new Set(conflicts)].join(","));
-    const devices = await catalog(instances,expected);
-    for (const inst of instances) checkPins(inst,inst.libraryPins);
-    await blank();
-    ensure(boardSignature(await readBoard())===boardSignature(before),"选料期间工程发生变化");
-    if (mode==="probe") return {ready:true,devices,instances:instances.length};
+    const missing = instances.filter(inst=>!existingParts.has(inst));
+    elapsed("targetMs");
+    const devices = await catalog(missing,expected);
+    for (const inst of missing) checkPins(inst,inst.libraryPins);
+    elapsed("catalogMs");
+    if (!recovering) await blank();
+    else await guard();
+    ensure(boardSignature(await readBoard())===boardSignature(boardAtStart),"选料期间工程发生变化");
+    elapsed("recheckMs");
+    if (mode==="probe") return {ready:true,devices,instances:instances.length,timings};
     for (const inst of instances) {
         await guard();
         const {c,x,y,rotation,mirror,sub} = inst;
-        const {libraryUuid,name} = inst.device;
-        const opts = {...id,libraryUuid,name,x,y,rotation,mirror,designator:c.ref};
-        if (sub) opts.subPartName = sub;
-        const {primitiveId} = value(await source.add(opts));
+        let primitiveId = existingParts.get(inst);
+        if (primitiveId===undefined) {
+            const {libraryUuid,name} = inst.device;
+            const opts = {...id,libraryUuid,name,x,y,rotation,mirror,designator:c.ref};
+            if (sub) opts.subPartName = sub;
+            primitiveId = value(await source.add(opts)).primitiveId;
+        }
         inst.primitiveId = primitiveId;
         const pins = await geometry(primitiveId);
         checkPins(inst,pins);
@@ -192,15 +257,24 @@ if (mode!=="export") {
             ensure(await component.modify(primitiveId,{addIntoBom:false,addIntoPcb:true}), "DNP 设置失败");
         }
     }
+    elapsed("placementMs");
+    if (mode==="place") {
+        await sync();
+        return {paused:true,timings,parts:placed.length};
+    }
     for (const [i,group] of layout.wires.entries()) {
         const [x,y,u,v] = group[0];
         if (x===u && y===v) continue;
         await guard();
-        const w = await wire.create(group,layout.wireNets[i] || undefined);
-        ensure(w,"导线失败 "+i);
+        let wireId = existingWires.get(wireKey(group.flat(),layout.wireNets[i]));
+        if (wireId===undefined) {
+            const w = await wire.create(group,layout.wireNets[i] || undefined);
+            ensure(w,"导线失败 "+i);
+            wireId = w.getState_PrimitiveId();
+        }
         if (layout.labelAt[i]) {
             const [x,y] = layout.labelAt[i];
-            const attrs = await attributes.getAll(w.getState_PrimitiveId());
+            const attrs = await attributes.getAll(wireId);
             const a = attrs.find(a=>a.key==="Name" && a.value===layout.wireNets[i]);
             await guard();
             ensure(a && await attributes.modify(a.primitiveId,{x,y,valueVisible:true,rotation:0}),"标签失败 "+i);
@@ -216,11 +290,13 @@ if (mode!=="export") {
         ensure(await eda.sch_PrimitiveText.create(t.x,t.y,t.text,t.rotation || 0),"文本失败");
     }
     await sync();
+    elapsed("wiringMs");
     await inspect();
     ensure(await eda.sch_Document.save(),"保存失败");
     await sync();
 }
 const result = await inspect();
+elapsed("checkAndSaveMs");
 const file = await eda.sch_ManufactureData.getExportDocumentFile("schematic","PNG",
     {theme:"Black on White",lineWidth:"Always 1px"},"Current Schematic Page");
 ensure(file,"整页导出失败");
@@ -229,4 +305,5 @@ let binary = "";
 for (let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
 await guard();
 const detail = await renderDetail({args:{project,page,refs,width:1300,padding:22}});
-return {...result,png:btoa(binary),detail:detail.png,saved:mode==="draw"};
+elapsed("renderMs");
+return {...result,png:btoa(binary),detail:detail.png,saved:writing,timings};

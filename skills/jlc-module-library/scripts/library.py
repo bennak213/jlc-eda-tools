@@ -1,6 +1,7 @@
 """Local, versioned schematic modules. No network or EDA writes."""
 import argparse
 import base64
+from collections import Counter
 import csv
 import hashlib
 import io
@@ -130,20 +131,48 @@ def drawing_preferences(db):
     return dict(db.execute("SELECT name, preference FROM drawing_preferences ORDER BY name"))
 
 
-def scenarios(db, model=None, keyword=None):
-    """Search positive use cases only. Results always require an explicit variant."""
+def matching_modules(db, models, keyword=None):
+    """Scan once for all model names, including exact manufacturer aliases."""
+    requested = {model.casefold() for model in models}
     for row in db.execute("SELECT * FROM modules ORDER BY model,variant,version DESC"):
         require(digest(row["payload"]) == row["sha256"], "数据库内容校验失败")
         m = json.loads(row["payload"])
         anchor = next(p for p in m["layout"]["components"] if p["ref"] == m["layout"]["anchor"])
         mpn = anchor.get("mpn", anchor["name"])
-        if model and model.casefold() not in {m["model"].casefold(), mpn.casefold()}:
+        if requested and requested.isdisjoint((m["model"].casefold(), mpn.casefold())):
             continue
         scene = m.get("scenario")
         if keyword and (not scene or keyword.casefold() not in scene["function"].casefold()):
             continue
-        yield dict(model=m["model"], mpn=mpn, variant=m["variant"], version=row["version"],
-                   scenario=scene, notes=m["notes"] if not scene else "")
+        summary = dict(model=m["model"], mpn=mpn, variant=m["variant"], version=row["version"],
+                       scenario=scene, notes=m["notes"] if not scene else "")
+        yield summary, m, row["sha256"]
+
+
+def scenarios(db, model=None, keyword=None):
+    """Search positive use cases only. Results always require an explicit variant."""
+    for summary, _, _ in matching_modules(db, [model] if model else [], keyword):
+        yield summary
+
+
+def lookup(db, models, folder=None):
+    """Read all review context, even when no requested model has been approved."""
+    matches, found = [], set()
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=False)
+    for row, module, sha in matching_modules(db, models):
+        found.update((row["model"].casefold(), row["mpn"].casefold()))
+        layout = module["layout"]
+        row.update(notes=module["notes"], parts=len(layout["components"]), sha256=sha,
+                   warnings=Counter(d["rule"] for d in layout["drc"] if d["type"] == "warn"))
+        if folder is not None:
+            preview = folder / (sha + ".png")
+            with preview.open("xb") as stream:
+                stream.write(base64.b64decode(module["preview"], validate=True))
+            row["preview"] = str(preview)
+        matches.append(row)
+    return dict(matches=matches, missing=[m for m in models if m.casefold() not in found],
+                preferences=drawing_preferences(db))
 
 
 def accept(db, m, confirmed):
@@ -219,6 +248,18 @@ def plan(m, x, y, used):
     return mapping
 
 
+def extract(db, model, variant, version, at, used):
+    module, version = fetch(db, model, variant, version)
+    sha = digest(encode(module))
+    refs = plan(module, *at, used)
+    preview = base64.b64decode(module.pop("preview"))
+    module.update(version=version, refMap=refs, sha256=sha)
+    preferences = drawing_preferences(db)
+    if preferences:
+        module["drawingPreferences"] = preferences
+    return module, preview
+
+
 def candidate_path(db_path, model, candidate):
     """Group review files by model, preserving explicit exports outside review."""
     path = Path(candidate)
@@ -261,6 +302,9 @@ def main():
     scenes = sub.add_parser("scenes", help="查阅已验收用途、条件及改型边界")
     scenes.add_argument("model", nargs="?", help="归档型号或完整厂商型号")
     scenes.add_argument("--function", help="用途关键词，只筛选有明确记录的场景")
+    search = sub.add_parser("lookup", help="一次查询多个型号、已知警告和绘图偏好")
+    search.add_argument("models", nargs="+", help="归档型号或完整厂商型号")
+    search.add_argument("--out", type=Path, help="将验收版预览保存到新目录")
     prefs = sub.add_parser("preferences", help="查看本地绘图偏好")
     prefs.add_argument("--set", dest="changes", nargs=2, action="append",
                        metavar=("NAME", "PREFERENCE"), help="新增或更新本人指定的偏好，可重复")
@@ -296,7 +340,11 @@ def main():
         print("候选文件",path)
         print("待确认",digest(data))
         return
-    db = connect(args.db)
+    if args.command == "lookup":
+        db = sqlite3.connect(args.db.resolve().as_uri()+"?mode=ro", uri=True)
+        db.row_factory = sqlite3.Row
+    else:
+        db = connect(args.db)
     try:
         if args.command == "approve":
             m = read(args.candidate)
@@ -313,23 +361,19 @@ def main():
             print(json.dumps(drawing_preferences(db), ensure_ascii=False, indent=2))
         elif args.command == "scenes":
             print(json.dumps(list(scenarios(db, args.model, args.function)), ensure_ascii=False, indent=2))
+        elif args.command == "lookup":
+            print(json.dumps(lookup(db, args.models, args.out), ensure_ascii=False))
         elif args.command == "list":
             for row in db.execute("""SELECT model,variant,version,approved_utc,sha256 FROM modules
                                WHERE ? IS NULL OR model=? ORDER BY model,variant,version DESC""",
                                (args.model,args.model)):
                 print(*row)
         else:
-            m,rev = fetch(db,args.model,args.variant,args.version)
-            original_sha = digest(encode(m))
-            refs = plan(m,*args.at,args.used)
+            m,preview = extract(db,args.model,args.variant,args.version,args.at,args.used)
             args.folder.mkdir(parents=True,exist_ok=False)
-            (args.folder/"approved-preview.png").write_bytes(base64.b64decode(m.pop("preview")))
-            m.update(version=rev,refMap=refs,sha256=original_sha)
-            preferences = drawing_preferences(db)
-            if preferences:
-                m["drawingPreferences"] = preferences
+            (args.folder/"approved-preview.png").write_bytes(preview)
             (args.folder/"plan.json").write_text(json.dumps(m,indent=2,ensure_ascii=False),encoding="utf-8")
-            print("已提取",m["model"],m["variant"],"v"+str(rev),args.folder,refs)
+            print("已提取",m["model"],m["variant"],"v"+str(m["version"]),args.folder,m["refMap"])
     finally:
         db.close()
 

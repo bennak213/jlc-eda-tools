@@ -1,4 +1,5 @@
 """Compile an independent design and placement description, or a library pull."""
+from collections import Counter
 import math
 import re
 import sys
@@ -7,14 +8,44 @@ from pathlib import Path
 import design_check as audit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "jlc-module-library/scripts"))
-from library import require, validate_layout
+import library
 sys.path.pop(0)
+require = library.require
 
 
 def point(pair):
     require(len(pair) == 2 and all(type(n) in (int, float) and math.isfinite(n) for n in pair),
             f"坐标无效 {pair}")
     return list(pair)
+
+
+def layout_warnings(layout):
+    """Advisory only. Editor fonts, symbol artwork and label alignment may differ."""
+    warnings = []
+    pins = {(p["x"], p["y"]) for c in layout["components"] for p in c["pins"]}
+    terminals = {(t["x"], t["y"]) for t in layout["terminals"]}
+    for i, (group, net, at) in enumerate(zip(layout["wires"], layout["wireNets"], layout["labelAt"])):
+        ends = Counter((x, y) for a,b,c,d in group for x,y in ((a,b), (c,d)))
+        off_grid = [pt for pt in ends if pt[0] % 5 or pt[1] % 5]
+        if off_grid:
+            warnings.append(f"导线组 {i} 偏离 5 单位网格 {off_grid[0]}")
+        for pt, degree in ends.items():
+            if degree == 1 and pt not in pins and pt not in terminals:
+                if not net or any(p in terminals for p in ends):
+                    warnings.append(f"导线组 {i} 可能有多余线头 {pt}")
+        if not at:
+            continue
+        x, y = at
+        # A horizontal run may be split at one or more T junctions.
+        spans = sorted((min(a,c),max(a,c)) for a,b,c,d in group if b == y == d and a != c)
+        right = x
+        for start, end in spans:
+            if start <= right < end:
+                right = end
+        width = sum(9 if ord(ch) > 127 else 5 for ch in net)
+        if right - x < width:
+            warnings.append(f"导线组 {i} 标签 {net} 预计需 {width}，右侧水平线长 {right-x}")
+    return warnings
 
 
 def expand(plan, drawing):
@@ -33,7 +64,7 @@ def expand(plan, drawing):
         parts.append(dict(ref=ref, name=name, footprint=footprint, x=x, y=y, rotation=rotation,
                           lcsc=data["code"], pins=geometry, attributes=drawing.get("attributes", {}).get(ref, [])))
         rows.append({"位号": ref, "型号": name, "立创编号": data["code"],
-                     "规格": drawing.get("specs", {}).get(ref, "")})
+                     "规格": drawing.get("specs", {}).get(ref, data.get("spec", ""))})
 
     def xy(value):
         return positions[value] if isinstance(value, str) else point(value)
@@ -155,7 +186,7 @@ def prepare(source, drawing=None, project=None, page=None):
         for x,y,u,v in group:
             point([x,y])
             point([u,v])
-    validate_layout(layout, rows, nc)
+    library.validate_layout(layout, rows, nc)
     # The editor splits a wire if another endpoint lands in its interior.
     # Reject such implicit T junctions; a plain crossing has no endpoint.
     points = {(pin["x"], pin["y"]) for p in layout["components"] for pin in p["pins"]}

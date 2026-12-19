@@ -2,17 +2,18 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-const {job,source} = JSON.parse(fs.readFileSync(0,"utf8"));
+const {job,source,checkpoint} = JSON.parse(fs.readFileSync(0,"utf8"));
 const run = new AsyncFunction("eda","__CLI__",source);
+const fromCheckpoint = checkpoint && new AsyncFunction("eda","__CLI__",checkpoint);
 const {layout,plan} = job;
 const ok = value=>({ok:true,value});
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=","base64");
 const file = {arrayBuffer:()=>png};
 function mock(fault) {
     const parts=[], flags=[], wires=[], text=[], nc=new Set();
-    const stats={saved:0,moved:0};
+    const stats={saved:0,moved:0,lookups:0};
     const cfg={project:"p",page:"s",shared:[],mode:"draw"};
-    const call=()=>run(eda,{args:cfg});
+    const call=(execute=run)=>execute(eda,{args:cfg});
     const byCode=code=>layout.components.find(p=>p.lcsc===code);
     const template=id=>layout.components.find(p=>p.ref===id);
     const placed=id=>parts.find(p=>p.designator===id);
@@ -42,6 +43,7 @@ function mock(fault) {
         dmt_Project:{getCurrentProjectInfo:()=>({uuid:"p",friendlyName:plan.project})},
         dmt_Schematic:{getAllSchematicsInfo:()=>[{parentProjectUuid:"p",name:"sch",page:[{name:plan.page,uuid:"s"}]}]},
         lib_Device:{search:code=>{
+            ++stats.lookups;
             const c=byCode(code);
             const row={name:c.name,supplierId:code,libraryUuid:"lib",symbol:{uuid:code},footprint:{name:c.footprint}};
             return fault==="ambiguous"?[row,row]:[row];
@@ -125,5 +127,41 @@ function mock(fault) {
     m.cfg.mode="export";
     assert.equal((await m.call()).saved,false);
     assert.equal(m.stats.saved,1);
+    if (fromCheckpoint) {
+        const partial=mock();
+        partial.cfg.mode="inventory";
+        assert.deepEqual(await partial.call(),{used:[],baseline:"[]"});
+        partial.cfg.mode="place";
+        assert.equal((await partial.call(fromCheckpoint)).paused,true);
+        assert.equal(partial.wires.length,0);
+        const reads=partial.stats.lookups;
+        // Simulate a wire already created before a timeout. The editor may
+        // reverse segment direction and reorder segments on readback.
+        const i=layout.wires.findIndex(g=>g.length>1);
+        const line=layout.wires[i].map(([x,y,u,v])=>[u,v,x,y]).reverse().flat();
+        partial.wires.push({line,net:layout.wireNets[i],primitiveId:1});
+        partial.cfg.mode="resume";
+        partial.parts[0].x++;
+        await assert.rejects(partial.call(fromCheckpoint),/器件与计划不符/);
+        partial.parts[0].x--;
+        line[0]++;
+        await assert.rejects(partial.call(fromCheckpoint),/已有导线/);
+        line[0]--;
+        assert.equal(partial.stats.saved,0);
+        const resumed=await partial.call(fromCheckpoint);
+        assert.deepEqual(resumed.netlist,result.netlist);
+        assert.equal(partial.stats.lookups,reads);
+        assert.equal(partial.stats.saved,1);
+        assert.equal(partial.parts.length,m.parts.length);
+        assert.equal(partial.wires.length,m.wires.length);
+        await assert.rejects(partial.call(fromCheckpoint),/端口/);
+        partial.cfg.mode="export";
+        assert.equal((await partial.call(fromCheckpoint)).saved,false);
+        assert.equal(partial.stats.saved,1);
+        const changed=mock("shared");
+        changed.cfg.mode="resume";
+        await assert.rejects(changed.call(fromCheckpoint),/基线/);
+        assert.equal(changed.parts.length,0);
+    }
     process.stdout.write(JSON.stringify(result));
 })().catch(e=>{console.error(e);process.exitCode=1;});
