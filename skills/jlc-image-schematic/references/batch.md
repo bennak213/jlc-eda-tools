@@ -4,7 +4,9 @@
 
 ## 选用输入
 
-**正式库复用**　优先用下方快速复用流程。已有 `library.py pull` 的 `plan.json` 时也可直接传给 `batch.py`，指定 `--project-name` 和 `--page-name`。核实 notes、原版预览、子部件及装配状态。改变功能或参数时重新审核方案。
+**参考图布局**　先按[参考图优先](../SKILL.md#参考图优先)比对符号和引脚分布。符号匹配时，按照参考图填写 `parts` 草稿，用 [catalog](#获取新器件引脚) 补全几何，再按图填写 `routes`、`terminals` 和 `attributes`。内部无名连线在计划中用 `@` 分组，路径省略 `label`。端口已标出网名的同组导线也省略 `label`。已有独立网名须维持连接与隔离，最终用局部图核对标注。
+
+**正式库复用**　确认原版预览符合上述布局要求后使用快速复用流程。已有 `library.py pull` 的 `plan.json` 时也可直接传给 `batch.py`，指定 `--project-name` 和 `--page-name`。若仅需重排，从 `reuse.py check` 生成的 `batch-input.json` 取出 `plan` 字段另存为逐脚计划，配合新布局检查。核实 notes、子部件及装配状态。改变功能或参数时重新审核方案。
 
 **新电路**　AI 从手册和用户决定生成独立的[设计计划](../assets/design-plan.json)，用[布局文件](../assets/batch-layout.json)表达摆放、线段和标签。示例是已核对过的 MAX3485ESA 末端方案，示例工程名要换成本次名称。命令可以直接覆盖名称，无需改动原文件。
 

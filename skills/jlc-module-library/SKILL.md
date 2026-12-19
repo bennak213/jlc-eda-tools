@@ -24,11 +24,26 @@ python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 6
 - `pull` 仅从本地库读数据。输出目录必须未占用。先读取 plan.json 的 notes、drawingPreferences（如有）和 approved-preview.png，告知用户参数及已知警告。预览图对应原版，位号以本次计划为准。对照本次选择检查原版中已接或已禁用的功能引脚及外围，存在差异时派生候选并复核，不能直接照搬或改写已验收版本。
 - 操作 EDA 前按 easyeda-cli 技能确认当前版本、工程和图页。在目标原理图全工程已占用位号基础上生成 `--used` 列表，`--at` 采用目标空白区域内的基准器件锚点。检查文字、导线、器件外框及重复网名，包括 5V、BAT+、GND。相同网名会跨模块连通。按用户意图匹配接口，不能默认共用电池。确认绘制范围后执行，不额外插入示例。
 - 命中且参数一致时复用库中原有数据，免去重复读手册和选型。若参数变化，派生候选版本并重新校验。未命中或改型时按[参考电路核对方法](../jlc-image-schematic/references/design-evidence.md)查对应手册。缺少完整应用图时展示关键表格或分图和推导依据。给出位号和选料，阻容优先 0603，先满足额定余量，再兼顾价格、库存和尺寸。用户确认后才绘制。
-- 用户提供图片和芯片型号时，先遵循 [图片到原理图技能](../jlc-image-schematic/SKILL.md)：图片只作为电路输入证据，必须与对应芯片数据手册逐项交叉核对。记录图片和手册之间的数值、连接、NC/DNP 差异。未经核对不得把图片直接转成可复用模块。
+- 用户提供参考图或手册有对应的应用图时，执行[参考图优先](../jlc-image-schematic/SKILL.md#参考图优先)。嘉立创 EDA 符号及引脚排列一致时，按参考图摆放、连线和标注。图片中的数值、连接和 NC/DNP 仍需与手册逐项核对，记录差异。未经核对不得把图片直接转成可复用模块。
+
+## 独立拓印库
+
+本机 `local-library/traces.sqlite3` 存放用户指定的原图和画法。先按上文查询正式库。需要匹配画法或用户指定拓印时，再查拓印库。拓印记录仅作参考，不能当作已验收版本，也不能直接交给 `approve` 或批量重绘工具。优先按[跨模型拓印指南](../../TRACING.md)用 `traces.py capture` 按名称采集，免去手填 UUID。
+
+```powershell
+$traces = 'skills/jlc-module-library/scripts/traces.py'
+python -X utf8 -B $traces list ESP32C3
+python -X utf8 -B $traces export 1 tmp/trace-01
+python -X utf8 -B $traces add tmp/capture.json tmp/reference.png --title '图中标题' --anchor U3 --notes '实测布局特点与特殊连接'
+```
+
+- 按标题、型号或立创编号检索。导出到新目录后，对照 `reference.png` 和 EDA 的 `preview.png`，读取 `layout.json` 的画法说明、相对坐标、网标及实际网络。原始坐标和器件绑定见 `snapshot.json`，`page-source.txt` 是图页源码，不能直接覆盖目标页。符号与引脚排列一致时沿用原布局，保留特殊标识和标注，按本次需求单独复核电气连接。
+- 只在确认整页属于同一模块后用 `scripts/trace-page.js`。通过 `lceda-pro invoke --session <会话> --code-file <脚本> --args <JSON>` 传入工程 UUID `project`、图页 UUID `page`、完整位号数组 `refs` 和预览范围 `region`（minX、minY、maxX、maxY）。将包含 ok 和 value 的完整响应以 UTF-8 保存为 capture.json。预览范围仅控制渲染，源码包含整页。多模块页不得用该脚本归档局部。
+- 先核对原图、器件、网络及图框再 add。同一内容重复导入不新增记录。用 list 和 export 回读核对。仅保存在本地，未经用户明确验收不得加入正式库。
 
 ## 从计划重绘
 
-场景、参数及可选功能一致，且目标为空白独立图页时，优先使用[快速复用](../jlc-image-schematic/references/batch.md#快速复用)。按确认版本运行 `reuse.py check` 和 `draw`，脚本自动读取工程位号、重排、校验、绘制并导出。已有 `pull` 计划时可直接交给 `batch.py`。保留图面、已选功能和跨页共用网络复核。中断后确认原调用结束，核对检查点再续画。已完成图页只读复核，禁止直接重跑放置。
+先把验收版预览与本次参考图对照。若电路一致但图面不同，提取原版的选料和逐脚连接，在本次工作目录按参考图另排布局，保留原库版本。仅当场景、参数、可选功能及布局均符合要求，且目标为空白独立图页时，优先使用[快速复用](../jlc-image-schematic/references/batch.md#快速复用)。按确认版本运行 `reuse.py check` 和 `draw`，脚本自动读取工程位号、重排、校验、绘制并导出。已有 `pull` 计划且布局符合要求时可直接交给 `batch.py`。保留图面、已选功能和跨页共用网络复核。中断后确认原调用结束，核对检查点再续画。已完成图页只读复核，禁止直接重跑放置。
 
 1. 计划使用 EDA API 坐标，`--at` 已平移全部坐标。按 bom 的立创编号和型号核实库符号和封装，以 components 的 ref、name、x、y、rotation、mirror 创建新实例。不要重用旧工程 ID。在接线前比对实际引脚号、引脚坐标及极性，遇到不匹配就停下核对。
 2. 用 Source 的 updateAttribute 按 attributes 恢复位号和型号显示。按 texts 放置说明，按 terminals 的 kind、type、net 放置网络端口和电源符号。源数据写入后等待落盘和画布一致。
