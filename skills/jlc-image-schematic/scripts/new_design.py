@@ -1,7 +1,6 @@
 """Prepare material candidates, reusable circuits and datasheet evidence for a new IC."""
 import argparse
 from contextlib import closing
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,16 +9,12 @@ import sqlite3
 import tempfile
 
 import batch_plan
+import references
+import reference_pdf
+import reference_db
 from batch_plan import library
 
 CACHE = library.ROOT / "tmp/new-design-cache"
-SECTIONS = {
-    "application": ["典型应用原理图", "典型应用电路", "application schematic", "typical application circuit"],
-    "pins": ["引脚定义", "管脚定义", "pin definition", "pin description", "pin configuration"],
-    "electrical": ["电气特性", "电气参数", "推荐工作条件", "electrical characteristics", "recommended operating"],
-    "settings": ["设置充电电流", "充电电流设置", "设置电池端充电电流", "ichg=", "计算公式", "charge current setting", "selection of inductor"],
-    "bom": ["bom", "物料清单", "bill of materials"],
-}
 # Roles map to numbered pins. Each selection supplies the actual part and its basis.
 TEMPLATES = {
     "decoupling": {"cap": ["rail", "return"]},
@@ -75,29 +70,34 @@ def expand(request, rows):
     return result
 
 
-def evidence(pdf, out):
-    import pymupdf
-    sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
-    with pymupdf.open(pdf) as doc:
-        pages = cached(CACHE / ("pdf-v1-"+sha+".json"), lambda: [p.get_text() for p in doc])
-        hits = {}
-        for section, words in SECTIONS.items():
-            found = []
-            for i, page in enumerate(pages):
-                normalized = " ".join(page.lower().split())
-                if any(w in normalized for w in words):
-                    found.append(i+1)
-            hits[section] = found
-        for n in sorted(set(hits["application"]+hits["pins"]+hits["bom"])):
-            doc[n-1].get_pixmap(matrix=pymupdf.Matrix(1.6,1.6)).save(out/f"page-{n}.png")
-    return dict(source=str(pdf.resolve()),sha256=sha,pages=len(pages),sections=hits,
-                textAvailable=any(p.strip() for p in pages))
+def evidence(pdf, out, args=None):
+    if pdf.stat().st_size > references.MAX_PDF:
+        raise ValueError("文件超过 48 MiB")
+    data = pdf.read_bytes()
+    if args is None:
+        report, images, pages = reference_pdf.analyze(data, cache=CACHE, full=True)
+    else:
+        report, images, pages = references.analyze(data, args, full=True)
+    for name, blob in images.items():
+        with (out / name).open("xb") as stream:
+            stream.write(blob)
+    if args and args.model and report["candidates"]:
+        report["referenceId"] = references.archive(data, pages, report, images, args,
+            args.source or str(pdf.resolve()), args.kind, args.board)
+    report["source"] = str(pdf.resolve())
+    report["circuitCandidates"] = report.pop("candidates")
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db",type=Path,default=library.DEFAULT)
     parser.add_argument("--pdf",type=Path,required=True)
+    parser.add_argument("--model",help="指定已核实的型号，将候选图写入独立参考库")
+    parser.add_argument("--reference-db", type=Path, default=reference_db.DB)
+    parser.add_argument("--source",help="原厂 PDF 链接")
+    parser.add_argument("--kind",choices=references.KINDS,default="datasheet")
+    references.source_options(parser)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--find",nargs="+",default=[])
     parser.add_argument("--block",type=Path,action="append",default=[])
@@ -109,7 +109,7 @@ def main():
         library.require({r.upper() for r in parts}.isdisjoint(r.upper() for r in fragment),"模板间位号冲突")
         parts.update(fragment)
     args.out.mkdir(parents=True,exist_ok=False)
-    report = evidence(args.pdf,args.out)
+    report = evidence(args.pdf,args.out,args)
     norm = lambda s: s.casefold().replace("μ","u").replace("µ","u").replace(" ","")
     for term in args.find:
         selected = {}

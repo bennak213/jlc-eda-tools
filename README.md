@@ -6,6 +6,8 @@
 
 ## 包含内容
 
+- [快速找原厂参考图](skills/jlc-image-schematic/references/reference-search.md) 支持按型号复用本地资料、并行查手册和评估板、中文与英文图题排序、离线 OCR 和自动裁图。独立参考库保存在本机 `local-library/references.sqlite3`，不随 Git 分发。
+
 - [`jlc-image-schematic`](skills/jlc-image-schematic/SKILL.md)：图片与型号输入、手册交叉核对、选料、绘图、网表与 DRC 验收。
 - [`jlc-module-library`](skills/jlc-module-library/SKILL.md)：已确认模块的本地版本库、位号重排和复用。
 - [绘图辅助工具](skills/jlc-image-schematic/scripts/README.md) 支持按位号生成局部预览、分版本缓存本机 API 文档和统计 Codex 单次任务用量。

@@ -26,6 +26,10 @@ python -X utf8 -B $tool pull TP4056 '400mA-双灯-紧凑版' tmp/reuse-01 --at 6
 - 命中且参数一致时复用库中原有数据，免去重复读手册和选型。若参数变化，派生候选版本并重新校验。未命中或改型时按[参考电路核对方法](../jlc-image-schematic/references/design-evidence.md)查对应手册。缺少完整应用图时展示关键表格或分图和推导依据。给出位号和选料，阻容优先 0603，先满足额定余量，再兼顾价格、库存和尺寸。用户确认后才绘制。
 - 用户提供参考图或手册有对应的应用图时，执行[参考图优先](../jlc-image-schematic/SKILL.md#参考图优先)。嘉立创 EDA 符号及引脚排列一致时，按参考图摆放、连线和标注。图片中的数值、连接和 NC/DNP 仍需与手册逐项核对，记录差异。未经核对不得把图片直接转成可复用模块。
 
+## 独立参考库
+
+正式版和拓印图均不适用、需要查手册或补充设计依据时，按[原厂参考图检索指南](../jlc-image-schematic/references/reference-search.md)使用 `references.py find 型号 --need-reference --out 新目录`。它只读正式库和拓印库，在 `local-library/references.sqlite3` 单独保存 PDF、候选图、定位依据和版本。先看本地结果，缺失时并行补查原厂资料。参考图仅供核对，不能直接用作已验收模块或可放置的拓印。不修改本人确认具体版本后方可入正式库的规则。
+
 ## 独立拓印库
 
 本机 `local-library/traces.sqlite3` 存放用户指定的原图和画法。先按上文查询正式库。需要匹配画法或用户指定拓印时，再查拓印库。拓印记录仅作参考，不能当作已验收版本，也不能直接交给 `approve` 或批量重绘工具。优先按[跨模型拓印指南](../../TRACING.md)用 `traces.py capture` 按名称采集，免去手填 UUID。
