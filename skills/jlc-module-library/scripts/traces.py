@@ -48,6 +48,65 @@ def checksum(*fields):
     return h.hexdigest()
 
 
+def check_frame(d, count):
+    frame = d.get("frame") or {}
+    if len(d["rectangles"]) != 1 or not 1 <= frame.get("index", 0) <= frame.get("total", 0):
+        raise ValueError("缺少独立的图框或编号无效")
+    r = d["rectangles"][0]
+    left, top = r["topLeftX"], r["topLeftY"]
+    right, bottom = left + r["width"], top - r["height"]
+    bounds = dict(minX=left, minY=bottom, maxX=right, maxY=top)
+    if (r.get("rotation") or right <= left or top <= bottom or frame.get("bounds") != bounds
+            or count != frame.get("capturedPartCount") or not 0 < count <= frame.get("pagePartCount", 0)):
+        raise ValueError("图框坐标或器件数量不符")
+
+    def check(x, y):
+        if not (left <= x <= right and bottom <= y <= top):
+            raise ValueError("记录含有图框之外的图元")
+
+    objects = d["objects"] + d["wires"]
+    roots = {o["primitiveId"] for o in objects + d["texts"] + [r]}
+    if (not d["attrs"].keys() <= roots or
+            any(e["primitiveId"] not in roots and not
+                (e["type"] == "NetLabel" and e.get("parentId") in roots) for e in d["elements"])):
+        raise ValueError("图框混入无关的属性或图元")
+    for o in d["objects"] + d["texts"]:
+        check(o["x"], o["y"])
+    for attrs in d["attrs"].values():
+        for a in attrs:
+            if (a.get("valueVisible") or a.get("keyVisible")) and a.get("value"):
+                check(a["x"], a["y"])
+    for pins in d["pins"].values():
+        for pin in pins:
+            check(pin["x"], pin["y"])
+            box = pin.get("bodyBBox")
+            if box:
+                check(box["minX"], box["minY"])
+                check(box["maxX"], box["maxY"])
+    for wire in d["wires"]:
+        for x, y in zip(*[iter(wire["line"])]*2):
+            check(x, y)
+    # Older frame records deliberately contain page source. Never relabel it
+    # as a frame excerpt, and reject foreign records in new excerpts.
+    if d.get("sourceScope") == "frame":
+        parents = roots | {p["pinId"] for pins in d["pins"].values() for p in pins}
+        wire_ids = {w["primitiveId"] for w in d["wires"]}
+        seen, groups = set(), set()
+        for line in d["source"].splitlines():
+            head, payload = line.split("||", 1)
+            head, payload = json.loads(head), json.loads(payload.removesuffix("|"))
+            if head["type"] == "ATTR" and payload["parentId"] in parents:
+                continue
+            if head["type"] == "LINE" and payload["lineGroup"] in wire_ids:
+                groups.add(payload["lineGroup"])
+            elif head.get("id") in roots:
+                seen.add(head["id"])
+            else:
+                raise ValueError("源码片段包含框外图元")
+        if seen != roots or groups != wire_ids:
+            raise ValueError("源码片段缺少图元或线段")
+
+
 def layout_for(d, anchor, title, notes):
     parts = [o for o in d["objects"] if o["componentType"] == "part"]
     refs = {p["designator"]: p for p in parts}
@@ -55,6 +114,8 @@ def layout_for(d, anchor, title, notes):
     if (anchor not in refs or refs.keys() != netlist.keys() or len(refs) != len(parts)
             or len(netlist) != len(d["netlist"]) or refs.keys() != d["pins"].keys()):
         raise ValueError("锚点、位号或网表不匹配")
+    if d.get("scope") == "frame":
+        check_frame(d, len(parts))
     x, y = refs[anchor]["x"], refs[anchor]["y"]
     elements = {e["primitiveId"]: e for e in d["elements"]}
     for o in d["objects"] + d["texts"] + d["rectangles"] + d["wires"]:
@@ -94,20 +155,37 @@ def layout_for(d, anchor, title, notes):
     symbols = [dict(kind=o["componentType"], name=o["component"]["name"], net=o.get("net"),
                     **position(o), mirror=o["mirror"], attributes=attributes(o))
                for o in d["objects"] if o["componentType"] != "part"]
-    return dict(format="trace-v1", title=title, location=d["location"], anchor=anchor, notes=notes,
-                origin=[x,y], units="10 mil, +X right, +Y up", components=components,
-                symbols=symbols, wires=wires, texts=[{**t, **position(t)} for t in d["texts"]],
-                rectangles=[{**r, "topLeftX":r["topLeftX"]-x, "topLeftY":r["topLeftY"]-y}
-                            for r in d["rectangles"]])
+    layout = dict(format="trace-v1", title=title, location=d["location"], anchor=anchor, notes=notes,
+                  origin=[x,y], units="10 mil, +X right, +Y up", components=components,
+                  symbols=symbols, wires=wires, texts=[{**t, **position(t)} for t in d["texts"]],
+                  rectangles=[{**r, "topLeftX":r["topLeftX"]-x, "topLeftY":r["topLeftY"]-y}
+                              for r in d["rectangles"]])
+    # Optional provenance for captures made after frame-scoped tracing was added.
+    # Do not add defaults here: legacy snapshots must keep reproducing their original checksum.
+    for key in ("scope", "frame", "sourceScope"):
+        if key in d:
+            layout[key] = d[key]
+    return layout
 
 
 def capture(args):
-    """Read one explicitly identified module page into a new directory, without opening a DB."""
-    if args.out.exists():
+    """Read one module page or one verified frame into a new directory, without opening a DB."""
+    listing = getattr(args, "command", None) == "frames"
+    if not listing and args.out.exists():
         raise ValueError("请为采集结果指定一个新目录")
     target = {key: getattr(args, key) for key in ("project", "board", "schematic", "page")}
-    options = dict(target=target, refs=args.refs)
-    if args.region:
+    options = dict(target=target)
+    if listing:
+        options["listFrames"] = True
+    elif not args.refs and getattr(args, "frame", None) is None:
+        raise ValueError("请指定 --frame 编号或用 --refs 提供整页位号清单")
+    if getattr(args, "refs", None):
+        options["refs"] = args.refs
+    if getattr(args, "frame", None) is not None:
+        if args.frame < 1 or args.region:
+            raise ValueError("图框编号从 1 开始，按框采集不再指定 --region")
+        options["frame"] = args.frame
+    if getattr(args, "region", None):
         options["region"] = dict(zip(("minX", "minY", "maxX", "maxY"), args.region))
     script = Path(__file__).with_name("trace-page.js")
     # Keep the CLI arguments ASCII for non-UTF-8 Windows consoles.
@@ -120,21 +198,36 @@ def capture(args):
     if not response.get("ok"):
         raise ValueError(str(response.get("error", "EDA 采集失败"))[:500])
     data = response["value"]
+    if listing:
+        if data.get("target") != target or not isinstance(data.get("frames"), list):
+            raise ValueError("返回的图框清单与目标不符")
+        print(encode(data))
+        return
     loc = data["location"]
     if (loc["projectName"], loc["board"], loc["schematicName"], loc["pageName"]) != (
             args.project, args.board, args.schematic, args.page):
         raise ValueError("EDA 返回的图页与目标不符")
-    layout = layout_for(data, args.refs[0], "", "")
+    if "frame" in options and (data.get("scope") != "frame" or
+                               (data.get("frame") or {}).get("index") != options["frame"]):
+        raise ValueError("返回的采集范围与所选图框不符")
+    if "refs" in options and sorted(options["refs"]) != sorted(data["pins"]):
+        raise ValueError("返回的位号与清单不符")
+    anchor = args.refs[0] if getattr(args, "refs", None) else next(
+        obj["designator"] for obj in data["objects"] if obj.get("componentType") == "part")
+    layout = layout_for(data, anchor, "", "")
     png = base64.b64decode(data["png"], validate=True)
     if not png.startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError("未取得 PNG 预览")
     args.out.mkdir(parents=True, exist_ok=False)
     (args.out / "capture.json").write_bytes(result.stdout)
     (args.out / "preview.png").write_bytes(png)
-    print(encode(dict(out=str(args.out), target=target,
-                      components={p["ref"]:p["mpn"] for p in layout["components"]},
-                      pins=sum(len(p["pins"]) for p in layout["components"]),
-                      wires=len(layout["wires"]))))
+    summary = dict(out=str(args.out), target=target,
+                   components={p["ref"]:p["mpn"] for p in layout["components"]},
+                   pins=sum(len(p["pins"]) for p in layout["components"]),
+                   wires=len(layout["wires"]), scope=layout.get("scope", "page"))
+    if layout.get("frame"):
+        summary["frame"] = layout["frame"]
+    print(encode(summary))
 
 
 def add(args):
@@ -179,7 +272,8 @@ def read(args):
         for key in ("layout", "snapshot"):
             text = json.dumps(json.loads(row[key]), ensure_ascii=False, indent=2)
             (args.out / (key+".json")).write_bytes(text.encode("utf-8"))
-        (args.out / "page-source.txt").write_bytes(row["source"].encode("utf-8"))
+        source_name = "frame-source.txt" if json.loads(row["snapshot"]).get("sourceScope") == "frame" else "page-source.txt"
+        (args.out / source_name).write_bytes(row["source"].encode("utf-8"))
         for name in ("reference", "preview"):
             (args.out / (name+".png")).write_bytes(row[name+"_png"])
         print(encode(dict(out=str(args.out), sha256=row["sha256"])))
@@ -188,12 +282,15 @@ def read(args):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="独立拓印库，保留原图和图页数据，不能批准入正式库")
     cmd = cli.add_subparsers(dest="command", required=True)
-    shot = cmd.add_parser("capture", help="按名称只读采集整张单模块图页，预览后另行 add")
-    shot.add_argument("out", type=Path)
-    shot.add_argument("--cli", default="lceda-pro")
+    target = argparse.ArgumentParser(add_help=False)
+    target.add_argument("--cli", default="lceda-pro")
     for key in ("session", "project", "board", "schematic", "page"):
-        shot.add_argument("--"+key, required=True)
-    shot.add_argument("--refs", nargs="+", required=True, help="该页所有器件位号")
+        target.add_argument("--"+key, required=True)
+    cmd.add_parser("frames", parents=[target], help="只读列出目标页的图框编号、文字、边界和位号")
+    shot = cmd.add_parser("capture", parents=[target], help="按名称只读采集整张单模块图页，或用 --frame 采集一个完整模块外框")
+    shot.add_argument("out", type=Path)
+    shot.add_argument("--refs", nargs="+", help="所选范围的全部器件位号，指定 --frame 时可自动读取")
+    shot.add_argument("--frame", type=int, help="要拓印的图框编号（从 1 开始，按页面从上到下、从左到右排序）")
     shot.add_argument("--region", nargs=4, type=float, metavar=("MINX", "MINY", "MAXX", "MAXY"))
     add_parser = cmd.add_parser("add")
     add_parser.add_argument("capture", type=Path)
@@ -207,6 +304,6 @@ if __name__ == "__main__":
     export.add_argument("out", type=Path)
     options = cli.parse_args()
     try:
-        {"capture": capture, "add": add, "export": read, "list": read}[options.command](options)
+        {"capture": capture, "frames": capture, "add": add, "export": read, "list": read}[options.command](options)
     except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
         sys.exit(str(exc))

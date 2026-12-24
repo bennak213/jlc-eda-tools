@@ -9,6 +9,7 @@ import sqlite3
 import tempfile
 
 import batch_plan
+import common_parts
 import references
 import reference_pdf
 import reference_db
@@ -89,6 +90,25 @@ def evidence(pdf, out, args=None):
     return report
 
 
+def candidates(term, rows, preferences, stock):
+    decision = common_parts.pick(preferences,term,stock)
+    selected = {}
+    if decision["status"]=="preferred":
+        part = decision["preferred"]
+        selected[part["code"]] = common_parts.bom_row(part)
+    norm = common_parts.normalized
+    excluded = {p["code"] for p in preferences if p["code"]!=p["preferred"]}
+    for row in rows:
+        code = row["立创编号"]
+        if code in excluded or stock.get(code)=="out":
+            continue
+        if norm(term) in norm(" ".join(row[k] for k in ["立创编号","型号","封装","规格"])):
+            if code in selected and "pins" not in selected[code]:
+                selected[code]["pins"] = row["pins"]
+            selected.setdefault(code,row)
+    return decision,list(selected.values())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db",type=Path,default=library.DEFAULT)
@@ -100,23 +120,25 @@ def main():
     references.source_options(parser)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--find",nargs="+",default=[])
+    parser.add_argument("--book",type=Path,default=common_parts.DEFAULT)
+    parser.add_argument("--unavailable",nargs="+",default=[],type=str.upper)
     parser.add_argument("--block",type=Path,action="append",default=[])
     args = parser.parse_args()
     rows = materials(args.db)
+    preferences = common_parts.load(args.book)
+    stock = dict.fromkeys(args.unavailable,"out")
     parts = {}
     for path in args.block:
         fragment = expand(library.read(path),rows)
+        library.require(not any(p["code"] in stock for p in fragment.values()),"模板仍含已知缺货料，请先核对换料方案")
         library.require({r.upper() for r in parts}.isdisjoint(r.upper() for r in fragment),"模板间位号冲突")
         parts.update(fragment)
     args.out.mkdir(parents=True,exist_ok=False)
     report = evidence(args.pdf,args.out,args)
-    norm = lambda s: s.casefold().replace("μ","u").replace("µ","u").replace(" ","")
     for term in args.find:
-        selected = {}
-        for row in rows:
-            if norm(term) in norm(" ".join(row[k] for k in ["立创编号","型号","封装","规格"])):
-                selected.setdefault((row["立创编号"],row["规格"]),row)
-        report.setdefault("candidates",{})[term]=list(selected.values())
+        decision,selected = candidates(term,rows,preferences,stock)
+        report.setdefault("preferredParts",{})[term]=decision
+        report.setdefault("candidates",{})[term]=selected
     report.update(templates=TEMPLATES,components=parts)
     (args.out/"review.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
     print(args.out,report["sections"],len(parts),"components")

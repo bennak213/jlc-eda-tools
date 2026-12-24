@@ -1,6 +1,7 @@
 """Versioned local documentation and read-only schematic previews."""
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
 import json
@@ -24,6 +25,20 @@ PREVIEW_API = (
     "SCH_PrimitiveComponent.getAll", "SCH_PrimitiveComponent.getAllPinsByPrimitiveId",
     "SCH_PrimitiveAttribute.getAll", "SCH_PrimitiveWire.getAll", "SCH_PrimitiveText.getAll",
 )
+
+
+def workspace():
+    cwd = Path.cwd()
+    if ((cwd / "skills/jlc-module-library/SKILL.md").is_file()
+            and (cwd / "local-library/modules.sqlite3").is_file()):
+        return cwd
+    return None
+
+
+def api_folder(edition, build):
+    root = workspace()
+    cache = root / "tmp/eda-tools" if root else usage.ROOT
+    return cache / "api" / (edition + "-" + build)
 
 
 def run(exe, *args, timeout=30):
@@ -78,6 +93,48 @@ def load_doc(exe, folder, key, refresh=False):
         json.dump(record, tmp, ensure_ascii=False, indent=2)
     os.replace(tmp.name, path)
     return doc, False
+
+
+PROFILES = {
+    "preview": PREVIEW_API,
+    "library": ("LIB_Device.search", "LIB_Symbol.getGeometry"),
+    "page": ("DMT_Project", "DMT_SelectControl", "DMT_Schematic",
+             "DMT_Schematic.createSchematicPage", "DMT_Schematic.modifySchematicPageName",
+             "DMT_Project.waitForReady", "DMT_EditorControl.openDocument", "DMT_EditorControl.waitForDocumentReady",
+             "DMT_EditorControl.activateDocument"),
+    "draw": ("SCH_SourcePrimitiveComponent.add", "SCH_SourcePin.getGeometry",
+             "SCH_PrimitiveWire.create", "SCH_PrimitiveWire.getAll",
+             "SCH_PrimitiveComponent.createNetPort", "SCH_PrimitiveComponent.createNetFlag",
+             "SCH_Drc.check", "SCH_Netlist.getNetlist", "SCH_Document.save",
+             "SCH_ManufactureData.getExportDocumentFile"),
+}
+# Map historical spelling errors only. For ambiguous requests show a directory,
+# never present a different operation as the requested method.
+ALIASES = {
+    "DM_Project": "DMT_Project", "DM_SelectControl": "DMT_SelectControl",
+    "DM_Schematic": "DMT_Schematic", "DM_SchematicPage": "DMT_Schematic",
+    "DMT_SchematicPage": "DMT_Schematic", "DMT_SchematicPage.create": "DMT_Schematic.createSchematicPage",
+    "SCH_PrimitiveComponentSource": "SCH_SourcePrimitiveComponent",
+    "SCH_PrimitiveComponentAttribute": "SCH_PrimitiveAttribute",
+}
+DIRECTORIES = {"SCH_Schematic": "DMT_Schematic", "SCH_Document.getDocumentSource": "SCH_SourceDocument"}
+
+
+def load_docs(exe, folder, names, refresh=False, exact=False):
+    keys, aliases, hints = {}, {}, {}
+    for name in names:
+        if not exact and name in DIRECTORIES:
+            key = hints[name] = DIRECTORIES[name]
+        elif not exact and name in ALIASES:
+            key = aliases[name] = ALIASES[name]
+        else:
+            key = name
+        keys[key] = None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        records = list(pool.map(lambda k: load_doc(exe, folder, k, refresh), keys))
+    docs = {k: d for k, (d, _) in zip(keys, records)}
+    hits = sum(hit for _, hit in records)
+    return docs, dict(cacheHits=hits, fetched=len(docs)-hits, aliases=aliases, checkDirectory=hints)
 
 
 def signature(doc):
@@ -147,6 +204,8 @@ def main():
     parser.add_argument("--refresh", action="store_true", help="重新读取本次使用的本机 API 文档")
     sub = parser.add_subparsers(dest="command", required=True)
     api = sub.add_parser("api")
+    api.add_argument("--profile", choices=PROFILES, action="append", default=[])
+    api.add_argument("--exact", action="store_true", help="按输入原名查询，禁用旧版拼写修正和目录提示")
     api.add_argument("names", nargs="*", help="Class.method 或接口类型名，默认预热区域预览用到的定义")
     api.add_argument("--full", action="store_true", help="显示完整说明和示例")
     shot = sub.add_parser("preview")
@@ -165,15 +224,11 @@ def main():
         parser.error("请用 --cli 指定已安装的唯一目标客户端")
     exe = available[0]
     edition, build = detect(exe)
-    folder = usage.ROOT / "api" / (edition + "-" + build)
-    names = getattr(args, "names", None) or PREVIEW_API
-    docs = {}
-    hits = 0
-    for key in dict.fromkeys(names):
-        doc, hit = load_doc(exe, folder, key, args.refresh)
-        hits += int(hit)
-        docs[key] = doc
-    result = dict(client=edition, build=build, cacheHits=hits, fetched=len(docs)-hits)
+    folder = api_folder(edition, build)
+    names = [k for p in getattr(args, "profile", []) for k in PROFILES[p]]
+    names.extend(getattr(args, "names", []))
+    docs, stats = load_docs(exe, folder, names or PREVIEW_API, args.refresh, getattr(args, "exact", False))
+    result = dict(client=edition, build=build, **stats)
     if args.command == "api":
         result["folder"] = str(folder)
         if args.names or args.full:

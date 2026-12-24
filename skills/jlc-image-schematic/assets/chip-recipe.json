@@ -1,0 +1,6 @@
+{
+  "model": "MAX3485ESA",
+  "plan": "design-plan.json",
+  "layout": "batch-layout.json",
+  "repair": true
+}

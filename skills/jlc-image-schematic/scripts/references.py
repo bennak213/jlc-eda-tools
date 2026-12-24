@@ -174,7 +174,7 @@ def run(args):
     return result
 
 
-def main():
+def parser():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reference-db",type=Path,default=db.DB)
     sub=ap.add_subparsers(dest="command",required=True)
@@ -204,7 +204,11 @@ def main():
     q.add_argument("model")
     q.add_argument("--vendor",default="")
     q.add_argument("--domain",default="")
-    args=ap.parse_args()
+    return ap
+
+
+def main():
+    args=parser().parse_args()
     result=run(args)
     print(json.dumps(result,ensure_ascii=False))
     if result.get("errors") and not result.get("ids"):

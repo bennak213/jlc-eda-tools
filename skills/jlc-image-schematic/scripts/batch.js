@@ -4,7 +4,7 @@ const {plan, layout} = input;
 const expected = plan.components;
 const refs = Object.keys(expected);
 const ensure = (ok, msg) => { if (!ok) throw Error(msg); };
-const timings = {};
+const timings = {}, recoveredGroups = [];
 let started = Date.now();
 function elapsed(stage) {
     const now = Date.now();
@@ -31,6 +31,7 @@ ensure(owner.uuid === project && owner.friendlyName === plan.project, "计划工
 const sheet = (await eda.dmt_Schematic.getAllSchematicsInfo()).find(s =>
     s.parentProjectUuid === project && s.page.some(p => p.uuid === page && p.name === plan.page));
 ensure(sheet, "图页名或 UUID 不匹配");
+if (__CLI__.args.newPageParent) ensure(sheet.name === __CLI__.args.newPageParent, "新图页所属原理图与确认方案不符");
 const id = {projectId:project, schematicName:sheet.name, pageName:plan.page};
 await sync();
 if (mode==="catalog") {
@@ -106,6 +107,8 @@ function wireKey(coords, net) {
 }
 const existingParts = new Map(), existingWires = new Map();
 async function readPartial() {
+    existingParts.clear();
+    existingWires.clear();
     const parts = await component.getAll("part"), wires = await wire.getAll();
     const ids = new Set([...parts,...wires].map(o=>o.primitiveId));
     const region = {minX:-100000,minY:-100000,maxX:100000,maxY:100000};
@@ -262,16 +265,32 @@ if (mode!=="export") {
         await sync();
         return {paused:true,timings,parts:placed.length};
     }
+    const completedWires = new Set(existingWires.keys());
     for (const [i,group] of layout.wires.entries()) {
         const [x,y,u,v] = group[0];
         if (x===u && y===v) continue;
         await guard();
-        let wireId = existingWires.get(wireKey(group.flat(),layout.wireNets[i]));
+        const key = wireKey(group.flat(),layout.wireNets[i]);
+        let wireId = existingWires.get(key);
         if (wireId===undefined) {
-            const w = await wire.create(group,layout.wireNets[i] || undefined);
-            ensure(w,"导线失败 "+i);
-            wireId = w.getState_PrimitiveId();
+            try {
+                const w = await wire.create(group,layout.wireNets[i] || undefined);
+                wireId = w?.getState_PrimitiveId();
+                ensure(wireId!=null,"未返回导线 ID");
+            } catch (error) {
+                // Lost acknowledgement: accept an exact readback only. Never issue a second create.
+                await sync();
+                await readPartial();
+                await guard();
+                ensure(instances.every(inst=>existingParts.get(inst)===inst.primitiveId) &&
+                    existingWires.has(key) && existingWires.size===completedWires.size+1 &&
+                    [...completedWires].every(k=>existingWires.has(k)),
+                    "导线失败 "+i+"，回读不完整，停止写入。"+String(error).slice(0,160));
+                wireId = existingWires.get(key);
+                recoveredGroups.push(i);
+            }
         }
+        completedWires.add(key);
         if (layout.labelAt[i]) {
             const [x,y] = layout.labelAt[i];
             const attrs = await attributes.getAll(wireId);
@@ -306,4 +325,4 @@ for (let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarr
 await guard();
 const detail = await renderDetail({args:{project,page,refs,width:1300,padding:22}});
 elapsed("renderMs");
-return {...result,png:btoa(binary),detail:detail.png,saved:writing,timings};
+return {...result,png:btoa(binary),detail:detail.png,saved:writing,timings,recoveredGroups};

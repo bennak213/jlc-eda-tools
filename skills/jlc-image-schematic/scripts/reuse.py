@@ -81,7 +81,9 @@ def execute(args, log):
         project = args.project_name or "离线复核"
         page = args.page_name or args.model
         options = SimpleNamespace(project=args.project, page=args.page, session=args.session,
-                                  cli=args.cli, share=args.share, mode="inventory")
+                                  cli=args.cli, share=args.share, mode="inventory",
+                                  reply=args.reply, new_page=args.new_page, unavailable=args.unavailable,
+                                  replacement=args.replacement)
         with closing(sqlite3.connect(args.db.resolve().as_uri()+"?mode=ro", uri=True)) as db:
             db.row_factory = sqlite3.Row
             with timed(log, "scenarioLookupMs"):
@@ -107,7 +109,9 @@ def execute(args, log):
                          preferences=module.get("drawingPreferences", {}), layoutWarnings=warnings))
         if not live:
             batch.write_json(folder / "batch-input.json", job)
+            log["review"] = batch.review_card.save(folder, job, options)
             return "checked"
+        batch.review_card.verify(job,options)
         job["baseline"] = inventory["baseline"]
         options.mode = "place" if args.pause_after_placement else "draw"
         task = dict(job=job, options=vars(options))
@@ -146,6 +150,7 @@ def main():
     parser.add_argument("--net-prefix", default="", help="给独立网络增加前缀，共用网络保留原名")
     parser.add_argument("--cli", default="lceda-pro")
     parser.add_argument("--pause-after-placement", action="store_true", help="在接线前暂停，供验证续画")
+    batch.review_card.arguments(parser)
     args = parser.parse_args()
     if args.mode not in ("resume", "export"):
         if args.mode != "check" and args.used:
@@ -157,7 +162,7 @@ def main():
         parser.error("续画或复核需要原任务目录中的 checkpoint.json")
     elif any((args.model, args.function, args.variant, args.project, args.page, args.project_name,
               args.page_name, args.at, args.version is not None, args.used, args.net_prefix, args.share,
-              args.pause_after_placement)):
+              args.pause_after_placement, args.reply, args.new_page, args.replacement, args.unavailable)):
         parser.error("续画或复核使用原任务参数，只允许指定 --out、--session 和 --cli")
     # SQLite releases this process lock even if the client exits abnormally.
     with closing(sqlite3.connect(args.out / "run.lock.sqlite3", timeout=0)) as lock:

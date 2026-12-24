@@ -91,10 +91,12 @@ class Reuse(unittest.TestCase):
                     drc={"local":[]},png=png,detail=png)
 
     def test_pause_resume_export_and_checkpoint_integrity(self):
+        self.out = self.root / "preview"
+        card = self.command("check", *self.match,*self.target,"--used","R1")["review"]
         with patch.object(reuse.batch,"invoke",side_effect=self.client) as invoke:
             for mode in ("resume","export"):
                 self.out = self.root / mode
-                log = self.command("draw", *self.match,*self.target,"--pause-after-placement")
+                log = self.command("draw", *self.match,*self.target,"--pause-after-placement","--reply",card["action"])
                 self.assertEqual(log["status"], "paused")
                 checkpoint = self.out/"checkpoint.json"
                 raw = checkpoint.read_bytes()

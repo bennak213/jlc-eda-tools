@@ -110,9 +110,15 @@ class Part:
 def classify(nets, overrides):
     rails = {}
     for n in nets:
-        if n.upper() in ("GND","AGND","DGND","PGND"):
+        name = n.upper()
+        if n.startswith("@") or re.search(
+                r"(?:^|_)(?:GPIO\d*|IO\d+|EN|FB|SENSE|ADC\d*|SW|PG|MON|DET|CTRL|PWM|RESET|"
+                r"TXD?|RXD?|SDA|SCL|SCK|MOSI|MISO|CLK|INT|DATA|CS|DP|DM)(?:_|$)", name):
+            continue
+        suffix = name.rsplit("_", 1)[-1]
+        if suffix in ("GND","AGND","DGND","PGND"):
             rails[n] = "Ground"
-        elif re.fullmatch(r"\+?(\d+V\d*|V(CC|DD|IN|OUT|BAT)(_\d+V\d*)?)", n.upper()):
+        elif re.fullmatch(r"\+?(?:\d+(?:\.\d+)?V|\d+V\d+|V(?:CC|DD|IN|OUT|BAT))", suffix):
             rails[n] = "Power"
     for n,kind in overrides.items():
         require(n in nets and not n.startswith("@") and kind in ("Ground","Power","Signal"),
@@ -255,7 +261,7 @@ def generate(plan, symbols, hints):
             wanted = hints.get(field,{}).get(r) or p.get(field[:-1])
             require(not wanted or wanted==g[target], "型号或封装冲突 "+r)
     nets = {n for p in parts.values() for n in p["pins"].values() if n}
-    rails = classify(nets,hints.get("rails",{}))
+    rails = classify(nets, {**plan.get("rails", {}), **hints.get("rails", {})})
     failures = []
     for spacing in (35,55,25):
         try:
@@ -269,7 +275,7 @@ def generate(plan, symbols, hints):
             warnings = layout_warnings(job["layout"])
             return layout,render(placed,layout),dict(parts=len(placed),groups=len(layout["routes"]),
                   segments=sum(len(r["paths"]) for r in layout["routes"]),terminals=len(layout["terminals"]),
-                  spacing=spacing,checked=True,layoutWarningCount=len(warnings),layoutWarnings=warnings[:3])
+                  spacing=spacing,rails=rails,checked=True,layoutWarningCount=len(warnings),layoutWarnings=warnings[:3])
         except ValueError as exc:
             failures.append(str(exc))
     raise ValueError("自动布局未通过，未执行绘制。" + " / ".join(dict.fromkeys(failures)))

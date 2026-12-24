@@ -6,6 +6,8 @@
 
 ## 包含内容
 
+- [新芯片统一绘制流程](skills/jlc-image-schematic/references/chip-flow.md) 将查库、参考图检索、常用料筛选、布局和布线预检集中在准备阶段。本人核对方案后才执行，支持断点回读和续画。可从[示例配置](skills/jlc-image-schematic/assets/chip-recipe.json)开始。
+
 - [快速找原厂参考图](skills/jlc-image-schematic/references/reference-search.md) 支持按型号复用本地资料、并行查手册和评估板、中文与英文图题排序、离线 OCR 和自动裁图。独立参考库保存在本机 `local-library/references.sqlite3`，不随 Git 分发。
 
 - [`jlc-image-schematic`](skills/jlc-image-schematic/SKILL.md)：图片与型号输入、手册交叉核对、选料、绘图、网表与 DRC 验收。
@@ -24,7 +26,7 @@
 
 ### 换一个大模型继续拓印
 
-打开[跨模型拓印指南](TRACING.md)，把第一段提示词和参考截图交给能运行本机命令的助手。可按工程、板和图页名称采集，比较预览后再入库。普通网页聊天也能协助核图，命令由你在本机运行。
+打开[跨模型拓印指南](TRACING.md)，把提示词和参考截图交给能运行本机命令的助手。同一页可放多个模块。先用 `frames` 查看图框编号、标题和位号，再用 `capture --frame N` 采集指定框。核对后每框单独入拓印库。按框导出的新记录仅含所选框的源码片段，旧记录可能保留整页源码。
 
 [独立拓印库](local-library/traces.sqlite3)包含 [ESP32C3 模组示例](examples/esp32c3-trace.png)，可以按型号、名称或立创编号查询。拓印用于保留和学习画法，正式库仍需本人验收。
 

@@ -83,8 +83,11 @@ function mock(fault) {
         sch_PrimitiveWire:{
             getAll:()=>wires,create:(group,net)=>{
                 const primitiveId=wires.length+1;
+                if(fault==="missing" && primitiveId===2) return null;
                 assert(group.some(([x,y,u,v])=>x!==u||y!==v));
                 wires.push({line:group.flat(),net,primitiveId});
+                if(fault==="lost" && primitiveId===2) throw Error("ack");
+                if(fault==="changed" && primitiveId===2) { wires[0].line[0]++; return null; }
                 return {getState_PrimitiveId:()=>primitiveId};
             }
         },
@@ -118,6 +121,17 @@ function mock(fault) {
     assert.equal(m.parts.length,0);
     m.cfg.mode="draw";
     const result=await m.call();
+    const lost=mock("lost");
+    const recovered=await lost.call();
+    assert.equal(recovered.recoveredGroups.length,1);
+    assert.deepEqual(recovered.netlist,result.netlist);
+    assert.equal(lost.wires.length,m.wires.length);
+    for (const fault of ["missing","changed"]) {
+        const failed=mock(fault);
+        await assert.rejects(failed.call(),/导线/);
+        assert.equal(failed.stats.saved,0);
+        assert.equal(failed.wires.length,fault==="missing"?1:2);
+    }
     assert.equal(m.stats.saved,1);
     assert.equal(m.parts.length,6);
     assert.equal(m.flags.length,6);

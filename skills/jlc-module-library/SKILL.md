@@ -5,6 +5,8 @@ description: 在嘉立创 EDA 画原理图模块时优先查本地 SQLite 已确
 
 ## 工作区与检索
 
+新画、复用和拓印放置都要先查已验收版本，然后按[方案选择卡](../jlc-image-schematic/references/review-card.md)核对目标、预览、用料和本次差异。本人明确确认本版前不得新建图页、放置或改图。常用清单只提供选料偏好，不能静默改写已验收模块。首选缺货时列兼容替代料，须本人核对同意才可换用。生成后另行验收具体版本才能收录。
+
 命令从本工作区根目录执行。PowerShell 示例
 
 ```powershell
@@ -41,9 +43,11 @@ python -X utf8 -B $traces export 1 tmp/trace-01
 python -X utf8 -B $traces add tmp/capture.json tmp/reference.png --title '图中标题' --anchor U3 --notes '实测布局特点与特殊连接'
 ```
 
-- 按标题、型号或立创编号检索。导出到新目录后，对照 `reference.png` 和 EDA 的 `preview.png`，读取 `layout.json` 的画法说明、相对坐标、网标及实际网络。原始坐标和器件绑定见 `snapshot.json`，`page-source.txt` 是图页源码，不能直接覆盖目标页。符号与引脚排列一致时沿用原布局，保留特殊标识和标注，按本次需求单独复核电气连接。
-- 只在确认整页属于同一模块后用 `scripts/trace-page.js`。通过 `lceda-pro invoke --session <会话> --code-file <脚本> --args <JSON>` 传入工程 UUID `project`、图页 UUID `page`、完整位号数组 `refs` 和预览范围 `region`（minX、minY、maxX、maxY）。将包含 ok 和 value 的完整响应以 UTF-8 保存为 capture.json。预览范围仅控制渲染，源码包含整页。多模块页不得用该脚本归档局部。
-- 先核对原图、器件、网络及图框再 add。同一内容重复导入不新增记录。用 list 和 export 回读核对。仅保存在本地，未经用户明确验收不得加入正式库。
+- **一框一条拓印记录。** 一页可以有多个芯片和多个模块。在工作区根目录使用工作区内的脚本。按标题、型号或立创编号检索。用户指定左框、右框、芯片名或位号时，先运行 `traces.py frames`，根据图框坐标、标题和位号匹配。能唯一确定就直接采集。只有同名或范围不明确时才问。
+- 用 `capture --frame N` 只读采集一个未旋转的矩形框。序号自 1 起，先从上到下，同高时从左到右。不必手填全部位号，可加 `--refs` 交叉检查。用户要全页分框拓印时，逐框采集、核图、分别 add，每条指定本框主器件。不把相邻框一起归档，不按共用 GND 扩大范围。
+- 图框应完整包住该模块的器件、引脚、导线、文字与网标。遇空框、器件归属不明或跨框导线，说明冲突，不截线、不猜接法、不改原图。核对预览和 `frame.sharedNets`，重画时单独处理共用网络。整页仅包含一个模块时仍可按整页 `--refs` 采集。`--region` 只用于整页预览，不能与 `--frame` 一起用。
+- 采集后对照用户原图和 EDA 的 `preview.png`，核对图框、位号、选料和逐脚网络再 add。原始坐标和绑定在 `snapshot.json`，相对布局和画法在 `layout.json`。新按框记录的 `frame-source.txt` 仅含框内源码片段。整页和历史记录的 `page-source.txt` 可能含其他模块。任何源码都不能直接覆盖目标页。符号及引脚排列一致时沿用原布局。
+- 完全相同的内容不重复入库。用 list 和 export 回读核对，未经用户明确验收不得加入正式库。
 
 ## 从计划重绘
 

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import design_check as audit
+from routing_preflight import junctions
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "jlc-module-library/scripts"))
 import library
@@ -21,7 +22,7 @@ def point(pair):
 
 def layout_warnings(layout):
     """Advisory only. Editor fonts, symbol artwork and label alignment may differ."""
-    warnings = []
+    warnings = [f"导线组 {i} 有四向接点 {pt}，建议拆为同网双 T" for i, pt in junctions(layout)]
     pins = {(p["x"], p["y"]) for c in layout["components"] for p in c["pins"]}
     terminals = {(t["x"], t["y"]) for t in layout["terminals"]}
     for i, (group, net, at) in enumerate(zip(layout["wires"], layout["wireNets"], layout["labelAt"])):

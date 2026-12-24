@@ -3,7 +3,9 @@ import base64
 import importlib.util
 import io
 import json
+import shutil
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from contextlib import closing, redirect_stdout
@@ -12,12 +14,19 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+TRACE_DB = ROOT / "local-library" / "traces.sqlite3"
 SPEC = importlib.util.spec_from_file_location("traces", ROOT / "skills/jlc-module-library/scripts/traces.py")
 traces = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(traces)
 
 
 class TraceTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js is optional for the editor mock")
+    def test_two_frames_readonly(self):
+        r = subprocess.run(["node", str(Path(__file__).with_name("trace_frames_mock.js"))],
+                           capture_output=True, timeout=15)
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", errors="replace"))
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -84,3 +93,70 @@ class TraceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "引脚不匹配"):
             traces.add(self.args)
         self.assertFalse(traces.DB.exists())
+
+    def test_frame_rejects_partial_components_and_foreign_source(self):
+        d = self.data
+        d["scope"] = d["sourceScope"] = "frame"
+        count = len(d["pins"])
+        r = d["rectangles"][0]
+        bounds = dict(minX=r["topLeftX"], maxX=r["topLeftX"]+r["width"],
+                      minY=r["topLeftY"]-r["height"], maxY=r["topLeftY"])
+        d["frame"] = dict(index=1, total=2, pagePartCount=count+1,
+                          capturedPartCount=count, bounds=bounds)
+        with self.assertRaisesRegex(ValueError, "源码片段包含框外"):
+            traces.layout_for(d, self.args.anchor, "test", "")
+        d["pins"][self.args.anchor][0]["x"] = bounds["maxX"]+1
+        with self.assertRaisesRegex(ValueError, "图框之外"):
+            traces.layout_for(d, self.args.anchor, "test", "")
+
+    def test_frame_record_exports_only_the_framed_module(self):
+        with closing(sqlite3.connect(TRACE_DB.as_uri()+"?mode=ro", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            row = db.execute("SELECT id,layout,snapshot,source FROM traces WHERE model=? AND "
+                             "json_extract(layout,'$.scope')='frame' ORDER BY id LIMIT 1",
+                             ("IP5306",)).fetchone()
+        self.assertIsNotNone(row)
+        layout = json.loads(row["layout"])
+        snapshot = json.loads(row["snapshot"])
+        self.assertEqual(layout["scope"], "frame")
+        self.assertEqual(snapshot["scope"], "frame")
+        self.assertEqual(layout["frame"], snapshot["frame"])
+        self.assertEqual(layout["frame"]["index"], 2)
+        self.assertEqual(layout["frame"]["total"], 2)
+        self.assertEqual(layout["frame"]["bounds"], {"minX":345,"minY":510,"maxX":865,"maxY":810})
+        self.assertEqual((layout["frame"]["pagePartCount"], layout["frame"]["capturedPartCount"]), (21, 17))
+        self.assertEqual(len(layout["components"]), 17)
+        self.assertEqual(len(snapshot["netlist"]), 17)
+        self.assertNotIn("PCA9555PW(UMW)", {p["mpn"] for p in layout["components"]})
+        self.assertIn("PCA9555PW(UMW)", row["source"])
+        out = self.root/"frame-export"
+        with patch.object(traces, "DB", TRACE_DB), redirect_stdout(io.StringIO()):
+            traces.read(SimpleNamespace(command="export", id=row["id"], out=out))
+        exported = json.loads((out/"layout.json").read_text(encoding="utf-8"))
+        self.assertEqual(exported["frame"], layout["frame"])
+        self.assertEqual((out/"page-source.txt").read_text(encoding="utf-8"), row["source"])
+
+    def test_capture_forwards_frame_without_refs_and_derives_anchor(self):
+        with closing(sqlite3.connect(TRACE_DB.as_uri()+"?mode=ro", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            row = db.execute("SELECT snapshot,source,preview_png FROM traces WHERE model=? AND "
+                             "json_extract(layout,'$.scope')='frame' ORDER BY id LIMIT 1",
+                             ("IP5306",)).fetchone()
+        self.assertIsNotNone(row)
+        data = json.loads(row["snapshot"])
+        data.update(source=row["source"], png=base64.b64encode(row["preview_png"]).decode())
+        result = SimpleNamespace(returncode=0, stdout=json.dumps(dict(ok=True, value=data)).encode())
+        args = SimpleNamespace(out=self.root/"frame-capture", session="test", project="仿真",
+                               board="功能芯片", schematic="Schematic5", page="P1",
+                               refs=None, frame=2, region=None, cli="lceda-pro")
+        with patch.object(traces.subprocess, "run", return_value=result) as run, \
+                redirect_stdout(io.StringIO()) as output:
+            traces.capture(args)
+        command = run.call_args.args[0]
+        payload = json.loads(command[command.index("--args")+1])
+        self.assertEqual(payload["frame"], 2)
+        self.assertNotIn("refs", payload)
+        summary = json.loads(output.getvalue())
+        self.assertEqual((summary["scope"], summary["frame"]["index"], summary["frame"]["total"]), ("frame", 2, 2))
+        self.assertEqual(len(summary["components"]), 17)
+        self.assertTrue((args.out/"capture.json").exists())

@@ -12,6 +12,7 @@ from pathlib import Path
 import batch_plan
 import design_check
 import eda_tools
+import review_card
 
 HERE = Path(__file__).resolve().parent
 
@@ -33,7 +34,7 @@ def symbol_program(job):
             "\nconst job=JSON.parse(" + json.dumps(data) + ");\nreturn await symbolData(job.plan,job.hints);")
 
 
-def checked_client(args):
+def checked_client(args, with_version=False):
     exe = shutil.which(args.cli)
     if not exe:
         raise ValueError("未找到 EDA 客户端")
@@ -51,20 +52,32 @@ def checked_client(args):
         raise ValueError("请检查嘉立创 EDA 客户端与运行端版本")
     if not any(s["sessionId"] == args.session and s.get("status") == "alive" for s in sessions):
         raise ValueError("目标会话已关闭或不可用，请重新核对活动工程与图页，不自动更换会话")
-    return exe
+    return (exe, edition, build) if with_version else exe
 
 
 def invoke(job, args):
+    if getattr(args,"mode",None) in ("draw", "place", "resume", "create"):
+        review_card.verify(job, args)
     exe = checked_client(args)
     options = dict(project=args.project, page=args.page, mode=args.mode, shared=args.share)
+    if getattr(args,"new_page",None):
+        options["newPageParent"] = args.new_page
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "batch.js"
-        path.write_text(symbol_program(job) if args.mode == "auto" else program(job), encoding="utf-8")
+        if args.mode == "create":
+            if not options.get("newPageParent") or options["page"]:
+                raise ValueError("新建图页需要已确认的原理图，图页 ID 须留空")
+            options.update(projectName=job["plan"]["project"], pageName=job["plan"]["page"],
+                           refs=list(job["plan"]["components"]), nets=list(job["layout"]["nets"]))
+            script = (HERE / "new_page.js").read_text(encoding="utf-8")
+        else:
+            script = symbol_program(job) if args.mode == "auto" else program(job)
+        path.write_text(script, encoding="utf-8")
         try:
             return eda_tools.query(exe, "invoke", "--session", args.session, "--code-file", path.as_posix(),
                                    "--args", json.dumps(options), "--timeout", "240000", timeout=260)
         except Exception:
-            if args.mode in ("draw", "place", "resume"):
+            if args.mode in ("draw", "place", "resume", "create"):
                 print("操作可能部分生效或仍在运行。先核实执行状态并回读图页，禁止自动重试。", file=sys.stderr)
             raise
 
@@ -114,6 +127,7 @@ def main():
         parser.add_argument("--"+key, help="目标实际 ID")
     parser.add_argument("--share", nargs="+", default=[], help="已确认共用的跨页网络")
     parser.add_argument("--out", type=Path, help="新的输出目录，以目录名作为文件前缀")
+    review_card.arguments(parser)
     args = parser.parse_args()
     source = design_check.load_plan(args.plan)
     drawing = design_check.load(args.layout) if args.layout else None
@@ -166,6 +180,15 @@ def main():
                    groups=len(layout["wires"]), labels=sum(bool(n) for n in layout["wireNets"]),
                    layoutWarningCount=len(warnings), layoutWarnings=warnings if args.mode=="check" else warnings[:3],
                    terminals=len(layout["terminals"]))
+    if args.mode == "check":
+        if args.out:
+            args.out.mkdir(parents=True,exist_ok=False)
+            summary["review"] = review_card.save(args.out,job,args)
+        else:
+            info = review_card.card(job,args)
+            summary["review"] = dict(version=info["version"], action=info["action"])
+    if args.mode == "draw":
+        review_card.verify(job,args)
     if args.mode != "check":
         if args.mode != "probe":
             if not args.out or not args.out.name:

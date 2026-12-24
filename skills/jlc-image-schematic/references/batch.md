@@ -1,5 +1,9 @@
 # 单图页批量绘制
 
+新芯片优先使用[统一准备、确认和续画](chip-flow.md)。它复用本页的计划、布局、实时检查和导出。下文分步命令可用于单独诊断或正式模块复用。统一入口只在本人确认后按指定父原理图创建并打开新页。
+
+先按[方案选择卡](review-card.md)展示 check 的方案和预览。下文 `$userReply` 只能取自本次本人明确点击或发送的完整确认语，不可自行生成。核对目标 UUID、网络、位号和缺货情况后再请本人确认。
+
 适用嘉立创 EDA 专业版、普通器件、正交导线和独立图页。命令从仓库根目录运行，Python 3.10+，配套两个 Skill 目录保持相邻。检查本机客户端与接口版本，先确认本次功能、物料、跨页网络、工程及图页。切换图页、编辑图纸须等当前命令结束。脚本不会打开图页、切换工程或清空原图。
 
 ## 选用输入
@@ -33,7 +37,8 @@ python -X utf8 -B $lib lookup STM32F103C8T6 ESP32-S3R8 --out tmp/mcu-review
 
 ```powershell
 $selection = @('STM32F103C8T6','--function','SWD','--version','1','--at','400','480','--share','GND','--net-prefix','A_')
-python -X utf8 -B $reuse check @selection --used U23 C263 --out tmp/f103-review
+$target = @('--session',$session,'--project',$projectUUID,'--page',$pageUUID,'--project-name',$projectName,'--page-name',$pageName)
+python -X utf8 -B $reuse check @selection @target --used U23 C263 --out tmp/f103-review
 ```
 
 离线检查的 `--used` 可选。复核 `module.json` 中的来源、位号映射和布局提示，`batch-input.json` 含完整计划。原始预览保留旧位号和网名。使用前缀时尤其要检查文字宽度。不共用任何网络时省略 `--share`。共用网名填原模块中的准确名称。绘制时会拒绝未经确认的跨页同名网。
@@ -42,7 +47,7 @@ python -X utf8 -B $reuse check @selection --used U23 C263 --out tmp/f103-review
 
 ```powershell
 $target = @('--session',$session,'--project',$projectUUID,'--page',$pageUUID,'--project-name',$projectName,'--page-name',$pageName)
-python -X utf8 -B $reuse draw @selection @target --out output/f103-run
+python -X utf8 -B $reuse draw @selection @target --reply $userReply --out output/f103-run
 ```
 
 脚本先检查空白页、读取全工程已用位号和原有连接，再重排、预检并保存检查点。器件和符号按需去重，最多并发 4 个只读查询。放置、接线、校验、保存按顺序执行。每轮耗时记在 `timings.jsonl`，单位为毫秒。`totalMs` 是本次脚本执行用时，`edaStagesMs` 已计入 `edaInvocationMs`。这些计时不含 AI 查资料、生成方案和等待回复的时间。结果在 `result/`，包含逐脚计划、BOM、装配 BOM、网表、DRC、预览和设计依据。
@@ -94,7 +99,7 @@ python -X utf8 -B $batch check $design --layout "$folder/layout.json"
 | --- | --- |
 | models、footprints、specs | 按位号指定精确型号、封装和已核实规格。同编号多条记录时先消除歧义。 |
 | anchor、rotations | 主器件位号和个别器件的固定角度。默认优先选 U 类多脚器件。 |
-| rails | 按网名设 Power、Ground 或 Signal。常用电源与地名会自动识别，特殊电源要明确指定。 |
+| rails | 逐脚计划和偏好文件都可显式设 Power、Ground 或 Signal。偏好优先。自动识别 XL1509_12V、IP53_VIN、XL1509_GND 等带前缀的网名。特殊电源和容易混淆的信号要明确指定。 |
 | area | 可用范围 [左,下,右,上]，默认 [50,100,1100,785]，单位为 10 mil。 |
 
 脚本按连接关系选择主芯片周边位置，参考引脚出线方向旋转阻容，保留成对信号的支路关系。引脚、文字估计范围及其他导线作为障碍，正交搜索优先减少折弯。仅使用计划已有的网络标签，@ 内部网必须实体连通。供电和无源器件地采用电源符号，拥挤的芯片地可直接用标签。NC 不接线，DNP 留位。
@@ -122,15 +127,15 @@ python -X utf8 -B $batch catalog $design --layout $draft @target --out $newLayou
 # 新设计用自己的设计计划和完整布局。复用时改用下一行的库计划。
 $job = @($design,'--layout',$newLayout)
 # $job = @($pulledPlan,'--project-name',$projectName,'--page-name',$pageName)
-python -X utf8 -B $batch check @job
+python -X utf8 -B $batch check @job @target --share 3V3 GND --out tmp/本次方案
 # 可选在线只读预检，示例只允许已确认的 3V3 和 GND 跨页共用。
 python -X utf8 -B $batch probe @job @target --share 3V3 GND
 # 确认方案且预检无误后，只运行一次写入命令。输出目录须全新。
-python -X utf8 -B $batch draw @job @target --share 3V3 GND --out output/本次版本
+python -X utf8 -B $batch draw @job @target --share 3V3 GND --reply $userReply --out output/本次版本
 # 对已经完成、位置和计划一致的独立图页可单独只读检查，无须重画。
 python -X utf8 -B $batch export @job @target --out output/复核版本
 ```
 
-- `draw` 内置 `probe` 检查，通常直接执行 draw 即可。先核实工程名、图页名及 UUID、空白页、位号、跨页网名、精确库器件与预计引脚。再批量放置、确认实际实例引脚、写入 NC/DNP、分组布线、放置标签和端口，显式保存前后检查网表、严格 DRC 和重叠。用户未指定共用网名时省略 `--share`。不要通过自动添加所有冲突网络来跳过确认。
+- `draw` 内置 `probe` 检查。先完成方案核对。核实工程名、图页名及 UUID、空白页、位号、跨页网名、精确库器件与预计引脚。再批量放置、确认实际实例引脚、写入 NC/DNP、分组布线、放置标签和端口，显式保存前后检查网表、严格 DRC 和重叠。用户未指定共用网名时省略 `--share`。不要通过自动添加所有冲突网络来跳过确认。
 - 只把命令摘要送入对话。导出目录以目录名为文件前缀，含设计计划和依据、完整与装配 BOM、网表、DRC、整页图和局部图。另存 `batch-input.json` 供排查。预览只需先看局部图和涉及的警告。保留原始计划及布局用于再次复核。检查前后端标签和 DNP 显示，确认无多余线头、文字重叠，并按 Skill 统计用量。
 - 退出码非零时检查报错并停止后续命令。EDA 操作不是原子事务，Source 可能已落盘，CLI 超时后脚本还可能运行。确认调用结束后只读核实图页。完整图用 export，部分完成时只补缺失项。不要自动重试、清页、覆盖旧目录或自动入库。
