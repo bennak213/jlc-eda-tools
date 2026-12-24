@@ -52,6 +52,9 @@ def layout_warnings(layout):
 def expand(plan, drawing):
     """Only expand explicit orthogonal paths and stubs. No guessed pin locations."""
     parts, positions, names, rows = [], {}, {}, []
+    display_names = drawing.get("displayNames", {})
+    require(isinstance(display_names, dict) and set(display_names) <= set(drawing["parts"])
+            and all(isinstance(v, str) and v.strip() for v in display_names.values()), "显示名称或位号无效")
     for ref, (name, footprint, x, y, rotation, pins) in drawing["parts"].items():
         data = plan["components"][ref]
         if isinstance(pins, list):
@@ -64,6 +67,8 @@ def expand(plan, drawing):
             geometry.append(dict(number=num, x=pos[0], y=pos[1]))
         parts.append(dict(ref=ref, name=name, footprint=footprint, x=x, y=y, rotation=rotation,
                           lcsc=data["code"], pins=geometry, attributes=drawing.get("attributes", {}).get(ref, [])))
+        if ref in display_names:
+            parts[-1]["nameExpression"] = display_names[ref]
         rows.append({"位号": ref, "型号": name, "立创编号": data["code"],
                      "规格": drawing.get("specs", {}).get(ref, data.get("spec", ""))})
 

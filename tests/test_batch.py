@@ -43,6 +43,15 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(layout["wireNets"].count("RS485_DIR"), 1)
         self.assertIn([[615, 510, 615, 510]], layout["wires"])
 
+    def test_visible_value_preserves_catalog_binding(self):
+        self.drawing["displayNames"] = {"C21":"100nF"}
+        part = next(c for c in self.compile()["layout"]["components"] if c["ref"]=="C21")
+        self.assertEqual((part["nameExpression"],part["lcsc"],part["name"]),
+                         ("100nF","C1591","CL10B104KB8NNNC"))
+        self.drawing["displayNames"]["C99"] = "100nF"
+        with self.assertRaisesRegex(ValueError, "显示名称"):
+            self.compile()
+
     def test_closed_session_never_invoked(self):
         bridge = dict(connected=True, versionMatch=True, bridgeVersion="test")
         sessions = [dict(sessionId="old",status="closed"), dict(sessionId="another",status="alive")]

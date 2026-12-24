@@ -186,6 +186,31 @@ class Pipeline(unittest.TestCase):
                     self.execute("draw",self.out,"--session","s","--reply",action)
             self.assertEqual(call.call_count,1)
 
+    def test_continue_after_new_page_ack_only_if_guarded_inventory_passes(self):
+        action = self.prepare("--new-page","S")
+        draw = ["draw",self.out,"--session","s","--reply",action]
+        recover = [*draw,"--created-page","X","--pause-after-placement"]
+        modes = []
+        def check(job, opts):
+            modes.append(opts.mode)
+            self.assertEqual((opts.page,opts.new_page),("X","S"))
+            if opts.mode=="inventory":
+                return dict(used=[],baseline="[]")
+            return dict(paused=True,parts=6)
+        with patch.object(flow.batch,"invoke",side_effect=TimeoutError):
+            with self.assertRaisesRegex(ValueError,"创建"):
+                self.execute(*recover)
+            with self.assertRaises(TimeoutError):
+                self.execute(*draw)
+        with patch.object(flow.batch,"invoke",side_effect=ValueError("非目标空白页")):
+            with self.assertRaisesRegex(ValueError,"空白页"):
+                self.execute(*recover)
+            self.assertFalse((self.out/"created.json").exists())
+        with patch.object(flow.batch,"invoke",side_effect=check):
+            self.assertTrue(self.execute(*recover)["paused"])
+            self.assertEqual(modes,["inventory","place"])
+            self.assertEqual(flow.design_check.load(self.out/"created.json")["page"],"X")
+
     def test_auto_layout_and_reference_anchors(self):
         self.data.update(symbols=str(SKILL/"assets/auto-symbols.json"),hints=str(SKILL/"assets/auto-hints.json"))
         del self.data["layout"]

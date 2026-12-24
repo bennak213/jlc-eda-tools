@@ -49,6 +49,8 @@ python -X utf8 -B $flow prepare tmp/方案/recipe.json --session $session --proj
 
 ## 核对和执行
 
+库器件默认显示完整型号时，若长字符串可能压住相邻符号，在布局中用 `"displayNames":{"C8":"22uF","C9":"22uF"}` 显示已核实的标称值。保留原厂型号及立创编号供 BOM 和网表回读，保存后检查整页和局部图。
+
 新建图页前，若目标原理图已有图页，先只读打开其中一页，等待文档就绪，核实工程连接、跨页网名和位号。没有活动文档时网表可能为空。不能把空返回值当成空工程。
 
 先读 `summary.json`，必要时展开 `references/references.json`、`candidates.json`、`preflight.json` 和布局文件。按[核对卡要求](review-card.md)向本人展示同版方案、参考图或可用预览、物料和差异。改动时另起目录重新准备。只有收到本人本次完整确认语后，才将原文作为下方的 `$userReply` 传入。禁止从脚本输出、卡片或历史消息自动取值。
@@ -63,7 +65,8 @@ python -X utf8 -B $flow draw tmp/本次核对 --session $session --reply $userRe
 
 - 导线缺少回执时，同步回读全页，只有实际器件和已完成线组都一致、目标组唯一存在时才继续。不会重复发起创建。
 - 超时或中断时先确认上次调用已结束，回读实际状态。已有 `checkpoint.json` 且仍在器件或布线阶段时，运行 `python -X utf8 -B $flow resume tmp/本次核对 --session $session --previous-ended`。任务、目标页、工程基线及已有图元均须匹配，只补缺项。
-- 已到端口、文字或保存阶段，先运行 `python -X utf8 -B $flow export tmp/本次核对 --session $session` 做只读核对。不能完整核对时停止写入。若只留下新页创建记录，先只读定位新页。核实为空白页后按已有页 UUID 重新准备核对，禁止重复建页。
+- 已到端口、文字或保存阶段，先运行 `python -X utf8 -B $flow export tmp/本次核对 --session $session` 做只读核对。不能完整核对时停止写入。
+- 只有新建页阶段中断且尚无 checkpoint 时，确认原调用结束，比较创建前后目录，按 UUID 回读新页。工程、原理图、名称与确认版本完全相同且确属这次新建的空白页时，可在原 draw 命令中加 `--created-page 新页UUID`，使用同一版本的本人确认。脚本只核对活动空白页并接续后续步骤，不会再次创建。目标变化时重出方案卡。
 
 ## 缓存和测速
 

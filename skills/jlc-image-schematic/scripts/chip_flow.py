@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import sys
-import tempfile
+import uuid
 from time import perf_counter
 from types import SimpleNamespace
 
@@ -229,13 +229,23 @@ def run_task(args):
             raise ValueError("核对版本不一致")
         if checkpoint.exists():
             raise ValueError("已有写入记录，确认先前调用结束后使用 resume 或 export")
-        if opts.new_page:
+        if args.created_page:
+            if not opts.new_page or not (folder / "creation-started.json").is_file():
+                raise ValueError("仅允许接续本次已启动的新页创建")
+            if design_check.load(folder / "creation-started.json") != dict(version=record["version"]):
+                raise ValueError("创建记录与本次确认不符")
+            opts.page = args.created_page
+            if (folder / "created.json").exists() and design_check.load(folder / "created.json") != dict(
+                    project=opts.project, page=opts.page):
+                raise ValueError("新建图页 ID 已改变")
+        elif opts.new_page:
             # A timeout during page creation must never cause a second creation.
             if (folder / "creation-started.json").exists():
                 raise FileExistsError("已有新页创建记录，先只读核对实际图页，禁止再次建页")
             batch.write_json(folder / "creation-started.json", dict(version=record["version"]))
             opts.mode = "create"
-            created = batch.invoke(job, opts)
+            with timed(times, "create"):
+                created = batch.invoke(job, opts)
             if not created.get("page") or created["project"] != opts.project:
                 raise ValueError("新页创建结果待核对")
             opts.page = created["page"]
@@ -243,6 +253,9 @@ def run_task(args):
         opts.mode = "inventory"
         with timed(times, "inventory"):
             inventory = batch.invoke(job, opts)
+        if args.created_page and not (folder / "created.json").exists():
+            # The guarded inventory call checked the UUID, parent, page name and blank canvas.
+            batch.write_json(folder / "created.json", dict(project=opts.project, page=opts.page))
         used = {r.upper() for r in inventory["used"]}
         conflict = [r for r in job["plan"]["components"] if r.upper() in used]
         if conflict:
@@ -270,8 +283,9 @@ def run_task(args):
         return dict(paused=True, page=opts.page, ms=times, parts=result["parts"])
     if result.get("saved") is not (opts.mode != "export"):
         raise ValueError("未确认保存状态，请只读回读")
-    with timed(times, "localExport"), tempfile.TemporaryDirectory(dir=folder) as tmp:
-        payload = Path(tmp) / "export"
+    with timed(times, "localExport"):
+        # Inherit the workspace ACL. Windows keeps the ACL on a renamed directory.
+        payload = folder / ("export-" + uuid.uuid4().hex)
         payload.mkdir()
         batch.export(job, result, payload / "schematic")
         payload.rename(folder / "result")
@@ -306,6 +320,7 @@ def parser():
             cmd.add_argument("folder", type=Path)
         if mode=="draw":
             cmd.add_argument("--reply", required=True)
+            cmd.add_argument("--created-page", help="创建中断后经回读核实的本次新页 UUID，仍须原确认及空白页检查")
             cmd.add_argument("--pause-after-placement", action="store_true")
         if mode=="resume":
             cmd.add_argument("--previous-ended", action="store_true")

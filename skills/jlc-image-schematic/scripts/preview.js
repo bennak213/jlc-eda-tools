@@ -83,7 +83,9 @@ if (region) {
     for (const flag of objects.filter(o=>["netflag","netport"].includes(o.componentType))) {
         const k = key(flag.x,flag.y);
         if (pins.has(k) || ends.has(k)) {
-            point(flag.x,flag.y,15,24);
+            // A net port's text starts beyond the arrow, away from the wire anchor.
+            const margin = flag.componentType==="netport" ? 54 + 6*String(flag.net || flag.name || "").length : 24;
+            point(flag.x,flag.y,margin,24);
             label(flag,flag.net);
         }
     }

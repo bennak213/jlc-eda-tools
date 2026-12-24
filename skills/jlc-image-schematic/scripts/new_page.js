@@ -27,20 +27,29 @@ if ((await target()).sheet.uuid!==sheet.uuid) throw Error("原理图已改变");
 const page=await S.createSchematicPage(sheet.uuid);
 if (!page || pages.some(p=>p.uuid===page) || !await P.waitForReady(project,15000))
     throw Error("新图页 ID 或工程状态待核对");
-async function verify(named) {
+async function verifiedPage() {
     const now=await target();
     const p=now.sheet.page.find(p=>p.uuid===page);
     if (now.sheet.uuid!==sheet.uuid || !p || p.parentSchematicUuid!==sheet.uuid ||
-        (named && p.name!==pageName) || now.pages.some(o=>o.name===pageName && o.uuid!==page))
+        now.pages.some(o=>o.name===pageName && o.uuid!==page))
         throw Error("图页所属或名称冲突，请只读核对");
+    return p;
 }
-await verify(false);
-if (!await S.modifySchematicPageName(page,pageName) || !await P.waitForReady(project,15000))
-    throw Error("新页命名或等待失败");
-await verify(true);
+await verifiedPage();
 const tab=await E.openDocument(page);
 if (!tab || !await E.waitForDocumentReady(tab,30000) || !await E.activateDocument(tab))
     throw Error("新页未就绪或无法激活，请核对实际图页");
 const active=await eda.dmt_SelectControl.getCurrentDocumentInfo();
 if (active?.uuid!==page || active.parentProjectUuid!==project) throw Error("活动图页不匹配");
+if ((await verifiedPage()).name!==pageName) {
+    const ok=await S.modifySchematicPageName(page,pageName);
+    // The tree may still show the temporary page name after a successful response.
+    for (let i=0;i<12;i++) {
+        if (!await P.waitForReady(project,15000)) break;
+        if ((await verifiedPage()).name===pageName) return {project,page};
+        if (!ok) break;
+        await E.waitForDocumentReady(page,2000);
+    }
+    throw Error("新页名称待回读，禁止重复创建。请核对 UUID "+page);
+}
 return {project,page};

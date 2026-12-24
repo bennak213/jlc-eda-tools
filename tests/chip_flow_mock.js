@@ -17,21 +17,29 @@ async function run() {
     }}},{args:{terms:["C1","C1","C2"]}});
     assert.equal(calls,2);
     assert.equal(searchResult.res.C1.rows[0].p,"pkg");
-    for (const state of ["wrong","duplicate","exists","net","used","closed","empty","ok"]) {
+    for (const state of ["wrong","duplicate","exists","net","used","closed","empty","stale","ok"]) {
         const pages=[{name:state==="exists"?"target":"P2",uuid:"old"}];
         const sheet={uuid:"sheet",name:"S",parentProjectUuid:"P",page:pages};
         const components=[{props:{Designator:state==="used"?"u1":"R2"},pinInfoMap:[{net:state==="net"?"P_5V":"OTHER"}]}];
-        let count=0;
+        let count=0, ready=false, delay=0;
         const eda={
-            dmt_Project:{getCurrentProjectInfo:()=>({uuid:state==="wrong"?"Q":"P",friendlyName:"test"}),waitForReady:()=>true},
+            dmt_Project:{getCurrentProjectInfo:()=>({uuid:state==="wrong"?"Q":"P",friendlyName:"test"}),waitForReady:()=>{
+                if(delay && --delay===0) pages[1].name="target";
+                return true;
+            }},
             dmt_Schematic:{getAllSchematicsInfo:()=>state==="duplicate"?[sheet,sheet]:[sheet],
                 createSchematicPage:id=>{count++;pages.push({uuid:"new",parentSchematicUuid:id});return "new";},
-                modifySchematicPageName:(id,name)=>{pages.find(p=>p.uuid===id).name=name;return true;}},
+                modifySchematicPageName:(id,name)=>{
+                    assert(ready);
+                    if(state==="stale") delay=3;
+                    else pages.find(p=>p.uuid===id).name=name;
+                    return true;
+                }},
             sch_Netlist:{getNetlist:()=>state==="empty"?"":JSON.stringify({components})},
-            dmt_EditorControl:{openDocument:id=>id,waitForDocumentReady:()=>true,activateDocument:()=>true},
+            dmt_EditorControl:{openDocument:id=>id,waitForDocumentReady:()=>{ready=true;return true;},activateDocument:()=>true},
             dmt_SelectControl:{getCurrentDocumentInfo:()=>state==="closed"?null:{uuid:count?"new":"old",parentProjectUuid:"P"}}
         };
-        if (state==="ok") {
+        if (state==="ok" || state==="stale") {
             assert.deepEqual(await create(eda,{args}),{project:"P",page:"new"});
             assert.equal(count,1);
         } else {
