@@ -1,0 +1,190 @@
+{
+  "project": "仿真",
+  "page": "TPS63070RNMR",
+  "pageUuid": "b37279fe88929da8",
+  "schematic": "Schematic3",
+  "components": {
+    "U630": {
+      "code": "C109322",
+      "mpn": "TPS63070RNMR",
+      "manufacturer": "TI(德州仪器)",
+      "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N5",
+        "2": "T630_PG",
+        "3": "$8N7",
+        "4": "T630_GND",
+        "5": "$8N10",
+        "6": "",
+        "7": "T630_5V",
+        "9": "$8N2",
+        "10": "T630_GND",
+        "11": "$8N1",
+        "12": "T630_VIN",
+        "14": "$8N5",
+        "15": "T630_GND"
+      }
+    },
+    "L630": {
+      "code": "C3033018",
+      "mpn": "XFL4020-152MEC",
+      "manufacturer": "Coilcraft(线艺)",
+      "footprint": "IND-SMD_L4.0-W4.0-A",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N1",
+        "2": "$8N2"
+      }
+    },
+    "C630": {
+      "code": "C42407631",
+      "mpn": "GRM21BC71E106ME11L",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C631": {
+      "code": "C42407631",
+      "mpn": "GRM21BC71E106ME11L",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C632": {
+      "code": "C7467055",
+      "mpn": "FCC0603X106M250CT",
+      "manufacturer": "FOJAN(富捷)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C633": {
+      "code": "C7467055",
+      "mpn": "FCC0603X106M250CT",
+      "manufacturer": "FOJAN(富捷)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C634": {
+      "code": "C258782",
+      "mpn": "GRM21BC81C226ME44L",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C635": {
+      "code": "C258782",
+      "mpn": "GRM21BC81C226ME44L",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C636": {
+      "code": "C258782",
+      "mpn": "GRM21BC81C226ME44L",
+      "manufacturer": "muRata(村田)",
+      "footprint": "C0805",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C637": {
+      "code": "C3012381",
+      "mpn": "CSA0603X7R104K500JT",
+      "manufacturer": "HRE(芯声)",
+      "footprint": "C0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_GND",
+        "2": "$8N7"
+      }
+    },
+    "R630": {
+      "code": "C25822",
+      "mpn": "0603WAF6803T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N10",
+        "2": "T630_5V"
+      }
+    },
+    "R631": {
+      "code": "C22795",
+      "mpn": "0603WAF1303T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N10",
+        "2": "T630_GND"
+      }
+    },
+    "R632": {
+      "code": "C2906980",
+      "mpn": "FRC0603F1003TS",
+      "manufacturer": "FOJAN(富捷)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "T630_PG",
+        "2": "T630_5V"
+      }
+    },
+    "R633": {
+      "code": "C2906982",
+      "mpn": "FRC0603F1002TS",
+      "manufacturer": "FOJAN(富捷)",
+      "footprint": "R0603",
+      "bom": "yes",
+      "pcb": "yes",
+      "pins": {
+        "1": "$8N5",
+        "2": "T630_VIN"
+      }
+    }
+  },
+  "noConnect": [
+    "U630.6"
+  ]
+}

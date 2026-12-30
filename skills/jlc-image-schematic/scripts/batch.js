@@ -25,19 +25,29 @@ async function sync() {
     await guard();
 }
 await guard();
-ensure(["catalog","draw","probe","export","inventory","resume","place"].includes(mode), "未知操作");
+ensure(["catalog","draw","probe","export","inventory","inspect","resume","place"].includes(mode), "未知操作");
 const owner = await eda.dmt_Project.getCurrentProjectInfo();
 ensure(owner.uuid === project && owner.friendlyName === plan.project, "计划工程名或 UUID 不匹配");
 const sheet = (await eda.dmt_Schematic.getAllSchematicsInfo()).find(s =>
     s.parentProjectUuid === project && s.page.some(p => p.uuid === page && p.name === plan.page));
 ensure(sheet, "图页名或 UUID 不匹配");
 if (__CLI__.args.newPageParent) ensure(sheet.name === __CLI__.args.newPageParent, "新图页所属原理图与确认方案不符");
+if (input.destination) {
+    const dest=input.destination;
+    const info=await eda.dmt_Schematic.getSchematicPageInfo(page);
+    const data=info.titleBlockData;
+    ensure(sheet.uuid===dest.sheet && sheet.name===dest.schematic && sheet.parentBoardName===dest.board &&
+        Number(data?.Width?.value)===dest.width && Number(data?.Height?.value)===dest.height &&
+        String(data?.["Title Block Position"]?.value)===dest.titlePosition,
+        "目标板、原理图或图纸尺寸已变化，请重新核对");
+}
 const id = {projectId:project, schematicName:sheet.name, pageName:plan.page};
 await sync();
 if (mode==="catalog") {
     const items = Object.keys(layout.parts).map(ref=>{
         const [x,y,rotation] = layout.parts[ref];
-        return {c:{ref,name:layout.models?.[ref],footprint:layout.footprints?.[ref]},x,y,rotation};
+        return {c:{ref,name:layout.models?.[ref],footprint:layout.footprints?.[ref],
+                   symbolCopy:layout.symbolCopies?.[ref]},x,y,rotation};
     });
     await catalog(items,expected);
     const parts = {};
@@ -56,7 +66,18 @@ const source = eda.sch_SourcePrimitiveComponent;
 const attributes = eda.sch_PrimitiveAttribute;
 const wire = eda.sch_PrimitiveWire;
 const readBoard = async () => Object.values(JSON.parse(await eda.sch_Netlist.getNetlist("JLCEDA")).components);
-const geometry = async primitiveId => value(await eda.sch_SourcePin.getGeometry({...id,primitiveId}));
+async function geometry(primitiveId,inst) {
+    const pins=value(await eda.sch_SourcePin.getGeometry({...id,primitiveId}));
+    if (pins.length || !inst.c.symbolCopy || inst.sub) return pins;
+    // Some renamed single-part symbols keep the original subpart name.
+    // SourcePin then reports an empty array even after persistence. Read
+    // the placed pins directly, retaining the same strict checkPins gate.
+    await sync();
+    const visible=await component.getAllPinsByPrimitiveId(primitiveId);
+    ensure(visible?.length && visible.every(p=>p.primitiveId && p.pinName &&
+        p.pinType===inst.c.symbolCopy.pins[p.pinNumber]?.[4]),"副本引脚类型不符 "+inst.c.ref);
+    return visible;
+}
 const instances = layout.components.flatMap(c => (c.subParts || [{}]).map(s => ({
     c, sub:s.subPartName, x:c.x+(s.dx || 0), y:c.y+(s.dy || 0),
     rotation:s.rotation ?? c.rotation ?? 0, mirror:s.mirror ?? c.mirror ?? false,
@@ -87,10 +108,15 @@ async function blank() {
     const elements = value(await eda.sch_Document.getElementsInRegion({...id,region}));
     ensure(!elements.some(e=>e.type!=="Sheet" && e.type!=="DrawingSheet"), "图页含其他图元，请先检查");
 }
-if (mode==="inventory") {
+if (mode==="inventory" || mode==="inspect") {
     await blank();
     const used = [...new Set([...before.map(c=>c.props.Designator),
         ...(await component.getAll("part",true)).map(c=>c.designator)])].filter(Boolean);
+    if (mode==="inspect") {
+        const named = [...new Set(before.flatMap(pinKey).map(p=>p[1]).filter(n=>n && !isAuto(n)))];
+        await guard();
+        return {used,named,schematic:sheet.name};
+    }
     return {used,baseline:boardSignature(before)};
 }
 if (input.baseline !== undefined || recovering) {
@@ -123,7 +149,7 @@ async function readPartial() {
         ensure(inst && !existingParts.has(inst) && p.x===inst.x && p.y===inst.y &&
             p.rotation===inst.rotation && !!p.mirror===inst.mirror && p.supplierId===inst.c.lcsc &&
             p.footprint?.name===inst.c.footprint,"续画时器件与计划不符 "+p.designator);
-        checkPins(inst,await geometry(p.primitiveId));
+        checkPins(inst,await geometry(p.primitiveId,inst));
         existingParts.set(inst,p.primitiveId);
     }
     const planned = new Set(layout.wires.map((g,i)=>wireKey(g.flat(),layout.wireNets[i])));
@@ -143,6 +169,12 @@ function checkPins(inst, pins) {
 }
 async function inspect() {
     await guard();
+    if (layout.frames?.length) {
+        const rects=await eda.sch_PrimitiveRectangle.getAll();
+        const boxes=rects.map(r=>[r.getState_TopLeftX(),r.getState_TopLeftY(),r.getState_Width(),r.getState_Height()]);
+        ensure(boxes.length===layout.frames.length && layout.frames.every(want=>
+            boxes.some(got=>want.every((v,i)=>got[i]===v))),"分框回读与预览不符 "+JSON.stringify(boxes));
+    }
     const parts = await component.getAll("part");
     ensure(parts.length === instances.length, "图页实例数量不符");
     const nc = [];
@@ -151,7 +183,7 @@ async function inspect() {
         const part = parts.find(p=>p.designator===c.ref && (!sub || p.subPartName===sub));
         ensure(part && part.x===x && part.y===y && part.supplierId===c.lcsc &&
                part.footprint?.name===c.footprint, "图页实例或封装不符 "+c.ref);
-        checkPins(inst,await geometry(part.primitiveId));
+        checkPins(inst,await geometry(part.primitiveId,inst));
         const pins = await component.getAllPinsByPrimitiveId(part.primitiveId);
         if (sub) ensure(pins.length===inst.pins.length &&
             pins.every(g=>inst.pins.some(p=>String(g.pinNumber)===String(p.number))), "分部引脚不符 "+c.ref);
@@ -225,17 +257,28 @@ if (mode!=="export") {
         const {c,x,y,rotation,mirror,sub} = inst;
         let primitiveId = existingParts.get(inst);
         if (primitiveId===undefined) {
-            const {libraryUuid,name} = inst.device;
+            const {libraryUuid,placementName} = inst.device;
+            const name = placementName || inst.device.name;
             const opts = {...id,libraryUuid,name,x,y,rotation,mirror,designator:c.ref};
             if (sub) opts.subPartName = sub;
             primitiveId = value(await source.add(opts)).primitiveId;
         }
         inst.primitiveId = primitiveId;
-        const pins = await geometry(primitiveId);
+        const pins = await geometry(primitiveId,inst);
         checkPins(inst,pins);
         for (const pin of pins) if (expected[c.ref].pins[pin.pinNumber]===null) {
             await guard();
-            value(await eda.sch_SourcePin.setNoConnect({...id,primitiveId,pinId:pin.pinId,noConnect:true}));
+            if (pin.pinId!=null) {
+                value(await eda.sch_SourcePin.setNoConnect({...id,primitiveId,pinId:pin.pinId,noConnect:true}));
+            } else {
+                ensure(c.symbolCopy && pin.primitiveId,"副本引脚 ID 缺失 "+c.ref);
+                if (!pin.noConnected) await eda.sch_PrimitivePin.modify(pin,{noConnected:true});
+                await sync();
+                const live=await component.getAllPinsByPrimitiveId(primitiveId);
+                checkPins(inst,live);
+                ensure(live.find(p=>p.primitiveId===pin.primitiveId)?.noConnected,
+                    "副本 NC 回读不符 "+c.ref+"."+pin.pinNumber);
+            }
         }
         for (const a of c.attributes || []) {
             if (sub && a.subPartName!==sub) continue;
@@ -302,11 +345,45 @@ if (mode!=="export") {
     for (const t of layout.terminals) {
         await guard();
         const call = t.kind==="netport" ? "createNetPort" : "createNetFlag";
-        ensure(await component[call](t.type,t.net,t.x,t.y,t.rotation || 0,!!t.mirror),"端口失败 "+t.net);
+        const flag = await component[call](t.type,t.net,t.x,t.y,t.rotation || 0,!!t.mirror);
+        ensure(flag,"端口失败 "+t.net);
+        if (t.nameAt && t.kind==="netflag") {
+            const [x,y,alignMode] = t.nameAt;
+            const fid = flag.getState_PrimitiveId();
+            // In 4.1.128 createNetFlag can reflect a horizontal rotation.
+            // Check the placed flag, then use its state setter before labeling.
+            if (t.rotation===90 || t.rotation===270) {
+                const readFlag=async ()=>(await component.getAll("netflag")).find(f=>
+                    f.primitiveId===fid && f.x===t.x && f.y===t.y && f.net===t.net);
+                await sync();
+                const placedFlag=await readFlag();
+                ensure(placedFlag,"未找到水平电源符号 "+t.net);
+                if (placedFlag.rotation!==t.rotation) {
+                    await guard();
+                    await placedFlag.setState_Rotation(t.rotation).done();
+                    await sync();
+                    ensure((await readFlag())?.rotation===t.rotation,"电源方向不符 "+t.net);
+                }
+            }
+            const readName = async () => (await attributes.getAll(fid)).find(a=>a.key==="Name" && a.value===t.net);
+            const matches = a=>a && a.x===x && a.y===y && a.alignMode===alignMode && !a.rotation && a.valueVisible;
+            const a = await readName();
+            ensure(a,"未找到电源网名 "+t.net);
+            if (!matches(a)) {
+                await guard();
+                ensure(await attributes.modify(a.primitiveId,{x,y,alignMode,rotation:0,valueVisible:true}) &&
+                       matches(await readName()),"电源网名位置不符 "+t.net);
+            }
+        }
+    }
+    for (const [x,y,w,h] of layout.frames || []) {
+        await guard();
+        ensure(await eda.sch_PrimitiveRectangle.create(x,y,w,h,0,0,"#252525","none",1),"分框失败");
     }
     for (const t of layout.texts) {
         await guard();
-        ensure(await eda.sch_PrimitiveText.create(t.x,t.y,t.text,t.rotation || 0),"文本失败");
+        const style=t.heading ? ["#252525",null,12,true] : [];
+        ensure(await eda.sch_PrimitiveText.create(t.x,t.y,t.text,t.rotation || 0,...style),"文本失败");
     }
     await sync();
     elapsed("wiringMs");
@@ -323,6 +400,11 @@ const bytes = new Uint8Array(await file.arrayBuffer());
 let binary = "";
 for (let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
 await guard();
-const detail = await renderDetail({args:{project,page,refs,width:1300,padding:22}});
+const boxes=layout.frames;
+const region=boxes?.length ? [
+    Math.min(...boxes.map(f=>f[0]))-8, Math.min(...boxes.map(f=>f[1]-f[3]))-8,
+    Math.max(...boxes.map(f=>f[0]+f[2]))+8, Math.max(...boxes.map(f=>f[1]))+8
+]:undefined;
+const detail = await renderDetail({args:{project,page,refs,region,width:region?2200:1300,padding:22}});
 elapsed("renderMs");
 return {...result,png:btoa(binary),detail:detail.png,saved:writing,timings,recoveredGroups};

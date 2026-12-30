@@ -97,6 +97,20 @@ def load_doc(exe, folder, key, refresh=False):
 
 PROFILES = {
     "preview": PREVIEW_API,
+    "pcb": (
+        "DMT_SelectControl.getCurrentDocumentInfo", "DMT_Pcb.getAllPcbsInfo",
+        "PCB_Layer.getAllLayers", "PCB_Drc.getCurrentRuleConfiguration", "PCB_Drc.check",
+        "PCB_Primitive.findPrimitives", "PCB_Primitive.getPrimitivesBBox",
+        "PCB_PrimitiveComponent.getAll", "PCB_PrimitiveComponent.getAllPinsByPrimitiveId",
+        "IPCB_PrimitivePad.getState_Pad", "PCB_PrimitiveComponent.modify",
+        "IPCB_PrimitivePad.getState_Hole", "IPCB_PrimitivePad.getState_SpecialPad",
+        "IPCB_PrimitiveComponent.getState_Footprint", "IPCB_PrimitiveComponent.getState_AddIntoBom",
+        "PCB_PrimitiveLine.getAll", "PCB_PrimitiveLine.create", "PCB_PrimitiveVia.getAll",
+        "PCB_PrimitiveVia.create", "PCB_PrimitiveRegion.getAll", "PCB_PrimitivePour.getAll",
+        "PCB_PrimitiveFill.getAll", "PCB_PrimitiveArc.getAll", "PCB_PrimitivePolyline.getAll",
+        "PCB_PrimitivePad.getAll", "PCB_Document.getRatlines", "PCB_Document.beginCommandGroup",
+        "PCB_Document.commitCommandGroup", "PCB_Document.rollbackCommandGroup", "PCB_Document.save",
+    ),
     "library": ("LIB_Device.search", "LIB_Symbol.getGeometry"),
     "page": ("DMT_Project", "DMT_SelectControl", "DMT_Schematic",
              "DMT_Schematic.createSchematicPage", "DMT_Schematic.modifySchematicPageName",

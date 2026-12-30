@@ -21,7 +21,11 @@ $inputFiles = @("$skill/assets/design-plan.json", '--layout', "$skill/assets/bat
 python -X utf8 -B $batch check @inputFiles
 ```
 
-`check` 完全离线。预检计划、引脚集合、坐标、正交路径、导线组连通、标签与端口、NC 意外接线。另用 `layoutWarnings` 提醒偏离 5 单位网格的线端、可能的多余线头和指定了位置的标签水平空间不足。文字宽度是估算值，请复核实际预览。预检无法判断功能选择是否正确。
+`check` 默认离线。预检计划、引脚集合、坐标、正交路径、导线组连通、标签与端口、NC 意外接线。`layoutWarnings` 提醒偏离 5 单位网格的线端、多余线头、标签长度不足、文字压线和文字相互重叠。文字边界按可见且位置已知的标注估算。只有本次新画且未指定位置的标签会尝试在原水平线段内避让。预检无法判断功能选择是否正确。
+
+已知目标且有会话时，`batch.py check` 和 `reuse.py check` 加 `--check-target`。脚本核对工程、现有空白页或待建页所属原理图，读取已用位号和已有网名。复用会先自动重排位号，不能同时指定 `--used`。遇到未确认共用的同名网络时停止出卡。检查不会建页、切页或修改工程。绘制时仍按最新工程状态重新检查。
+
+`batch.py check --out` 和 `reuse.py check --out` 生成 `方案核对.md` 与 `review.svg`。摘要中的 `review.preview` 指向本版图，`review.textWarnings` 是文字提示数。橙框用于定位待复核项。图形轮廓、默认标注和库表达式显示值仅作示意，必须用实际 EDA 图复核。
 
 ## 快速复用
 
@@ -38,10 +42,10 @@ python -X utf8 -B $lib lookup STM32F103C8T6 ESP32-S3R8 --out tmp/mcu-review
 ```powershell
 $selection = @('STM32F103C8T6','--function','SWD','--version','1','--at','400','480','--share','GND','--net-prefix','A_')
 $target = @('--session',$session,'--project',$projectUUID,'--page',$pageUUID,'--project-name',$projectName,'--page-name',$pageName)
-python -X utf8 -B $reuse check @selection @target --used U23 C263 --out tmp/f103-review
+python -X utf8 -B $reuse check @selection @target --check-target --out tmp/f103-review
 ```
 
-离线检查的 `--used` 可选。复核 `module.json` 中的来源、位号映射和布局提示，`batch-input.json` 含完整计划。原始预览保留旧位号和网名。使用前缀时尤其要检查文字宽度。不共用任何网络时省略 `--share`。共用网名填原模块中的准确名称。绘制时会拒绝未经确认的跨页同名网。
+离线检查的 `--used` 可选。复核 `module.json` 中的来源、位号映射和布局提示，`batch-input.json` 含完整计划。将本次 `review.svg` 与保留旧位号和网名的 `approved-preview.png` 对照，使用前缀时尤其要检查文字宽度。不共用任何网络时省略 `--share`。共用网名填原模块中的准确名称。绘制时会拒绝未经确认的跨页同名网。
 
 确认方案并核对实际活动图页后，再运行一次写入命令。以下变量取自本次会话和目标图页。所有新任务都使用未占用的目录。
 

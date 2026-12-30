@@ -36,6 +36,11 @@ def obstacles(layout):
             yield box((a["x"], a["y"]), (a["x"], a["y"]))
     for p in layout["terminals"] + layout["texts"]:
         yield box((p["x"], p["y"]), (p["x"], p["y"]))
+        if p.get("nameAt"):
+            x,y,align=p["nameAt"]
+            width=sum(9 if ord(c)>127 else 5 for c in p["net"])
+            left=x if align==2 else x-width if align==8 else x-width/2
+            yield left,y-8,left+width,y+8
     for at in layout["labelAt"]:
         if at:
             yield box(at, at)

@@ -1,5 +1,5 @@
-// Invoked only after review_card.verify for the requested project and parent.
-const {project,projectName,newPageParent,pageName} = __CLI__.args;
+// Inspection ends before the create branch. Only a verified draw may enter it.
+const {project,projectName,newPageParent,pageName,mode} = __CLI__.args;
 const P=eda.dmt_Project, S=eda.dmt_Schematic, E=eda.dmt_EditorControl;
 async function target() {
     const current=await P.getCurrentProjectInfo();
@@ -20,7 +20,20 @@ const raw=sheet.page.length ? await eda.sch_Netlist.getNetlist("JLCEDA") : null;
 if (sheet.page.length && !raw) throw Error("当前文档未返回网表，尚未创建图页");
 const board=raw ? Object.values(JSON.parse(raw).components) : [];
 const used=new Set(board.map(c=>c.props.Designator.toUpperCase()));
+if (sheet.page.length) {
+    for (const c of await eda.sch_PrimitiveComponent.getAll("part",true)) {
+        if (c.designator) used.add(c.designator.toUpperCase());
+    }
+    const active=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    if (active?.uuid!==doc.uuid || active.parentProjectUuid!==project)
+        throw Error("检查期间活动图页改变，未创建图页");
+}
 const named=new Set(board.flatMap(c=>Object.values(c.pinInfoMap).map(p=>p.net)));
+if (mode==="inspect") {
+    if ((await target()).sheet.uuid!==sheet.uuid) throw Error("原理图已改变");
+    return {used:[...used],named:[...named].filter(n=>n && !/^\$\d+N\d+$/.test(n)),schematic:sheet.name};
+}
+if (mode!=="create") throw Error("未知操作，未创建图页");
 if (refs.some(r=>used.has(r.toUpperCase())) || nets.some(n=>named.has(n) && !shared.includes(n)))
     throw Error("跨页位号或独立网名冲突，请先核对");
 if ((await target()).sheet.uuid!==sheet.uuid) throw Error("原理图已改变");

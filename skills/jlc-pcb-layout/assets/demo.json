@@ -1,0 +1,37 @@
+{
+  "unit": "mil",
+  "layers": [1, 2],
+  "box": [0, 0, 850, 490],
+  "rules": {"grid": 10, "width": 8, "clearance": 7, "gap": 12, "edge": 10, "via": [22, 10]},
+  "keepouts": [[350, 210, 450, 360]],
+  "tracks": [],
+  "vias": [],
+  "parts": {
+    "J1": {
+      "footprint": "DEMO-SMD-2", "code": "DEMO1", "x": 100, "y": 240,
+      "layer": 1, "body": [60, 155, 140, 325], "locked": true,
+      "pads": [["1", "DATA", 1, 100, 290, 40, 36, "rect"], ["2", "SENSE_EN", 1, 100, 190, 40, 36, "rect"]]
+    },
+    "R1": {
+      "footprint": "DEMO-R", "code": "DEMO2", "x": 130, "y": 280,
+      "layer": 1, "body": [85, 250, 175, 310], "locked": false,
+      "pads": [["1", "DATA", 1, 105, 280, 28, 30, "rect"], ["2", "UART_TX", 1, 155, 280, 28, 30, "rect"]]
+    },
+    "J2": {
+      "footprint": "DEMO-SMD-1", "code": "DEMO3", "x": 735, "y": 300,
+      "layer": 2, "body": [690, 250, 780, 350], "locked": true,
+      "pads": [["1", "UART_TX", 2, 735, 300, 42, 42, "circle"]]
+    },
+    "TP1": {
+      "footprint": "DEMO-TP", "code": "DEMO4", "x": 730, "y": 100,
+      "layer": 1, "body": [700, 70, 760, 130], "locked": true,
+      "pads": [["1", "SENSE_EN", 1, 730, 100, 32, 32, "circle"]]
+    }
+  },
+  "plan": {
+    "move": {"R1": {"zone": [170, 130, 340, 390], "target": [220, 280], "near": "J1.1"}},
+    "classes": {"DATA": "signal", "UART_TX": "signal"},
+    "route": ["DATA", "UART_TX"],
+    "manualTracks": [["SENSE_EN", 1, 10, 100, 190, 190, 100], ["SENSE_EN", 1, 10, 190, 100, 730, 100]]
+  }
+}

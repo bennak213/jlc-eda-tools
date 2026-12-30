@@ -1,0 +1,183 @@
+{
+  "project": "仿真",
+  "page": "TPS63070RNMR",
+  "components": {
+    "U630": {
+      "code": "C109322",
+      "model": "TPS63070RNMR",
+      "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL",
+      "spec": "TI TPS63070RNMR 可调升降压，VQFN-15",
+      "basis": "TI 第 3 页、图 10，C109322 原封装与符号共用 7、12 脚，已核对原焊盘和符号定义",
+      "pins": {
+        "1": "@en",
+        "2": "T630_PG",
+        "3": "@aux",
+        "4": "T630_GND",
+        "5": "@fb",
+        "6": null,
+        "7": "T630_5V",
+        "9": "@sw2",
+        "10": "T630_GND",
+        "11": "@sw1",
+        "12": "T630_VIN",
+        "14": "@en",
+        "15": "T630_GND"
+      }
+    },
+    "L630": {
+      "code": "C3033018",
+      "model": "XFL4020-152MEC",
+      "footprint": "IND-SMD_L4.0-W4.0-A",
+      "spec": "1.5µH ±20% XFL4020-152MEC",
+      "basis": "TI 表 2，Coilcraft XFL4020-152MEC",
+      "pins": {
+        "1": "@sw1",
+        "2": "@sw2"
+      }
+    },
+    "C630": {
+      "code": "C42407631",
+      "model": "GRM21BC71E106ME11L",
+      "footprint": "C0805",
+      "spec": "10µF 25V X7S 0805",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C631": {
+      "code": "C42407631",
+      "model": "GRM21BC71E106ME11L",
+      "footprint": "C0805",
+      "spec": "10µF 25V X7S 0805",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C632": {
+      "code": "C7467055",
+      "model": "FCC0603X106M250CT",
+      "footprint": "C0603",
+      "spec": "10µF 25V X5R 0603",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_VIN"
+      }
+    },
+    "C633": {
+      "code": "C7467055",
+      "model": "FCC0603X106M250CT",
+      "footprint": "C0603",
+      "spec": "10µF 25V X5R 0603",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C634": {
+      "code": "C258782",
+      "model": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "spec": "22µF 16V X6S 0805",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C635": {
+      "code": "C258782",
+      "model": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "spec": "22µF 16V X6S 0805",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C636": {
+      "code": "C258782",
+      "model": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "spec": "22µF 16V X6S 0805",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "T630_5V"
+      }
+    },
+    "C637": {
+      "code": "C3012381",
+      "model": "CSA0603X7R104K500JT",
+      "footprint": "C0603",
+      "spec": "100nF 50V X7R 0603",
+      "basis": "TI 图 10、表 2，近端 10µF 和 VAUX 100nF 采用常用器件库，储能电容按手册 0805 档",
+      "pins": {
+        "1": "T630_GND",
+        "2": "@aux"
+      }
+    },
+    "R630": {
+      "code": "C25822",
+      "model": "0603WAF6803T5E",
+      "footprint": "R0603",
+      "spec": "680kΩ 1% 0603",
+      "basis": "TI 表 4，5 V 档上臂",
+      "pins": {
+        "1": "@fb",
+        "2": "T630_5V"
+      }
+    },
+    "R631": {
+      "code": "C22795",
+      "model": "0603WAF1303T5E",
+      "footprint": "R0603",
+      "spec": "130kΩ 1% 0603",
+      "basis": "TI 表 4，5 V 档下臂",
+      "pins": {
+        "1": "@fb",
+        "2": "T630_GND"
+      }
+    },
+    "R632": {
+      "code": "C2906980",
+      "model": "FRC0603F1003TS",
+      "footprint": "R0603",
+      "spec": "100kΩ 1% 0603",
+      "basis": "PG 上拉到本页输出，TI 图 10，常用器件",
+      "pins": {
+        "1": "T630_PG",
+        "2": "T630_5V"
+      }
+    },
+    "R633": {
+      "code": "C2906982",
+      "model": "FRC0603F1002TS",
+      "footprint": "R0603",
+      "spec": "10kΩ 1% 0603",
+      "basis": "EN 与 PS/SYNC 共用上拉，TI 图 10，常用器件",
+      "pins": {
+        "1": "@en",
+        "2": "T630_VIN"
+      }
+    }
+  },
+  "unresolved": [],
+  "sources": [
+    "TI SLVSC58B 第 3、16、17 页，图 10、表 2 与表 4，https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+    "Coilcraft XFL4020-152MEC https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xfl/xfl4020/xfl4020-152/",
+    "嘉立创 C109322 原始符号、封装和 13 个逻辑脚，个人库功能符号 E6D0972027"
+  ],
+  "decisions": [
+    "输入 3–5.5 V，目标 5 V / 1 A，TI 表 4 分压 680 kΩ / 130 kΩ，标称约 4.985 V。图页与其他模块不共网。",
+    "EN 和 PS/SYNC 共用 10 kΩ 上拉，默认开启并允许轻载节能。PG 通过 100 kΩ 上拉到输出并引出。VSEL 接地，FB2 标 NC。VAUX 单独接 100 nF。",
+    "C109322 的输出脚 7/8、输入脚 12/13 分别映射到库焊盘号 7、12，保留 13 个符号引脚和原封装。",
+    "按参考图的电容组合绘图，低压起动、满载纹波、有效容值与温升需实测。此图页用于原理图测试。"
+  ]
+}

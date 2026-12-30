@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-key" content="__LOCAL_KEY__"><title>元件助手 · 参考原理图库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307766e'/%3E%3Cpath d='M8 8h16v16H8zM13 13h6v6h-6zM12 5v3m8-3v3M5 12h3m-3 8h3m16 0h3m-3-8h3M12 24v3m8-3v3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/workspace.css">
+<script defer src="/app.js"></script><script defer src="/workspace.js"></script><script defer src="/combination.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="mark" data-icon="chip"></span> 元件助手 <small>LOCAL</small></div>
+  <button class="primary add" id="add"><i data-icon="plus"></i>新增元件</button>
+  <label class="search"><i data-icon="search"></i><input type="search" id="filter" placeholder="搜索板块、型号或编号" aria-label="搜索全部元件"></label>
+  <div class="asidehead">元件板块 <span id="count"></span></div>
+  <div id="parts"></div>
+  <button id="showPicked" aria-controls="selectionPage"><i data-icon="checklist"></i>已选器件<span id="pickedCount" aria-live="polite">0</span></button>
+  <button id="aiSettings"><i data-icon="edit"></i>API 与缓存设置</button>
+  <button id="all"><i data-icon="file"></i>汇总全部元件<i data-icon="down"></i></button>
+</aside>
+<main>
+ <div id="libraryPage">
+  <header><div><i data-icon="stack"></i>元件库 <span> / </span><b id="groupName"></b><span id="divider"> / </span><b id="crumb">资料工作台</b></div>
+    <div><button class="ghost" id="edit"><i data-icon="edit"></i>编辑资料</button>
+    <button class="primary" id="export"><i data-icon="down"></i>导出汇总</button></div>
+  </header>
+  <section id="empty" hidden><span class="mark" id="emptyIcon" data-icon="chip"></span>
+    <h1 id="emptyTitle">从一个芯片型号开始</h1><p id="emptyInfo"></p>
+    <button class="primary" id="first">添加第一个元件</button></section>
+  <article hidden>
+    <div class="identity"><div><div class="titleline"><h1 id="title"></h1><span class="pill" id="code"></span></div>
+      <div id="meta"></div><div id="keyparams" class="keyparams" hidden></div></div>
+      <div class="actions"><button id="search"><i data-icon="globe"></i>联网找图</button><button id="import"><i data-icon="file"></i>导入 PDF</button></div>
+    </div>
+    <nav><button data-tab="figures">参考原理图 <span id="fc"></span></button>
+         <button data-tab="docs">手册与资料 <span id="dc"></span></button>
+         <button data-tab="personal">嘉立创个人库</button></nav>
+    <div id="notices" hidden></div>
+    <div id="panel"></div>
+  </article>
+ </div>
+ <section id="selectionPage" aria-labelledby="selectionTitle" hidden>
+  <header>
+   <div><i data-icon="stack"></i>元件库 <span> / </span><b>已选器件</b></div>
+   <button class="ghost" id="backToLibrary"><i data-icon="back"></i>返回元件库</button>
+  </header>
+  <div class="selectionBody">
+   <div class="selectionHead">
+    <div><h1 id="selectionTitle">已选器件</h1><p id="selectionStats" aria-live="polite"></p></div>
+    <div class="actions">
+     <button class="ghost" id="unpick" disabled>清空选择</button>
+     <button id="openFlow" hidden><i data-icon="stack"></i>联动图</button>
+     <button class="primary" id="combine" disabled><i data-icon="stack"></i>同页放置</button>
+    </div>
+   </div>
+   <div class="paper" id="pickedTable" hidden>
+    <table aria-label="已勾选的器件">
+     <thead><tr><th>器件型号 / 厂商</th><th>立创编号</th><th>封装</th><th>板块</th><th>可用方式</th><th>操作</th></tr></thead>
+     <tbody id="pickedRows"></tbody>
+    </table>
+   </div>
+   <div id="nothingPicked" class="nada">
+    <span class="mark" data-icon="checklist"></span>
+    <h2>还没有勾选器件</h2>
+    <p>在元件列表中勾选多个器件，就能在这里一起查看和放置。</p>
+    <button id="findParts"><i data-icon="search"></i>搜索器件</button>
+   </div>
+   <p id="selectionHint" hidden></p>
+  </div>
+ </section>
+</main>
+<dialog id="modal"><form id="form">
+  <div class="dh"><h2 id="heading"></h2><button class="ghost" id="close" type="button" title="关闭"><i data-icon="close"></i></button></div>
+  <div id="content"></div><div id="formerror" hidden></div>
+  <footer><button type="button" id="cancel">取消</button><button type="submit" class="primary" id="submit"></button></footer>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+<div id="busy" hidden><div><span class="spinner"></span><span id="progress"></span></div></div>
+</body></html>

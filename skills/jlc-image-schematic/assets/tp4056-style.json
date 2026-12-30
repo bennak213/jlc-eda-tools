@@ -1,0 +1,17 @@
+{
+  "code": "C16581",
+  "name": "TP4056-42-ESOP8",
+  "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+  "body": [-50, -75, 50, 75],
+  "pins": {
+    "4": ["VCC", "left", 55],
+    "8": ["CE", "left", 30],
+    "7": ["CHRG#", "left", -20],
+    "6": ["STDBY#", "left", -45],
+    "5": ["BAT", "right", 55],
+    "1": ["TEMP", "right", -20],
+    "2": ["PROG", "right", -45],
+    "3": ["GND", "bottom", 0],
+    "9": ["EP", "bottom", 30]
+  }
+}

@@ -114,6 +114,17 @@ class BatchTests(unittest.TestCase):
                     self.assertEqual(sum(c["dnp"] for c in job["plan"]["components"].values()),3)
 
     @unittest.skipUnless(shutil.which("node"), "需要 Node.js 模拟 EDA")
+    def test_destination_and_frame_readback(self):
+        job = self.compile()
+        job["destination"]=dict(sheet="sheet",schematic="sch",board="Board",width=1170,height=825,titlePosition="3")
+        job["layout"]["frames"]=[[35,780,470,225],[35,545,470,340],[515,780,620,575]]
+        proc = subprocess.run(["node",str(ROOT / "tests/batch_mock.js")],
+                              input=json.dumps(dict(job=job,source=batch.program(job))),
+                              capture_output=True,encoding="utf-8",timeout=15)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertTrue(json.loads(proc.stdout)["saved"])
+
+    @unittest.skipUnless(shutil.which("node"), "需要 Node.js 模拟 EDA")
     def test_end_to_end(self):
         self.plan["components"]["R4"]["dnp"] = True
         job = self.compile()

@@ -89,7 +89,12 @@ def execute(args, log):
             with timed(log, "scenarioLookupMs"):
                 row = select(db, args)
             used = args.used
-            if live:
+            info = None
+            if args.check_target:
+                with timed(log, "inspectMs"):
+                    info = batch.inspect_target(args, args.project_name, args.page_name)
+                used = info["used"]
+            elif live:
                 with timed(log, "inventoryMs"):
                     empty = dict(plan=dict(project=project, page=page, components={}), layout=dict(components=[]))
                     inventory = batch.invoke(empty, options)
@@ -100,6 +105,11 @@ def execute(args, log):
                 job = batch_plan.prepare(module, project=project, page=page)
                 if args.net_prefix:
                     job["plan"]["decisions"].append(f"网络前缀 {args.net_prefix}，保留原名 {args.share}")
+        if not live:
+            log["targetCheck"] = batch.target_report(job["plan"],args.share,info)
+            issues = batch.target_issues(log["targetCheck"])
+            if issues:
+                raise ValueError("。".join(issues))
         row["notes"] = module["notes"]
         warnings = batch_plan.layout_warnings(job["layout"])
         log.update(parts=len(module["bom"]), layoutWarningCount=len(warnings), layoutWarnings=warnings[:3])
@@ -109,7 +119,7 @@ def execute(args, log):
                          preferences=module.get("drawingPreferences", {}), layoutWarnings=warnings))
         if not live:
             batch.write_json(folder / "batch-input.json", job)
-            log["review"] = batch.review_card.save(folder, job, options)
+            log["review"] = batch.review_card.save(folder, job, options,log["targetCheck"])
             return "checked"
         batch.review_card.verify(job,options)
         job["baseline"] = inventory["baseline"]
@@ -147,11 +157,14 @@ def main():
     parser.add_argument("--at", type=int, nargs=2)
     parser.add_argument("--share", nargs="+", default=[])
     parser.add_argument("--used", nargs="+", default=[], help="离线复核时模拟已用位号")
+    parser.add_argument("--check-target", action="store_true", help="只读取得位号并核对目标页、跨页网名")
     parser.add_argument("--net-prefix", default="", help="给独立网络增加前缀，共用网络保留原名")
     parser.add_argument("--cli", default="lceda-pro")
     parser.add_argument("--pause-after-placement", action="store_true", help="在接线前暂停，供验证续画")
     batch.review_card.arguments(parser)
     args = parser.parse_args()
+    if args.check_target and (args.mode!="check" or args.used):
+        parser.error("--check-target 仅供 check 使用，自动读取位号，不与 --used 同用")
     if args.mode not in ("resume", "export"):
         if args.mode != "check" and args.used:
             parser.error("绘制时自动读取已用位号，--used 仅供 check 使用")

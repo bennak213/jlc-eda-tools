@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="792" viewBox="-12 -560 720 360" font-family="Arial, sans-serif" font-size="9" stroke-width="0.9">
+<rect x="-12" y="-560" width="720" height="360" fill="white"/>
+<path d="M60 -520 L40 -520" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M100 -520 L125 -520" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M125 -520 L180 -520" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M180 -520 L255 -520" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M255 -520 L310 -520" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M310 -520 L310 -455" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M310 -455 L330 -455" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M125 -520 L125 -490" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M180 -520 L180 -505" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M255 -520 L255 -505" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M310 -455 L310 -430" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M310 -430 L330 -430" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M255 -455 L255 -465" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M180 -455 L180 -465" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M255 -415 L255 -380" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M255 -380 L330 -380" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M180 -415 L180 -355" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M180 -355 L330 -355" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M470 -455 L600 -455" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M600 -455 L625 -455" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M600 -455 L600 -435" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M470 -355 L490 -355" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M490 -355 L490 -335" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M470 -380 L550 -380" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M550 -380 L550 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M125 -450 L125 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M125 -275 L400 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M400 -275 L430 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M430 -275 L490 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M490 -275 L550 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M550 -275 L600 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M600 -275 L600 -395" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M400 -305 L400 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M430 -305 L430 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<path d="M490 -295 L490 -275" fill="none" stroke="#007335" stroke-width="0.9"/>
+<rect x="350.0" y="-475.0" width="100" height="150" fill="white" stroke="#a1140e"/>
+<text x="350" y="-494" text-anchor="start" font-size="9" fill="#1436c5">U1</text>
+<text x="350" y="-482" text-anchor="start" font-size="9" fill="#1436c5">TP4056-42-ESOP8</text>
+<path d="M470 -380 L450 -380" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="459" y="-382" text-anchor="middle" font-size="8" fill="#151923">1</text>
+<text x="447" y="-377" text-anchor="end" font-size="8" fill="#151923">TEMP</text>
+<path d="M470 -355 L450 -355" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="459" y="-357" text-anchor="middle" font-size="8" fill="#151923">2</text>
+<text x="447" y="-352" text-anchor="end" font-size="8" fill="#151923">PROG</text>
+<path d="M400 -305 L400 -325" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="397" y="-313" text-anchor="end" font-size="8" fill="#151923">3</text>
+<text x="400" y="-330" text-anchor="middle" font-size="8" fill="#151923">GND</text>
+<path d="M330 -455 L350 -455" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="341" y="-457" text-anchor="middle" font-size="8" fill="#151923">4</text>
+<text x="353" y="-452" text-anchor="start" font-size="8" fill="#151923">VCC</text>
+<path d="M470 -455 L450 -455" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="459" y="-457" text-anchor="middle" font-size="8" fill="#151923">5</text>
+<text x="447" y="-452" text-anchor="end" font-size="8" fill="#151923">BAT</text>
+<path d="M330 -355 L350 -355" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="341" y="-357" text-anchor="middle" font-size="8" fill="#151923">6</text>
+<text x="353" y="-352" text-anchor="start" font-size="8" fill="#151923">STDBY#</text>
+<path d="M330 -380 L350 -380" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="341" y="-382" text-anchor="middle" font-size="8" fill="#151923">7</text>
+<text x="353" y="-377" text-anchor="start" font-size="8" fill="#151923">CHRG#</text>
+<path d="M330 -430 L350 -430" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="341" y="-432" text-anchor="middle" font-size="8" fill="#151923">8</text>
+<text x="353" y="-427" text-anchor="start" font-size="8" fill="#151923">CE</text>
+<path d="M430 -305 L430 -325" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="427" y="-313" text-anchor="end" font-size="8" fill="#151923">9</text>
+<text x="430" y="-330" text-anchor="middle" font-size="8" fill="#151923">EP</text>
+<path d="M60 -520 L100 -520" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<rect x="70.0" y="-524.0" width="20" height="8" fill="white" stroke="#a1140e"/>
+<text x="80" y="-528" text-anchor="middle" font-size="9" fill="#1436c5">R1</text>
+<text x="80" y="-505" text-anchor="middle" font-size="9" fill="#1436c5">400mΩ</text>
+<path d="M255 -415 L255 -455" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<rect x="251.0" y="-445.0" width="8" height="20" fill="white" stroke="#a1140e"/>
+<text x="265" y="-437" text-anchor="start" font-size="9" fill="#1436c5">R2</text>
+<text x="265" y="-425" text-anchor="start" font-size="9" fill="#1436c5">1kΩ</text>
+<path d="M180 -415 L180 -455" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<rect x="176.0" y="-445.0" width="8" height="20" fill="white" stroke="#a1140e"/>
+<text x="190" y="-437" text-anchor="start" font-size="9" fill="#1436c5">R3</text>
+<text x="190" y="-425" text-anchor="start" font-size="9" fill="#1436c5">1kΩ</text>
+<path d="M490 -295 L490 -335" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<rect x="486.0" y="-325.0" width="8" height="20" fill="white" stroke="#a1140e"/>
+<text x="500" y="-317" text-anchor="start" font-size="9" fill="#1436c5">R4</text>
+<text x="500" y="-305" text-anchor="start" font-size="9" fill="#1436c5">3kΩ</text>
+<path d="M125 -490 L125 -472" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M117 -472 L133 -472" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M125 -450 L125 -468" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M117 -468 L133 -468" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="138" y="-472" text-anchor="start" font-size="9" fill="#1436c5">C1</text>
+<text x="138" y="-460" text-anchor="start" font-size="9" fill="#1436c5">10uF</text>
+<path d="M600 -435 L600 -417" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M592 -417 L608 -417" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M600 -395 L600 -413" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M592 -413 L608 -413" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="613" y="-417" text-anchor="start" font-size="9" fill="#1436c5">C2</text>
+<text x="613" y="-405" text-anchor="start" font-size="9" fill="#1436c5">10uF</text>
+<path d="M255 -505 L255 -491" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M255 -479 L255 -465" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<polygon points="248,-491 262,-491 255,-479" stroke="#a1140e" fill="none"/>
+<path d="M248 -479 L262 -479" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M248 -485 L241 -478" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M241 -478 L242 -481" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M241 -478 L244 -479" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M250 -480 L243 -473" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M243 -473 L244 -476" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M243 -473 L246 -474" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="267" y="-487" text-anchor="start" font-size="9" fill="#1436c5">D1</text>
+<text x="267" y="-475" text-anchor="start" font-size="9" fill="#1436c5">RED</text>
+<path d="M180 -505 L180 -491" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M180 -479 L180 -465" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<polygon points="173,-491 187,-491 180,-479" stroke="#a1140e" fill="none"/>
+<path d="M173 -479 L187 -479" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M173 -485 L166 -478" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M166 -478 L167 -481" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M166 -478 L169 -479" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M175 -480 L168 -473" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M168 -473 L169 -476" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M168 -473 L171 -474" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="192" y="-487" text-anchor="start" font-size="9" fill="#1436c5">D2</text>
+<text x="192" y="-475" text-anchor="start" font-size="9" fill="#1436c5">GREEN</text>
+<path d="M33 -520 L40 -520" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<polygon points="33,-520 27,-525 14,-525 14,-515 27,-515" stroke="#a1140e" fill="none"/>
+<text x="11" y="-517" text-anchor="end" font-size="9" fill="#1436c5">5V</text>
+<path d="M625 -455 L633 -455" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M633 -449 L633 -461" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="636" y="-452" text-anchor="start" font-size="9" fill="#1436c5">BAT+</text>
+<path d="M400 -275 L400 -265" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M390 -265 L410 -265" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M393 -262 L407 -262" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<path d="M396 -259 L404 -259" fill="none" stroke="#a1140e" stroke-width="0.9"/>
+<text x="400" y="-247" text-anchor="middle" font-size="9" fill="#1436c5">GND</text>
+<circle cx="125" cy="-520" r="2.6" fill="#b8130b"/>
+<circle cx="180" cy="-520" r="2.6" fill="#b8130b"/>
+<circle cx="255" cy="-520" r="2.6" fill="#b8130b"/>
+<circle cx="310" cy="-455" r="2.6" fill="#b8130b"/>
+<circle cx="600" cy="-455" r="2.6" fill="#b8130b"/>
+<circle cx="550" cy="-275" r="2.6" fill="#b8130b"/>
+<circle cx="400" cy="-275" r="2.6" fill="#b8130b"/>
+<circle cx="430" cy="-275" r="2.6" fill="#b8130b"/>
+<circle cx="490" cy="-275" r="2.6" fill="#b8130b"/>
+</svg>

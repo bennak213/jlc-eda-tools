@@ -123,6 +123,79 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(result["stage"],"search")
         self.assertFalse((self.out/"prepared.json").exists())
 
+    def test_approved_brief_has_exact_preview_without_live_calls(self):
+        from test_library import fixture
+        lib = flow.batch.batch_plan.library
+        obj = fixture()
+        obj["scenario"] = dict(function="输入滤波",conditions="测试条件",redesign="复核边界")
+        with flow.closing(lib.connect(self.base/"modules.sqlite3")) as db:
+            lib.accept(db,obj,lib.digest(lib.encode(obj)))
+        with patch.object(flow.batch,"checked_client",side_effect=AssertionError("no EDA")), \
+             patch.object(flow,"candidates",side_effect=AssertionError("no search")):
+            result = self.execute("prepare","--model","DEMO-RES","--session","s","--out",self.out)
+        self.assertEqual(result["status"],"select_module")
+        note = Path(result["brief"]).read_text("utf8")
+        for key in ("测试条件","复核边界","DEMO-RES"):
+            self.assertIn(key,note)
+        self.assertIn(next((self.out/"approved").glob("*.png")).name,note)
+        self.assertNotIn("review",result)
+
+    def test_unresolved_stops_before_catalog_and_geometry(self):
+        draft = self.base/"partial.json"
+        draft.write_text(json.dumps(dict(decisions=["5V 输出"],unresolved=["电流？","启用 PG？"])),encoding="utf8")
+        self.data.update(plan=str(draft),unresolved=[" 电流？ "])
+        self.recipe.write_text(json.dumps(self.data),encoding="utf8")
+        with patch.object(flow.batch,"checked_client",side_effect=AssertionError("no EDA")), \
+             patch.object(flow,"candidates",side_effect=AssertionError("no search")):
+            result = self.execute("prepare",self.recipe,"--session","s","--out",self.out)
+        self.assertEqual(result["pending"],["电流？","启用 PG？"])
+        self.assertEqual(result["status"],"needs_input")
+        self.assertIn("5V 输出",Path(result["brief"]).read_text("utf8"))
+        self.assertFalse((self.out/"prepared.json").exists())
+
+    def test_target_conflicts_collected_before_material_search(self):
+        self.recipe.write_text(json.dumps(self.data),encoding="utf8")
+        def target(job, opts, **extra):
+            self.assertEqual(opts.mode,"inspect")
+            self.assertFalse(job["plan"]["components"])
+            self.assertEqual(extra["inspection_client"],"exe")
+            return dict(used=["u3","C21"],named=["GND","3V3","RS485_TX"],schematic="S")
+        with patch.object(flow.batch,"checked_client",return_value=("exe","edition","build")), \
+             patch.object(flow.batch,"invoke",side_effect=target), \
+             patch.object(flow,"candidates",side_effect=AssertionError("no search")):
+            for where in ("--new-page","--page"):
+                folder = self.base/where
+                result = self.execute("prepare",self.recipe,"--project","P",where,"S","--share","GND",
+                                      "--session","s","--out",folder)
+                self.assertEqual(result["status"],"target_conflict")
+                self.assertEqual(result["targetCheck"]["occupied"],["U3","C21"])
+                self.assertEqual(result["targetCheck"]["netConflicts"],["3V3","RS485_TX"])
+                self.assertNotIn("review",result)
+                self.assertFalse((folder/"prepared.json").exists())
+
+    def test_inspection_keeps_same_review_version(self):
+        action = self.prepare("--new-page","S")
+        info = dict(used=["U1"],named=["GND_A"],schematic="S")
+        with patch.object(flow.batch,"checked_client",return_value=("exe","edition","build")), \
+             patch.object(flow.batch,"invoke",return_value=info) as invoke,patch.object(flow,"warm",return_value={}):
+            folder = self.base/"live"
+            result = self.execute("prepare",self.recipe,"--project","P","--new-page","S",
+                                  "--session","s","--out",folder)
+            self.assertEqual(invoke.call_count,1)
+            self.assertEqual(invoke.call_args.args[1].mode,"inspect")
+            self.assertTrue(result["targetCheck"]["checked"])
+            self.assertEqual(result["review"]["action"],action)
+            self.assertIn("已只读核对 S",(folder/"方案核对.md").read_text("utf8"))
+
+    def test_missing_stock_reports_all_before_compile(self):
+        self.recipe.write_text(json.dumps(self.data),encoding="utf8")
+        with patch.object(flow,"compile_job",side_effect=AssertionError("no placement")):
+            result = self.execute("prepare",self.recipe,"--out",self.out,"--unavailable","C1591","C25804")
+        self.assertEqual(result["status"],"material_conflict")
+        self.assertEqual(len(result["pending"]),2)
+        self.assertNotIn("review",result)
+        self.assertFalse((self.out/"prepared.json").exists())
+
     def test_installed_script_prefers_active_workspace_and_explicit_root(self):
         current = self.base / "workspace"
         db = current / "local-library"

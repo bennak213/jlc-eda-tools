@@ -43,6 +43,33 @@ def validate(m):
     validate_layout(layout, m["bom"], layout.get("noConnect", []))
 
 
+def validate_symbol_copy(part):
+    """Compare the saved local pin map with this placement, including rotations."""
+    ref, binding = part["ref"], part["symbolCopy"]
+    keys = ("libraryUuid", "symbolUuid", "deviceUuid", "deviceName", "footprintUuid", "footprintLibraryUuid")
+    require(isinstance(binding, dict) and all(isinstance(binding.get(k), str) and binding[k].strip() for k in keys)
+            and (binding.get("code"), binding.get("model"), binding.get("footprint")) ==
+                (part["lcsc"], part["name"], part["footprint"])
+            and isinstance(binding.get("pins"), dict)
+            and set(binding["pins"]) == {str(pin["number"]) for pin in part["pins"]},
+            "符号副本绑定不完整 "+ref)
+    angle = part.get("rotation", 0)
+    require(angle in (0, 90, 180, 270) and not part.get("mirror") and not part.get("subParts"),
+            "符号副本方向或子部件需单独核对 "+ref)
+    for pin in part["pins"]:
+        number = str(pin["number"])
+        raw = binding["pins"][number]
+        require(isinstance(raw, list) and len(raw)==5 and raw[2] in ("left", "right", "top", "bottom")
+                and all(type(v) in (int, float) for v in raw[:2])
+                and all(isinstance(s, str) and s.strip() for s in raw[3:]),
+                f"副本引脚定义不完整 {ref}.{number}")
+        x, y = raw[:2]
+        for _ in range(int(angle // 90)):
+            x, y = -y, x
+        require((part["x"]+x, part["y"]+y) == (pin["x"], pin["y"])
+                and pin.get("name", raw[3]) == raw[3], f"副本引脚几何或脚名不符 {ref}.{number}")
+
+
 def validate_layout(layout, rows, no_connect=()):
     """Check connectivity before placement as well as during library review."""
     parts = {p["ref"]: p for p in layout["components"]}
@@ -93,6 +120,8 @@ def validate_layout(layout, rows, no_connect=()):
     actual = {}
     zero_pins = set()
     for ref,p in parts.items():
+        if "symbolCopy" in p:
+            validate_symbol_copy(p)
         require(p["lcsc"] == bom[ref]["立创编号"] and p.get("mpn", p["name"]) == bom[ref]["型号"]
                 and p["footprint"] and p["pins"], "器件或封装不一致 "+ref)
         for pin in p["pins"]:
@@ -165,6 +194,11 @@ def lookup(db, models, folder=None):
         layout = module["layout"]
         row.update(notes=module["notes"], parts=len(layout["components"]), sha256=sha,
                    warnings=Counter(d["rule"] for d in layout["drc"] if d["type"] == "warn"))
+        copies = {p["ref"]:p["symbolCopy"]["deviceName"] for p in layout["components"] if p.get("symbolCopy")}
+        if copies:
+            row["symbolCopies"] = copies
+        if layout.get("noConnect"):
+            row["noConnect"] = layout["noConnect"]
         if folder is not None:
             preview = folder / (sha + ".png")
             with preview.open("xb") as stream:
@@ -203,6 +237,12 @@ def fetch(db, model, variant, version=None):
 
 
 def plan(m, x, y, used):
+    mapping = place_layout(m, x, y, used)
+    validate(m)
+    return mapping
+
+
+def place_layout(m, x, y, used):
     # All positions are relative to the reference component until this point.
     layout = m["layout"]
     occupied = {r.upper() for r in used}
@@ -230,6 +270,9 @@ def plan(m, x, y, used):
     layout["anchor"] = mapping[layout["anchor"]]
     for t in layout["terminals"]+layout["texts"]:
         move(t)
+        if t.get("nameAt"):
+            t["nameAt"][0] += x
+            t["nameAt"][1] += y
     for group in layout["wires"]:
         for seg in group:
             seg[:] = [v + (x if i%2 == 0 else y) for i,v in enumerate(seg)]
@@ -244,7 +287,6 @@ def plan(m, x, y, used):
         pins[:] = [mapping[a]+"."+b for a,b in (p.split(".",1) for p in pins)]
     for row in m["bom"]:
         row["位号"] = mapping[row["位号"]]
-    validate(m)
     return mapping
 
 

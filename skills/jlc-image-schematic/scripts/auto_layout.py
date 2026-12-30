@@ -100,6 +100,8 @@ class Part:
         layout["parts"][self.ref] = [self.model,self.footprint,self.x,self.y,self.angle,
                                       {p.num:list(p.xy) for p in self.pins}]
         x,y,_,_ = self.text
+        if self.ref.startswith("C") and re.fullmatch(r"\d+(?:\.\d+)?[pnuµμm]?F",self.caption,re.I):
+            layout.setdefault("displayNames",{})[self.ref] = self.caption
         layout["attributes"][self.ref] = [
             dict(key=key,x=x,y=y+dy,keyVisible=False,valueVisible=True,rotation=0)
             for key,dy in [("Designator",12),("Name",0)]]
@@ -195,11 +197,12 @@ def place(plan, symbols, hints, rails, spacing):
                 item.text = move(item.text, -item.text[2]+floor(item.body[0])-10, 0)
                 item.box = bounds([item.text,item.extent])
             rise = 1 if y>=0 else -1
-            if signals[ref] and any(rails.get(n)=="Ground" for n in allnets[ref]):
+            shunt=ref.startswith("C") and dx>0 and any(rails.get(n)=="Ground" for n in allnets[ref])
+            if shunt or (signals[ref] and any(rails.get(n)=="Ground" for n in allnets[ref])):
                 rise = -1
             siblings = placed[link.ref].pins if link else []
             same_side = [q for q in siblings if q.direction==(dx,dy) and q.net in signals.get(q.ref,set())]
-            if not signals[ref] and not same_side and link:
+            if not signals[ref] and not same_side and link and not shunt:
                 y -= next(pin.xy[1] for pin in item.pins if pin.net==link.net)
             else:
                 y += rise * (70 if not signals[ref] else 55)
@@ -251,7 +254,7 @@ def place(plan, symbols, hints, rails, spacing):
 
 def generate(plan, symbols, hints):
     parts = plan["components"]
-    for key in ("rotations","models","footprints","specs"):
+    for key in ("rotations","models","footprints","specs","symbolCopies"):
         require(set(hints.get(key,{})) <= set(parts), "偏好中有未知位号 "+key)
     require(set(symbols)==set(parts), "器件与库几何位号不符")
     for r,p in parts.items():
@@ -267,13 +270,15 @@ def generate(plan, symbols, hints):
         try:
             placed,split,area = place(plan,symbols,hints,rails,spacing)
             layout = dict(parts={},specs=hints.get("specs",{}),attributes={},texts=[],routes=[],terminals=[])
+            if hints.get("symbolCopies"):
+                layout["symbolCopies"] = hints["symbolCopies"]
             for p in placed:
                 p.emit(layout)
             router = Router(placed,rails,area)
             router.route(layout,split)
             job = prepare(plan,layout)
             warnings = layout_warnings(job["layout"])
-            return layout,render(placed,layout),dict(parts=len(placed),groups=len(layout["routes"]),
+            return layout,render(placed,layout,job["layout"]["terminals"]),dict(parts=len(placed),groups=len(layout["routes"]),
                   segments=sum(len(r["paths"]) for r in layout["routes"]),terminals=len(layout["terminals"]),
                   spacing=spacing,rails=rails,checked=True,layoutWarningCount=len(warnings),layoutWarnings=warnings[:3])
         except ValueError as exc:

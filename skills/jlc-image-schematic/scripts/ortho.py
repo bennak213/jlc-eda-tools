@@ -147,8 +147,12 @@ class Router:
             start=pin.offset(10)
             for sign in ([pin.direction[0]] if pin.direction[0] else [1,-1]):
                 x,y=start
-                end=(x+sign*(max(50,size)+15),y)
-                left=min(x,end[0])+5
+                # Place the label after the last shunt tap, before the free end.
+                tap=self.last_tap(pins,start) if sign==1 else x
+                align=tap>x and any(q.ref==pin.ref and q.direction==(1,0) and
+                    self.rails.get(q.net)=="Power" and 15<=q.xy[1]-y<=55 for q in self.pins)
+                end=(tap+sign*(size+15)+(25 if align else 0),y)
+                left=min(tap,end[0])+(30 if align else 5)
                 text=box((left,y+1,left+size,y+9))
                 run=line(start,end)
                 if not self.available(set(run[1:]) | text):
@@ -158,7 +162,7 @@ class Router:
                 self.block.update(run)
                 self.block.update(text)
                 # A vertical branch through the lettering would make it illegible.
-                self.decor.update(run[1:-1])
+                self.decor.update(pt for pt in run[1:-1] if left<=pt[0]<=left+size)
                 return pin,[left,y]
         raise ValueError("无标签空间 "+name)
 
@@ -188,9 +192,37 @@ class Router:
         self.block.update(path)
         rest.clear()
 
+    @staticmethod
+    def last_tap(pins,start):
+        x,y=start
+        return max([x]+[q.xy[0] for q in pins if q.direction==(0,1) and q.ref.startswith("C")
+                        and x<q.xy[0] and 10<y-q.xy[1]<=100])
+
     def start_flag(self,pins,tree,name,kind):
         up=1 if kind=="Power" else -1
         half=max(18,len(name)*3+6)
+        if kind=="Power":
+            # Reserve both the bar and the upright name before routing neighbours.
+            for pin in pins:
+                if pin.direction!=(1,0) or not pin.ref.startswith("U"):
+                    continue
+                start=pin.offset(10)
+                # Align the bar with a neighbouring labelled battery branch.
+                tap=self.last_tap(pins,start)
+                for q in self.pins:
+                    if (q.ref==pin.ref and q.direction==(1,0) and q.net not in self.rails
+                            and not q.net.startswith("@") and 15<=start[1]-q.xy[1]<=55):
+                        tap=max(tap,self.last_tap([p for p in self.pins if p.net==q.net],q.offset(10)))
+                x,y=tap+20,start[1]
+                run=line(start,(x,y))
+                region=box((x,y-9,x+15+sum(10 if ord(c)>127 else 6 for c in name),y+9))
+                if self.available(region|set(run[1:])):
+                    self.attach(pin,tree)
+                    tree.add(run)
+                    self.block.update(run)
+                    self.block.update(region)
+                    self.decor.update(region)
+                    return pin,[x,y],270
         for pin in sorted(pins,key=lambda p:-p.direction[1]*up):
             start=pin.offset(10)
             for n in (10,20,35,50,70,90):
@@ -209,14 +241,42 @@ class Router:
                     self.block.update(path)
                     self.block.update(region)
                     self.decor.update(region-{q})
-                    return pin,list(q)
+                    return pin,list(q),0
         raise ValueError("无电源符号空间 "+name)
+
+    def ground_pairs(self,layout):
+        """Meet a nearby return at the foot of a shunt, when both legs are clear."""
+        used=set()
+        for cap in self.pins:
+            if (self.rails.get(cap.net)!="Ground" or cap.direction!=(0,-1)
+                    or not cap.ref.startswith("C")):
+                continue
+            x,y=cap.xy
+            candidates=[p for p in self.pins if p.net==cap.net and p.direction==(1,0)
+                        and 25<=x-p.xy[0]<=140 and 15<=y-p.xy[1]<=55 and p not in used]
+            for pin in sorted(candidates,key=lambda p:distance(p.xy,cap.xy)):
+                v=pin.xy[1]
+                q=(x,v)
+                half=max(18,len(cap.net)*3+6)
+                region=box((x-half,v-32,x+half,v))
+                path=set(line(cap.offset(10),q)[1:]+line(pin.offset(10),q)[1:])
+                if not self.available(region|path):
+                    continue
+                layout["routes"].append(dict(paths=[[list(p.xy),list(q)] for p in (cap,pin)]))
+                layout["terminals"].append(["Ground",cap.net,list(q)])
+                self.block.update(region|path)
+                used.update((cap,pin))
+                break
+        return used
 
     def route(self,layout,split):
         groups=defaultdict(list)
+        joined=self.ground_pairs(layout)
         for p in self.pins:
             if not self.inside(p.offset(10)):
                 raise ValueError("引脚超出可用区域 "+p.ref)
+            if p in joined:
+                continue
             kind=self.rails.get(p.net)
             # Grounds stay local. Nearby supply pins may share one rail and flag.
             section=(p.ref,p.num) if kind=="Ground" else (p.net,p.ref) in split
@@ -232,8 +292,8 @@ class Router:
                  p.direction[0] and any(q.ref==p.ref and q.direction==p.direction and
                  0<p.xy[1]-q.xy[1]<40 for q in self.pins))
             if name in self.rails and not crowded_ground:
-                first,at=self.start_flag(pins,tree,name,self.rails[name])
-                layout["terminals"].append([self.rails[name],name,at])
+                first,at,angle=self.start_flag(pins,tree,name,self.rails[name])
+                layout["terminals"].append([self.rails[name],name,at]+([angle] if angle else []))
             elif name.startswith("@"):
                 first=pins[0]
                 self.attach(first,tree)

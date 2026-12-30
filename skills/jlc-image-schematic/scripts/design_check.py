@@ -26,7 +26,10 @@ def load(path):
 
 def load_plan(path):
     """Expand only explicit duplicate parts and sequential physical pin numbers."""
-    plan = load(path)
+    return expand_plan(load(path))
+
+
+def expand_plan(plan):
     if "layout" in plan or not isinstance(plan.get("components"), dict):
         return plan
     components, seen = {}, set()
@@ -84,6 +87,8 @@ def validate(plan):
         if not isinstance(p.get("pins"), dict) or not p["pins"]:
             raise ValueError(f"{ref} 缺少逐脚连接")
         for pin, net in p["pins"].items():
+            if plan.get("placementOnly") is True and nonempty(pin) and net == "":
+                continue  # An intentionally unwired symbol, without an NC marker.
             if not nonempty(pin) or (net is not None and (not nonempty(net) or net == "@")):
                 raise ValueError(f"{ref}.{pin} 需明确网络或填 null 表示 NC")
             if net and AUTO_NET.fullmatch(net):
@@ -164,7 +169,7 @@ def report(plan):
     lines.extend(["## 连接与选料", "", "| 位号 | 料号 | 装配 | 依据 | 脚号 → 网络 |",
                   "| --- | --- | --- | --- | --- |"])
     for ref, part in plan["components"].items():
-        pins = "，".join(f"{pin} → {net or 'NC'}" for pin, net in part["pins"].items())
+        pins = "，".join(f"{pin} → {('未接线' if net=='' else net or 'NC')}" for pin, net in part["pins"].items())
         cells = [ref, part["code"], "DNP" if part.get("dnp") else "装配", part["basis"], pins]
         lines.append("| " + " | ".join(x.replace("|", r"\|").replace("\n", " ") for x in cells) + " |")
     lines.extend(["", "计划与提供的网表、物料清单核对一致。手册解读、图面、DRC 和实物性能需分别核实。", ""])

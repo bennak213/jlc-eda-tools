@@ -55,6 +55,7 @@ class LibraryTests(unittest.TestCase):
         m = fixture()
         layout = m["layout"]
         layout["labelAt"] = [[-10, 0], None]
+        layout["terminals"][1].update(kind="netflag",type="Power",rotation=270,nameAt=[130,0,2])
         layout["noConnect"] = ["R1.3"]
         with self.assertRaises(ValueError):
             library.validate(m)
@@ -63,6 +64,7 @@ class LibraryTests(unittest.TestCase):
         part["pins"].append(dict(number="3", x=60, y=40))
         library.plan(m, 15, 20, ["R1"])
         self.assertEqual(layout["labelAt"], [[5, 20], None])
+        self.assertEqual(layout["terminals"][1]["nameAt"], [145,20,2])
         self.assertEqual(layout["noConnect"], ["R2.3"])
         layout["noConnect"].append("R2.1")
         with self.assertRaises(ValueError):

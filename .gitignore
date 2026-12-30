@@ -4,6 +4,7 @@
 !/local-library/SCENARIOS.md
 !/local-library/review/
 /tmp/
+/.venv/
 /outputs/
 /output/*
 !/output/*.png

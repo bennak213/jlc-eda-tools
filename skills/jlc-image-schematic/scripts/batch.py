@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import batch_plan
 import design_check
@@ -55,20 +56,21 @@ def checked_client(args, with_version=False):
     return (exe, edition, build) if with_version else exe
 
 
-def invoke(job, args):
+def invoke(job, args, *, inspection_client=None):
     if getattr(args,"mode",None) in ("draw", "place", "resume", "create"):
         review_card.verify(job, args)
-    exe = checked_client(args)
+    exe = inspection_client if inspection_client and getattr(args,"mode",None)=="inspect" else checked_client(args)
     options = dict(project=args.project, page=args.page, mode=args.mode, shared=args.share)
     if getattr(args,"new_page",None):
         options["newPageParent"] = args.new_page
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "batch.js"
-        if args.mode == "create":
+        if args.mode == "create" or (args.mode=="inspect" and options.get("newPageParent") and not args.page):
             if not options.get("newPageParent") or options["page"]:
                 raise ValueError("新建图页需要已确认的原理图，图页 ID 须留空")
-            options.update(projectName=job["plan"]["project"], pageName=job["plan"]["page"],
-                           refs=list(job["plan"]["components"]), nets=list(job["layout"]["nets"]))
+            options.update(projectName=job["plan"]["project"], pageName=job["plan"]["page"])
+            if args.mode=="create":
+                options.update(refs=list(job["plan"]["components"]), nets=list(job["layout"]["nets"]))
             script = (HERE / "new_page.js").read_text(encoding="utf-8")
         else:
             script = symbol_program(job) if args.mode == "auto" else program(job)
@@ -80,6 +82,44 @@ def invoke(job, args):
             if args.mode in ("draw", "place", "resume", "create"):
                 print("操作可能部分生效或仍在运行。先核实执行状态并回读图页，禁止自动重试。", file=sys.stderr)
             raise
+
+
+def inspect_target(args, project_name, page_name, client=None):
+    """Read a blank existing page or the parent of a proposed page. No placement data."""
+    if not (args.session and args.project and project_name and page_name and bool(args.page)!=bool(args.new_page)):
+        raise ValueError("只读核对需要会话、工程 ID、工程名、图页名，并指定现有图页 ID 或新页所属原理图")
+    opts = SimpleNamespace(mode="inspect",session=args.session,project=args.project,page=args.page,
+                           new_page=args.new_page,share=[],cli=args.cli)
+    empty = dict(plan=dict(project=project_name,page=page_name,components={}),layout=dict(components=[]))
+    info = invoke(empty,opts,inspection_client=client)
+    if not all(isinstance(info.get(k),list) and all(isinstance(v,str) for v in info[k])
+               for k in ("used","named")) or not info.get("schematic"):
+        raise ValueError("只读核对未返回完整的原理图、位号和网名")
+    return info
+
+
+def target_report(plan, shared, info):
+    """Compare external nets only. The editor assigns names for internal nets."""
+    nets = {n for c in plan["components"].values() for n in c["pins"].values() if n and not n.startswith("@")}
+    unknown = set(shared)-nets
+    if unknown:
+        raise ValueError("共用网名不在本次方案中 "+", ".join(sorted(unknown)))
+    if info is None:
+        return dict(checked=False)
+    used = {r.upper() for r in info["used"]}
+    conflicts = [r for r in plan["components"] if r.upper() in used]
+    collisions = sorted(nets.intersection(info["named"])-set(shared))
+    return dict(checked=True,schematic=info["schematic"],usedCount=len(used),namedCount=len(info["named"]),
+                occupied=conflicts,netConflicts=collisions)
+
+
+def target_issues(report):
+    issues = []
+    if report.get("occupied"):
+        issues.append("位号已占用，需重排 " + "、".join(report["occupied"]))
+    if report.get("netConflicts"):
+        issues.append("跨页同名，需区分独立网或核对共用意图 " + "、".join(report["netConflicts"]))
+    return issues
 
 
 def write_json(path, data):
@@ -126,9 +166,12 @@ def main():
     for key in ("session", "project", "page"):
         parser.add_argument("--"+key, help="目标实际 ID")
     parser.add_argument("--share", nargs="+", default=[], help="已确认共用的跨页网络")
+    parser.add_argument("--check-target", action="store_true", help="check 时只读检查目标页、已用位号和跨页网名")
     parser.add_argument("--out", type=Path, help="新的输出目录，以目录名作为文件前缀")
     review_card.arguments(parser)
     args = parser.parse_args()
+    if args.check_target and args.mode!="check":
+        parser.error("--check-target 仅供 check 使用")
     source = design_check.load_plan(args.plan)
     drawing = design_check.load(args.layout) if args.layout else None
     if args.mode == "auto":
@@ -181,9 +224,14 @@ def main():
                    layoutWarningCount=len(warnings), layoutWarnings=warnings if args.mode=="check" else warnings[:3],
                    terminals=len(layout["terminals"]))
     if args.mode == "check":
+        info = inspect_target(args,plan["project"],plan["page"]) if args.check_target else None
+        summary["targetCheck"] = target_report(plan,args.share,info)
+        issues = target_issues(summary["targetCheck"])
+        if issues:
+            raise ValueError("。".join(issues))
         if args.out:
             args.out.mkdir(parents=True,exist_ok=False)
-            summary["review"] = review_card.save(args.out,job,args)
+            summary["review"] = review_card.save(args.out,job,args,summary["targetCheck"])
         else:
             info = review_card.card(job,args)
             summary["review"] = dict(version=info["version"], action=info["action"])

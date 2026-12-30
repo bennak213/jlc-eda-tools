@@ -16,7 +16,7 @@ import library
 sys.path.pop(0)
 
 
-def inventory(root, model, part=""):
+def inventory(root, model, part="", approved_out=None):
     """The approved and trace databases are read-only and optional."""
     names = list(dict.fromkeys(model_key(m) for m in (model,part) if m))
     modules, traces, prefs = [], [], {}
@@ -24,10 +24,10 @@ def inventory(root, model, part=""):
     if path.is_file():
         with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as conn:
             conn.row_factory = sqlite3.Row
-            rows = library.lookup(conn, names)
+            rows = library.lookup(conn, names, approved_out)
             prefs = rows["preferences"]
-            modules = [{k:r[k] for k in ("model","variant","version","scenario","warnings")}
-                       for r in rows["matches"]]
+            modules = rows["matches"] if approved_out else [
+                {k:r[k] for k in ("model","variant","version","scenario","warnings")} for r in rows["matches"]]
     path = root / "traces.sqlite3"
     if path.is_file():
         with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as conn:
@@ -84,7 +84,7 @@ def decide(local, hits, need, board):
     return "search"
 
 
-def run(args):
+def run(args, *, approved_out=None):
     start=time.perf_counter()
     if args.command=="export":
         return {"files":db.export(args.reference_db,args.id,args.out,pdf=args.include_pdf,top=args.top)}
@@ -105,7 +105,7 @@ def run(args):
         raise ValueError("本地 PDF、指定页码、版号和手填来源请使用离线 --pdf")
     if args.source and not args.pdf:
         raise ValueError("--source 需配合 --pdf")
-    local=inventory(args.reference_db.parent,args.model,args.part)
+    local=inventory(args.reference_db.parent,args.model,args.part,approved_out)
     def existing():
         return db.find(args.reference_db,args.model,vendor=args.vendor,board=args.board,
                        part=args.part,package=args.package)

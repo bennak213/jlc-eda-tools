@@ -1,0 +1,27 @@
+{
+  "code": "C109322",
+  "name": "TPS63070RNMR",
+  "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL",
+  "pinOneDot": true,
+  "body": [
+    -60,
+    -105,
+    60,
+    105
+  ],
+  "pins": {
+    "1": ["PS/SYNC","left",-50],
+    "2": ["PG","right",-40],
+    "3": ["Vaux","left",-80],
+    "4": ["GND","right",-90],
+    "5": ["FB","right",10],
+    "6": ["FB2","right",-15],
+    "7": ["Vout","right",55],
+    "9": ["L2","right",90],
+    "10": ["PGND","right",-65],
+    "11": ["L1","left",90],
+    "12": ["Vin","left",55],
+    "14": ["EN","left",-25],
+    "15": ["Vsel","left",10]
+  }
+}

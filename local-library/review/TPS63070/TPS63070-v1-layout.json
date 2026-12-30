@@ -1,0 +1,1342 @@
+{
+  "components": [
+    {
+      "ref": "U630",
+      "name": "TPS63070RNMR",
+      "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "lcsc": "C109322",
+      "pins": [
+        {
+          "number": "1",
+          "x": -70,
+          "y": -50,
+          "name": "PS/SYNC"
+        },
+        {
+          "number": "2",
+          "x": 70,
+          "y": -40,
+          "name": "PG"
+        },
+        {
+          "number": "3",
+          "x": -70,
+          "y": -80,
+          "name": "Vaux"
+        },
+        {
+          "number": "4",
+          "x": 70,
+          "y": -90,
+          "name": "GND"
+        },
+        {
+          "number": "5",
+          "x": 70,
+          "y": 10,
+          "name": "FB"
+        },
+        {
+          "number": "6",
+          "x": 70,
+          "y": -15,
+          "name": "FB2"
+        },
+        {
+          "number": "7",
+          "x": 70,
+          "y": 55,
+          "name": "Vout"
+        },
+        {
+          "number": "9",
+          "x": 70,
+          "y": 90,
+          "name": "L2"
+        },
+        {
+          "number": "10",
+          "x": 70,
+          "y": -65,
+          "name": "PGND"
+        },
+        {
+          "number": "11",
+          "x": -70,
+          "y": 90,
+          "name": "L1"
+        },
+        {
+          "number": "12",
+          "x": -70,
+          "y": 55,
+          "name": "Vin"
+        },
+        {
+          "number": "14",
+          "x": -70,
+          "y": -25,
+          "name": "EN"
+        },
+        {
+          "number": "15",
+          "x": -70,
+          "y": 10,
+          "name": "Vsel"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -54,
+          "y": 128,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -54,
+          "y": 116,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "TPS63070RNMR",
+      "symbolCopy": {
+        "deviceName": "TPS63070RNMR_FUNC_E6D0972027",
+        "deviceUuid": "6a5d5ee6ed9d41e29f1279891f25d57d",
+        "symbolUuid": "4c7ab47002a34b6590a125db6645907c",
+        "libraryUuid": "0ebdd207eda8456aa57ed830bfd5bce4",
+        "code": "C109322",
+        "model": "TPS63070RNMR",
+        "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL",
+        "footprintUuid": "6f3d711c67224fb8bec29de5ff93c7a9",
+        "footprintLibraryUuid": "0ebdd207eda8456aa57ed830bfd5bce4",
+        "pins": {
+          "1": [
+            -70,
+            -50,
+            "left",
+            "PS/SYNC",
+            "Undefined"
+          ],
+          "2": [
+            70,
+            -40,
+            "right",
+            "PG",
+            "Undefined"
+          ],
+          "3": [
+            -70,
+            -80,
+            "left",
+            "Vaux",
+            "Undefined"
+          ],
+          "4": [
+            70,
+            -90,
+            "right",
+            "GND",
+            "Undefined"
+          ],
+          "5": [
+            70,
+            10,
+            "right",
+            "FB",
+            "Undefined"
+          ],
+          "6": [
+            70,
+            -15,
+            "right",
+            "FB2",
+            "Undefined"
+          ],
+          "7": [
+            70,
+            55,
+            "right",
+            "Vout",
+            "Undefined"
+          ],
+          "9": [
+            70,
+            90,
+            "right",
+            "L2",
+            "Undefined"
+          ],
+          "10": [
+            70,
+            -65,
+            "right",
+            "PGND",
+            "Undefined"
+          ],
+          "11": [
+            -70,
+            90,
+            "left",
+            "L1",
+            "Undefined"
+          ],
+          "12": [
+            -70,
+            55,
+            "left",
+            "Vin",
+            "Undefined"
+          ],
+          "14": [
+            -70,
+            -25,
+            "left",
+            "EN",
+            "Undefined"
+          ],
+          "15": [
+            -70,
+            10,
+            "left",
+            "Vsel",
+            "Undefined"
+          ]
+        }
+      },
+      "mpn": "TPS63070RNMR",
+      "mirror": false
+    },
+    {
+      "ref": "L630",
+      "name": "XFL4020-152MEC",
+      "footprint": "IND-SMD_L4.0-W4.0-A",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "lcsc": "C3033018",
+      "pins": [
+        {
+          "number": "1",
+          "x": -20,
+          "y": 160
+        },
+        {
+          "number": "2",
+          "x": 20,
+          "y": 160
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -15,
+          "y": 186,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -15,
+          "y": 174,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "1.5uH",
+      "mpn": "XFL4020-152MEC",
+      "mirror": false
+    },
+    {
+      "ref": "C630",
+      "name": "GRM21BC71E106ME11L",
+      "footprint": "C0805",
+      "x": -355,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C42407631",
+      "pins": [
+        {
+          "number": "2",
+          "x": -355,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": -355,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -343,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -343,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "10uF",
+      "mpn": "GRM21BC71E106ME11L",
+      "mirror": false
+    },
+    {
+      "ref": "C631",
+      "name": "GRM21BC71E106ME11L",
+      "footprint": "C0805",
+      "x": -290,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C42407631",
+      "pins": [
+        {
+          "number": "2",
+          "x": -290,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": -290,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -278,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -278,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "10uF",
+      "mpn": "GRM21BC71E106ME11L",
+      "mirror": false
+    },
+    {
+      "ref": "C632",
+      "name": "FCC0603X106M250CT",
+      "footprint": "C0603",
+      "x": -225,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C7467055",
+      "pins": [
+        {
+          "number": "1",
+          "x": -225,
+          "y": -5
+        },
+        {
+          "number": "2",
+          "x": -225,
+          "y": 35
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -213,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -213,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "10uF",
+      "mpn": "FCC0603X106M250CT",
+      "mirror": false
+    },
+    {
+      "ref": "C633",
+      "name": "FCC0603X106M250CT",
+      "footprint": "C0603",
+      "x": 330,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C7467055",
+      "pins": [
+        {
+          "number": "1",
+          "x": 330,
+          "y": -5
+        },
+        {
+          "number": "2",
+          "x": 330,
+          "y": 35
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 342,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 342,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "10uF",
+      "mpn": "FCC0603X106M250CT",
+      "mirror": false
+    },
+    {
+      "ref": "C634",
+      "name": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "x": 390,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C258782",
+      "pins": [
+        {
+          "number": "2",
+          "x": 390,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": 390,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 402,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 402,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "22uF",
+      "mpn": "GRM21BC81C226ME44L",
+      "mirror": false
+    },
+    {
+      "ref": "C635",
+      "name": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "x": 450,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C258782",
+      "pins": [
+        {
+          "number": "2",
+          "x": 450,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": 450,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 462,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 462,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "22uF",
+      "mpn": "GRM21BC81C226ME44L",
+      "mirror": false
+    },
+    {
+      "ref": "C636",
+      "name": "GRM21BC81C226ME44L",
+      "footprint": "C0805",
+      "x": 510,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C258782",
+      "pins": [
+        {
+          "number": "2",
+          "x": 510,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": 510,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 522,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 522,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "22uF",
+      "mpn": "GRM21BC81C226ME44L",
+      "mirror": false
+    },
+    {
+      "ref": "C637",
+      "name": "CSA0603X7R104K500JT",
+      "footprint": "C0603",
+      "x": -135,
+      "y": -120,
+      "rotation": 90,
+      "lcsc": "C3012381",
+      "pins": [
+        {
+          "number": "2",
+          "x": -135,
+          "y": -100
+        },
+        {
+          "number": "1",
+          "x": -135,
+          "y": -140
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -123,
+          "y": -117,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -123,
+          "y": -129,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "100nF",
+      "mpn": "CSA0603X7R104K500JT",
+      "mirror": false
+    },
+    {
+      "ref": "R630",
+      "name": "0603WAF6803T5E",
+      "footprint": "R0603",
+      "x": 140,
+      "y": 35,
+      "rotation": 90,
+      "lcsc": "C25822",
+      "pins": [
+        {
+          "number": "2",
+          "x": 140,
+          "y": 55
+        },
+        {
+          "number": "1",
+          "x": 140,
+          "y": 15
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 150,
+          "y": 40,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 150,
+          "y": 28,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "680kΩ",
+      "mpn": "0603WAF6803T5E",
+      "mirror": false
+    },
+    {
+      "ref": "R631",
+      "name": "0603WAF1303T5E",
+      "footprint": "R0603",
+      "x": 200,
+      "y": 10,
+      "rotation": 0,
+      "lcsc": "C22795",
+      "pins": [
+        {
+          "number": "2",
+          "x": 220,
+          "y": 10
+        },
+        {
+          "number": "1",
+          "x": 180,
+          "y": 10
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 191,
+          "y": 35,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 191,
+          "y": 23,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "130kΩ",
+      "mpn": "0603WAF1303T5E",
+      "mirror": false
+    },
+    {
+      "ref": "R632",
+      "name": "FRC0603F1003TS",
+      "footprint": "R0603",
+      "x": 270,
+      "y": 5,
+      "rotation": 90,
+      "lcsc": "C2906980",
+      "pins": [
+        {
+          "number": "2",
+          "x": 270,
+          "y": 25
+        },
+        {
+          "number": "1",
+          "x": 270,
+          "y": -15
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": 280,
+          "y": 20,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": 280,
+          "y": 8,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "100kΩ",
+      "mpn": "FRC0603F1003TS",
+      "mirror": false
+    },
+    {
+      "ref": "R633",
+      "name": "FRC0603F1002TS",
+      "footprint": "R0603",
+      "x": -160,
+      "y": 15,
+      "rotation": 90,
+      "lcsc": "C2906982",
+      "pins": [
+        {
+          "number": "2",
+          "x": -160,
+          "y": 35
+        },
+        {
+          "number": "1",
+          "x": -160,
+          "y": -5
+        }
+      ],
+      "attributes": [
+        {
+          "key": "Designator",
+          "x": -150,
+          "y": 18,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        },
+        {
+          "key": "Name",
+          "x": -150,
+          "y": 6,
+          "rotation": 0,
+          "keyVisible": false,
+          "valueVisible": true
+        }
+      ],
+      "nameExpression": "10kΩ",
+      "mpn": "FRC0603F1002TS",
+      "mirror": false
+    }
+  ],
+  "anchor": "U630",
+  "drc": [],
+  "wires": [
+    [
+      [
+        -70,
+        90,
+        -90,
+        90
+      ],
+      [
+        -90,
+        90,
+        -90,
+        160
+      ],
+      [
+        -90,
+        160,
+        -20,
+        160
+      ]
+    ],
+    [
+      [
+        70,
+        90,
+        90,
+        90
+      ],
+      [
+        90,
+        90,
+        90,
+        160
+      ],
+      [
+        90,
+        160,
+        20,
+        160
+      ]
+    ],
+    [
+      [
+        -355,
+        75,
+        -355,
+        55
+      ],
+      [
+        -355,
+        55,
+        -290,
+        55
+      ],
+      [
+        -290,
+        55,
+        -225,
+        55
+      ],
+      [
+        -225,
+        55,
+        -160,
+        55
+      ],
+      [
+        -160,
+        55,
+        -70,
+        55
+      ],
+      [
+        -355,
+        55,
+        -355,
+        35
+      ],
+      [
+        -290,
+        55,
+        -290,
+        35
+      ],
+      [
+        -225,
+        55,
+        -225,
+        35
+      ],
+      [
+        -160,
+        55,
+        -160,
+        35
+      ]
+    ],
+    [
+      [
+        -355,
+        -5,
+        -355,
+        -25
+      ],
+      [
+        -290,
+        -5,
+        -290,
+        -25
+      ],
+      [
+        -225,
+        -5,
+        -225,
+        -25
+      ],
+      [
+        -355,
+        -25,
+        -290,
+        -25
+      ],
+      [
+        -290,
+        -25,
+        -225,
+        -25
+      ]
+    ],
+    [
+      [
+        -160,
+        -5,
+        -160,
+        -25
+      ],
+      [
+        -160,
+        -25,
+        -160,
+        -50
+      ],
+      [
+        -160,
+        -50,
+        -70,
+        -50
+      ],
+      [
+        -160,
+        -25,
+        -70,
+        -25
+      ]
+    ],
+    [
+      [
+        -70,
+        10,
+        -100,
+        10
+      ]
+    ],
+    [
+      [
+        -70,
+        -80,
+        -135,
+        -80
+      ],
+      [
+        -135,
+        -80,
+        -135,
+        -100
+      ]
+    ],
+    [
+      [
+        -135,
+        -140,
+        -135,
+        -155
+      ]
+    ],
+    [
+      [
+        70,
+        55,
+        140,
+        55
+      ],
+      [
+        140,
+        55,
+        270,
+        55
+      ],
+      [
+        270,
+        55,
+        330,
+        55
+      ],
+      [
+        330,
+        55,
+        390,
+        55
+      ],
+      [
+        390,
+        55,
+        450,
+        55
+      ],
+      [
+        450,
+        55,
+        510,
+        55
+      ],
+      [
+        510,
+        55,
+        530,
+        55
+      ],
+      [
+        270,
+        55,
+        270,
+        25
+      ],
+      [
+        330,
+        55,
+        330,
+        35
+      ],
+      [
+        390,
+        55,
+        390,
+        35
+      ],
+      [
+        450,
+        55,
+        450,
+        35
+      ],
+      [
+        510,
+        55,
+        510,
+        35
+      ]
+    ],
+    [
+      [
+        70,
+        10,
+        140,
+        10
+      ],
+      [
+        140,
+        10,
+        180,
+        10
+      ],
+      [
+        140,
+        15,
+        140,
+        10
+      ]
+    ],
+    [
+      [
+        220,
+        10,
+        235,
+        10
+      ]
+    ],
+    [
+      [
+        70,
+        -40,
+        270,
+        -40
+      ],
+      [
+        270,
+        -40,
+        355,
+        -40
+      ],
+      [
+        270,
+        -15,
+        270,
+        -40
+      ]
+    ],
+    [
+      [
+        70,
+        -65,
+        95,
+        -65
+      ],
+      [
+        95,
+        -65,
+        95,
+        -90
+      ],
+      [
+        95,
+        -90,
+        70,
+        -90
+      ]
+    ],
+    [
+      [
+        330,
+        -5,
+        330,
+        -15
+      ],
+      [
+        390,
+        -5,
+        390,
+        -15
+      ],
+      [
+        450,
+        -5,
+        450,
+        -15
+      ],
+      [
+        510,
+        -5,
+        510,
+        -15
+      ],
+      [
+        330,
+        -15,
+        390,
+        -15
+      ],
+      [
+        390,
+        -15,
+        450,
+        -15
+      ],
+      [
+        450,
+        -15,
+        510,
+        -15
+      ]
+    ]
+  ],
+  "wireNets": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "T630_PG",
+    "",
+    ""
+  ],
+  "labelAt": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      295,
+      -40
+    ],
+    null,
+    null
+  ],
+  "terminals": [
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T630_VIN",
+      "x": -355,
+      "y": 75,
+      "rotation": 0,
+      "nameAt": [
+        -355,
+        85,
+        6
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Power",
+      "net": "T630_5V",
+      "x": 530,
+      "y": 55,
+      "rotation": 270,
+      "nameAt": [
+        540,
+        55,
+        2
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": -290,
+      "y": -25,
+      "rotation": 0,
+      "nameAt": [
+        -290,
+        -50,
+        5
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": -100,
+      "y": 10,
+      "rotation": 0,
+      "nameAt": [
+        -100,
+        -15,
+        5
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": -135,
+      "y": -155,
+      "rotation": 0,
+      "nameAt": [
+        -135,
+        -180,
+        5
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": 235,
+      "y": 10,
+      "rotation": 0,
+      "nameAt": [
+        235,
+        -15,
+        5
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": 95,
+      "y": -90,
+      "rotation": 0,
+      "nameAt": [
+        95,
+        -115,
+        5
+      ]
+    },
+    {
+      "kind": "netflag",
+      "type": "Ground",
+      "net": "T630_GND",
+      "x": 450,
+      "y": -15,
+      "rotation": 0,
+      "nameAt": [
+        450,
+        -40,
+        5
+      ]
+    }
+  ],
+  "texts": [],
+  "nets": {
+    "$8N5": [
+      "U630.1",
+      "U630.14",
+      "R633.1"
+    ],
+    "T630_PG": [
+      "U630.2",
+      "R632.1"
+    ],
+    "$8N7": [
+      "U630.3",
+      "C637.2"
+    ],
+    "T630_GND": [
+      "U630.4",
+      "U630.10",
+      "U630.15",
+      "C630.1",
+      "C631.1",
+      "C632.1",
+      "C633.1",
+      "C634.1",
+      "C635.1",
+      "C636.1",
+      "C637.1",
+      "R631.2"
+    ],
+    "$8N10": [
+      "U630.5",
+      "R630.1",
+      "R631.1"
+    ],
+    "T630_5V": [
+      "U630.7",
+      "C633.2",
+      "C634.2",
+      "C635.2",
+      "C636.2",
+      "R630.2",
+      "R632.2"
+    ],
+    "$8N2": [
+      "U630.9",
+      "L630.2"
+    ],
+    "$8N1": [
+      "U630.11",
+      "L630.1"
+    ],
+    "T630_VIN": [
+      "U630.12",
+      "C630.2",
+      "C631.2",
+      "C632.2",
+      "R633.2"
+    ]
+  },
+  "format": 1,
+  "noConnect": [
+    "U630.6"
+  ]
+}

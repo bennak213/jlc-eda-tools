@@ -10,7 +10,7 @@ const ok = value=>({ok:true,value});
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=","base64");
 const file = {arrayBuffer:()=>png};
 function mock(fault) {
-    const parts=[], flags=[], wires=[], text=[], nc=new Set();
+    const parts=[], flags=[], wires=[], text=[], rectangles=[], nc=new Set();
     const stats={saved:0,moved:0,lookups:0};
     const cfg={project:"p",page:"s",shared:[],mode:"draw"};
     const call=(execute=run)=>execute(eda,{args:cfg});
@@ -41,7 +41,12 @@ function mock(fault) {
         dmt_SelectControl:{getCurrentDocumentInfo:()=>({parentProjectUuid:"p",
             uuid:fault==="switch" && parts.length?"other":"s"})},
         dmt_Project:{getCurrentProjectInfo:()=>({uuid:"p",friendlyName:plan.project})},
-        dmt_Schematic:{getAllSchematicsInfo:()=>[{parentProjectUuid:"p",name:"sch",page:[{name:plan.page,uuid:"s"}]}]},
+        dmt_Schematic:{
+            getAllSchematicsInfo:()=>[{parentProjectUuid:"p",uuid:"sheet",parentBoardName:"Board",
+                name:"sch",page:[{name:plan.page,uuid:"s"}]}],
+            getSchematicPageInfo:()=>({titleBlockData:{Width:{value:fault==="size"?400:1170},
+                Height:{value:825},"Title Block Position":{value:"3"}}})
+        },
         lib_Device:{search:code=>{
             ++stats.lookups;
             const c=byCode(code);
@@ -77,7 +82,13 @@ function mock(fault) {
             getAll:type=>type==="part"?parts:parts.concat(flags),
             modify:(id,o)=>Object.assign(placed(id),o),
             getAllPinsByPrimitiveId:id=>template(id).pins.map(p=>({...p,pinNumber:p.number,noConnected:nc.has(id+"."+p.number)})),
-            createNetFlag:(type,net,x,y)=>flags.push({x,y,net,componentType:"netflag"}),
+            createNetFlag:(type,net,x,y,rotation)=>{
+                const id="flag"+flags.length;
+                flags.push({x,y,rotation:(360-rotation)%360,net,primitiveId:id,componentType:"netflag",
+                    setState_Rotation(angle){this.rotation=angle;return this;},
+                    done(){return this;},attr:{primitiveId:id,key:"Name",value:net}});
+                return {getState_PrimitiveId:()=>id};
+            },
             createNetPort:(type,net,x,y)=>flags.push({x,y,net,componentType:"netport"})
         },
         sch_PrimitiveWire:{
@@ -92,10 +103,19 @@ function mock(fault) {
             }
         },
         sch_PrimitiveAttribute:{
-            getAll:id=>typeof id==="number"?[{primitiveId:id,key:"Name",value:wires[id-1].net}]:[],
-            modify:()=>++stats.moved
+            getAll:id=>typeof id==="number"?[{primitiveId:id,key:"Name",value:wires[id-1].net}]:
+                flags.flatMap(f=>f.attr?.primitiveId===id?[f.attr]:[]),
+            modify:(id,opts)=>{
+                if (typeof id==="number") return ++stats.moved;
+                return Object.assign(flags.find(f=>f.attr?.primitiveId===id).attr,opts);
+            }
         },
         sch_PrimitiveText:{getAll:()=>text,create:(x,y,content)=>text.push({x,y,content})},
+        sch_PrimitiveRectangle:{
+            getAll:()=>rectangles,
+            create:(x,y,w,h)=>rectangles.push({getState_TopLeftX:()=>x,getState_TopLeftY:()=>y,
+                getState_Width:()=>fault==="frame"?w+1:w,getState_Height:()=>h})
+        },
         sch_Drc:{check:()=>fault==="drc"?[{type:"error",primitives:[{sheet:"s"}]}]:[]},
         sch_Document:{
             getElementsInRegion:()=>ok(fault==="busy"?[{type:"Line"}]:parts),
@@ -108,6 +128,19 @@ function mock(fault) {
     return {call,cfg,parts,flags,wires,stats};
 }
 (async()=>{
+    if(layout.frames?.length){
+        for(const [fault,pattern] of [["size",/图纸尺寸/],["frame",/分框回读/]]){
+            const test=mock(fault);
+            await assert.rejects(test.call(),pattern);
+            assert.equal(test.stats.saved,0);
+            if(fault==="size")assert.equal(test.parts.length,0);
+        }
+        const test=mock();
+        const result=await test.call();
+        assert.equal(test.stats.saved,1);
+        process.stdout.write(JSON.stringify(result));
+        return;
+    }
     for(const fault of ["library","ambiguous","busy","shared","pin","switch","drc","net","overlap"]) {
         const m=mock(fault);
         await assert.rejects(m.call());
@@ -137,12 +170,22 @@ function mock(fault) {
     assert.equal(m.flags.length,6);
     assert.equal(m.wires.length,layout.wires.filter(g=>g.some(([x,y,u,v])=>x!==u||y!==v)).length);
     assert.equal(m.stats.moved,layout.labelAt.filter(Boolean).length);
+    for (const [i,t] of layout.terminals.entries()) if (t.nameAt) {
+        const {x,y,alignMode,rotation}=m.flags[i].attr;
+        assert.deepEqual([x,y,alignMode],t.nameAt);
+        assert.equal(rotation,0);
+        assert.equal(m.flags[i].rotation,t.rotation);
+    }
     await assert.rejects(m.call(),/空白/);
     m.cfg.mode="export";
     assert.equal((await m.call()).saved,false);
     assert.equal(m.stats.saved,1);
     if (fromCheckpoint) {
         const partial=mock();
+        partial.cfg.mode="inspect";
+        assert.deepEqual(await partial.call(),{used:[],named:[],schematic:"sch"});
+        assert.deepEqual(partial.stats,{saved:0,moved:0,lookups:0});
+        assert.equal(partial.wires.length,0);
         partial.cfg.mode="inventory";
         assert.deepEqual(await partial.call(),{used:[],baseline:"[]"});
         partial.cfg.mode="place";

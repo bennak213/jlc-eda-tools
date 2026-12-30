@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 from test_library import fixture
@@ -60,8 +61,30 @@ class Reuse(unittest.TestCase):
         self.assertEqual(log["status"], "checked")
         job = library.read(self.out/"batch-input.json")
         self.assertEqual(job["plan"]["components"]["R2"]["pins"], {"1":"IN","2":"A_OUT"})
+        preview = Path(log["review"]["preview"])
+        names = [t.text for t in ET.parse(preview).iter("{http://www.w3.org/2000/svg}text")]
+        self.assertEqual(set(names),{"R2","IN","A_OUT"})
+        card = (self.out/"方案核对.md").read_text("utf8")
+        self.assertIn("(approved-preview.png)",card)
+        self.assertIn("(review.svg)",card)
+        self.assertIsNone(log["review"]["action"])
         self.assertEqual(self.db.read_bytes(),initial)
         self.assertFalse((self.out/"checkpoint.json").exists())
+
+    def test_inspect_remaps_before_review_and_checks_final_names(self):
+        info = dict(used=["r1"], named=["IN","OUT"], schematic="S")
+        with patch.object(reuse.batch,"invoke",return_value=info) as invoke:
+            args = ["check",*self.match,*self.target,"--check-target"]
+            result = self.command(*args)
+            self.assertEqual(invoke.call_args.args[1].mode,"inspect")
+            self.assertTrue(result["targetCheck"]["checked"])
+            self.assertEqual(library.read(self.out/"module.json")["refMap"]["R1"],"R2")
+            self.assertFalse((self.out/"checkpoint.json").exists())
+            info["named"].append("A_OUT")
+            self.out = self.root/"conflict"
+            with self.assertRaisesRegex(ValueError,"A_OUT"):
+                self.command(*args)
+            self.assertFalse((self.out/"方案核对.md").exists())
 
     def test_no_silent_latest_and_no_conflicting_shared_networks(self):
         with closing(library.connect(self.db)) as db:

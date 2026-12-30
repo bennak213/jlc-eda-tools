@@ -1,10 +1,14 @@
-# 嘉立创 EDA 模块化原理图 Skill
+# 嘉立创 EDA 模块化原理图与 PCB Skill
 
 给出芯片型号、功能需求或参考图片后，先查询本地库并核对器件资料。缺少完整应用图时，从引脚表、工作模式和应用资料推导接法，说明工程选值和待确认项。方案确认后在嘉立创 EDA 绘制。生成的模块须经本人验收，才加入本地 SQLite 模块库供下次复用。
 
 项目用于 **#嘉立创EDA AI生态热身赛**。这是社区 Skill，不代表嘉立创官方设计或实物验证。
 
 ## 包含内容
+
+- [元件助手](eda_agent/README.md) 支持 [Windows 桌面版](启动桌面版.cmd) 和 [本机网页版](启动元件助手.cmd)。首次使用桌面版先运行 [安装桌面环境.cmd](安装桌面环境.cmd)。按型号或立创编号查资料，自动截取参考原理图，支持手动框选和导出 HTML、PNG、CSV。创建嘉立创个人库器件前需本人核对具体版本。
+
+- [PCB 布局布线与审板](skills/jlc-pcb-layout/SKILL.md) 支持从本仓库的原理图网表提取位号和网络，给指定器件分区试排，为普通信号搜索路径，检查铜线连接并输出版本核对卡。详见[七个上游项目的取舍](skills/jlc-pcb-layout/references/sources.md)。内置自动路径针对简单双层矩形板；实机写板需本人核对，复杂板按专项流程复核。
 
 - [新芯片统一绘制流程](skills/jlc-image-schematic/references/chip-flow.md) 将查库、参考图检索、常用料筛选、布局和布线预检集中在准备阶段。本人核对方案后才执行，支持断点回读和续画。可从[示例配置](skills/jlc-image-schematic/assets/chip-recipe.json)开始。
 
@@ -23,6 +27,20 @@
 依赖嘉立创 EDA 专业版桌面客户端（支持 CLI 的版本）、[嘉立创 EDA CLI Skill](https://github.com/easyeda/easyeda-cli-skill) 和 Python 3。实际 API 参数以本机 `lceda-pro --help`、`lceda-pro doc api` 为准。
 
 ## 使用
+
+### 换一个大模型接手
+
+打开 [其他大模型使用说明](其他大模型使用说明.md)。其中提供可直接使用的提示词、按功能查元件、联网收集资料、分板块导出，以及拓印、绘图和 PCB 的核对步骤。
+
+### 离线试排 PCB
+
+在仓库根目录运行下面的命令。合成样板包含固定件、错位电阻、禁布区、上下层焊盘和指定路径。输出 `before.svg`、`preview.svg`、`plan.json` 和 `方案核对.md`。重复试验请换新目录。
+
+```powershell
+python -X utf8 -B skills/jlc-pcb-layout/scripts/pcb.py plan skills/jlc-pcb-layout/assets/demo.json --out tmp/pcb-demo
+```
+
+使用自己的网表、采集板图和保存后复查见 [PCB 工作流](skills/jlc-pcb-layout/references/workflow.md)。离线工具只需 Python 3.10+，编辑器模拟测试另用 Node.js。
 
 ### 换一个大模型继续拓印
 

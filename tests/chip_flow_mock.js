@@ -7,7 +7,7 @@ function script(name) {
 }
 const create = script("new_page.js");
 const search = script("candidate_search.js");
-const args = {project:"P",projectName:"test",newPageParent:"S",pageName:"target",
+const args = {project:"P",projectName:"test",newPageParent:"S",pageName:"target",mode:"create",
               refs:["U1"],nets:["P_5V"],shared:[]};
 async function run() {
     let calls=0;
@@ -17,7 +17,7 @@ async function run() {
     }}},{args:{terms:["C1","C1","C2"]}});
     assert.equal(calls,2);
     assert.equal(searchResult.res.C1.rows[0].p,"pkg");
-    for (const state of ["wrong","duplicate","exists","net","used","closed","empty","stale","ok"]) {
+    for (const state of ["wrong","duplicate","exists","net","used","hidden","closed","empty","stale","ok"]) {
         const pages=[{name:state==="exists"?"target":"P2",uuid:"old"}];
         const sheet={uuid:"sheet",name:"S",parentProjectUuid:"P",page:pages};
         const components=[{props:{Designator:state==="used"?"u1":"R2"},pinInfoMap:[{net:state==="net"?"P_5V":"OTHER"}]}];
@@ -36,9 +36,20 @@ async function run() {
                     return true;
                 }},
             sch_Netlist:{getNetlist:()=>state==="empty"?"":JSON.stringify({components})},
+            sch_PrimitiveComponent:{getAll:()=>state==="hidden"?[{designator:"u1"}]:[]},
             dmt_EditorControl:{openDocument:id=>id,waitForDocumentReady:()=>{ready=true;return true;},activateDocument:()=>true},
             dmt_SelectControl:{getCurrentDocumentInfo:()=>state==="closed"?null:{uuid:count?"new":"old",parentProjectUuid:"P"}}
         };
+        const inspect=()=>create(eda,{args:{...args,mode:"inspect"}});
+        if (["ok","stale","used","net","hidden"].includes(state)) {
+            assert.deepEqual(await inspect(),{used:state==="hidden"?["R2","U1"]:[state==="used"?"U1":"R2"],
+                named:[state==="net"?"P_5V":"OTHER"],schematic:"S"});
+            await assert.rejects(create(eda,{args:{...args,mode:"unknown"}}));
+        } else {
+            await assert.rejects(inspect());
+        }
+        assert.equal(count,0);
+        assert.equal(ready,false);
         if (state==="ok" || state==="stale") {
             assert.deepEqual(await create(eda,{args}),{project:"P",page:"new"});
             assert.equal(count,1);
